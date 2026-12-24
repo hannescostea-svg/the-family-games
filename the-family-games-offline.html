@@ -650,20 +650,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       </div>
 
       <!-- Special Rules & Events -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <!-- Gift Rule -->
-        <div class="card-surface rounded-3xl p-5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <span class="text-3xl">🎁</span>
-              <h3 id="gift-rule-title" class="text-xl font-extrabold"></h3>
-            </div>
-            <button type="button" data-help="gift" class="quick-help-btn btn-press w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--background)] font-extrabold">❓</button>
-          </div>
-          <p id="gift-rule-text" class="hidden"></p>
-          <div id="gift-streak-preview" class="grid grid-cols-2 gap-2 pt-1"></div>
-        </div>
-
+      <div class="grid grid-cols-1 gap-4">
         <!-- Halfway Event: All or Nothing -->
         <div class="card-surface rounded-3xl p-5 space-y-3 border-2 border-[#c88d19]">
           <div class="flex items-center justify-between gap-2">
@@ -1980,7 +1967,6 @@ Check your Browserslist config to be sure that your targets are set up correctly
     const SETUP_CHECKLIST = [
       { id: 'board', icon: '🎲', de: 'Activity-Spielbrett (nur als Spielfeld)', en: 'Activity game board (board only)' },
       { id: 'figures', icon: '🦖', de: '4 Spielfiguren (Dino, Hut, Hund, Pinguin)', en: '4 playing figures (Dino, Hat, Dog, Penguin)' },
-      { id: 'gifts', icon: '🎁', de: 'Geschenke für die 3er-Serie', en: 'Gifts for the 3-in-a-row rule' },
       { id: 'box', icon: '📦', de: 'Box oder Beutel + Gegenstände', en: 'Box or bag + mystery objects' },
       { id: 'sugar', icon: '🧂', de: 'Zucker, Salz & Teelöffel', en: 'Sugar, salt & teaspoon' },
       { id: 'nego', icon: '✏️', de: 'Spitzer, Bleistift & Papier', en: 'Sharpener, pencil & paper' },
@@ -2495,8 +2481,6 @@ Check your Browserslist config to be sure that your targets are set up correctly
             <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] font-semibold">🎁 ${t('Am Ende wartet ein geheimer Hauptpreis!', 'A mystery grand prize awaits the winner!')}</div>
             <div class="text-xs text-[var(--muted-foreground)] font-semibold">💡 ${t('Tippe überall auf ❓ für Regeln!', 'Tap ❓ anywhere for rules!')}</div>
           </div>`);
-      } else if (topic === 'gift') {
-        openHelpSheet('🎁 ' + t('Geschenke-Regel', 'Gift Rule'), `<p>${escapeHtml(t('3 Erfolge hintereinander → 1 Spieler des Teams darf sofort ein Geschenk auspacken!', '3 wins in a row → 1 player on the team unwraps a gift immediately!'))}</p>`);
       } else if (topic === 'halfway') {
         openHelpSheet('⚡ ' + t('Halbzeit-Event', 'Halfway Event'), `<p>${escapeHtml(t('Auf der Hälfte des Spielbretts wählt jedes Team geheim: SAFE (+1 sicher) oder RISK (Solo-Aufgabe: +3 / −1).', 'At halfway on the board, every team secretly picks: SAFE (+1 guaranteed) or RISK (Solo task: +3 / −1).'))}</p>`);
       } else if (topic === 'missions') {
@@ -2543,7 +2527,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         document.getElementById('wm-kicker').textContent = t('🎉 Herzlichen Glückwunsch!', '🎉 Congratulations!');
         document.getElementById('wm-title').textContent = `${w.emoji} ${w.name}`;
         document.getElementById('wm-players').textContent = w.players ? `${w.players}` : '';
-        document.getElementById('wm-score-pill').innerHTML = `${escapeHtml(t('Endstand:', 'Score:'))} ${w.score} ${escapeHtml(t('Pkt', 'pts'))} • <span class="whitespace-nowrap">🎁 ${w.giftsWon || 0}</span>`;
+        document.getElementById('wm-score-pill').textContent = `${t('Endstand:', 'Score:')} ${w.score} ${t('Pkt', 'pts')}`;
         mysteryBtn.classList.remove('hidden');
         voucherWrap.classList.add('hidden');
         tieBox.classList.add('hidden');
@@ -4436,28 +4420,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
         setTimeout(() => openWinnerModal(), 900);
       }
 
-      const isSuccess = countAsSuccess !== null ? countAsSuccess : delta > 0;
-      if (isSuccess) {
-        tm.streak += 1;
-        if (tm.streak >= 3) {
-          tm.giftsWon = (tm.giftsWon || 0) + 1;
-          tm.streak = 0;
-          fireConfetti(100);
-          playFanfare();
-          showToast(t(`🎁 ${tm.name}: 3× geschafft! GESCHENK auspacken!`, `🎁 ${tm.name}: 3 in a row! Unwrap a GIFT!`));
-        } else {
-          showToast(`${tm.emoji} ${tm.name}: ${delta > 0 ? '+' : ''}${delta} ${t('Pkt', 'pts')} (🔥 ${tm.streak}/3)`);
-        }
-      } else {
-        tm.streak = 0;
-        showToast(`${tm.emoji} ${tm.name}: ${delta === 0 ? '0' : delta} ${t('Pkt', 'pts')}`);
-      }
+      showToast(`${tm.emoji} ${tm.name}: ${delta > 0 ? '+' : ''}${delta} ${t('Pkt', 'pts')}`);
       saveState();
       renderTurnBanner();
       renderMiniScoreboard();
       renderScoreboard();
       renderMapTab();
-      renderGiftPreview();
       if (currentGameId) renderAwardSection();
     }
 
@@ -4816,7 +4784,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
           <span class="text-xl">${tm.emoji}</span>
           <span class="text-xs font-bold truncate max-w-full mt-0.5">${escapeHtml(tm.name)}</span>
           <span class="text-lg font-extrabold leading-tight">${tm.score}</span>
-          <span class="text-[12px] text-[var(--muted-foreground)]">${isTurn ? '▶ ' + t('dran', 'turn') : tm.streak > 0 ? '🔥 ' + tm.streak + '/3' : '🎁 ' + (tm.giftsWon || 0)}</span>
+          <span class="text-[12px] text-[var(--muted-foreground)]">${isTurn ? '▶ ' + t('dran', 'turn') : t('Feld', 'Space') + ' ' + (tm.pos || 0) + '/48'}</span>
         </button>`;
       }).join('');
       document.querySelectorAll('[data-miniturn]').forEach(btn => {
@@ -4947,12 +4915,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         };
       });
 
-      document.getElementById('gift-rule-title').textContent = t('Geschenke-Regel', 'Gift Rule');
-      document.getElementById('gift-rule-text').textContent = t(
-        'Schafft ein Team 3 Felder erfolgreich hintereinander, darf ein Spieler des Teams sofort ein Geschenk auspacken! (Kein Einfluss auf Punkte oder Spielfeld.)',
-        'Complete 3 spaces successfully in a row and one player on your team gets to unwrap a gift immediately! (Does not affect points or board position.)'
-      );
-      renderGiftPreview();
+
 
       document.getElementById('halfway-title').textContent = t('Halbzeit: Alles oder Nichts', 'Halfway: All or Nothing');
       document.getElementById('halfway-text').textContent = t(
@@ -4985,16 +4948,6 @@ Check your Browserslist config to be sure that your targets are set up correctly
       mGrid.querySelectorAll('.mission-card').forEach(btn => {
         btn.onclick = () => openMissionModal(Number(btn.dataset.mteam));
       });
-    }
-
-    function renderGiftPreview() {
-      const wrap = document.getElementById('gift-streak-preview');
-      if (!wrap) return;
-      wrap.innerHTML = state.teams.map(tm => `
-        <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-between text-xs sm:text-sm font-bold">
-          <span>${tm.emoji} ${escapeHtml(tm.name)}</span>
-          <span class="whitespace-nowrap shrink-0">🔥 ${tm.streak}/3 · 🎁 ${tm.giftsWon || 0}</span>
-        </div>`).join('');
     }
 
     function openMissionModal(teamIdx) {
@@ -5083,12 +5036,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 <div class="text-xs font-bold uppercase text-[var(--muted-foreground)]">${t('Punkte', 'Points')}</div>
                 <div class="text-5xl font-extrabold font-mono tabular-nums leading-none mt-1">${tm.score}</div>
               </div>
-              <div class="text-right space-y-1">
-                <div class="text-xs sm:text-sm font-extrabold">🔥 ${t('Serie', 'Streak')} · ${tm.streak}/3</div>
-                <div class="flex gap-1 justify-end">
-                  ${[0, 1, 2].map(dot => `<span class="w-4 h-4 rounded-full border ${dot < tm.streak ? 'bg-[#c88d19] border-[#c88d19]' : 'bg-[var(--card)] border-[var(--border)]'}"></span>`).join('')}
-                </div>
-                <div class="text-xs font-bold text-[var(--muted-foreground)]">🎁 ${tm.giftsWon || 0} ${t('Geschenk(e)', 'gift(s)')}</div>
+              <div class="text-right">
+                <div class="text-xs font-bold uppercase text-[var(--muted-foreground)]">${t('Feld', 'Space')}</div>
+                <div class="text-2xl font-extrabold font-mono tabular-nums leading-tight mt-0.5">${tm.pos || 0}/48</div>
               </div>
             </div>
 
@@ -5099,7 +5049,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
               <button type="button" data-sc="${tm.id}:3" class="sc-btn btn-press py-3.5 rounded-2xl font-extrabold text-lg bg-[#c88d19] text-white">+3</button>
             </div>
             <button type="button" data-sc0="${tm.id}" class="sc0-btn btn-press w-full py-2 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)]">
-              0 ${t('Pkt (Serie → 0)', 'pts (streak → 0)')}
+              0 ${t('Pkt', 'pts')}
             </button>
           </div>`;
       }).join('');
@@ -5112,7 +5062,6 @@ Check your Browserslist config to be sure that your targets are set up correctly
             saveState();
             renderTurnBanner();
             renderMiniScoreboard();
-            renderGiftPreview();
           }
         };
       });
@@ -5227,11 +5176,11 @@ Check your Browserslist config to be sure that your targets are set up correctly
           bodyEn: 'A real surprise awaits the winning team at the end! The prize stays secret until the winner ceremony.'
         },
         {
-          icon: '🎁',
-          titleDe: 'Geschenke & Halbzeit-Event',
-          titleEn: 'Gifts & Halfway Event',
-          bodyDe: '• 3 Erfolge hintereinander = 1 Geschenk auspacken!\n• Auf der Hälfte des Bretts startet „Alles oder Nichts“ (geheim SAFE +1 oder RISK Solo +3 / −1).',
-          bodyEn: '• 3 wins in a row = unwrap 1 gift!\n• Halfway across the board triggers “All or Nothing” (secretly pick SAFE +1 or RISK Solo +3 / −1).'
+          icon: '⚡',
+          titleDe: 'Halbzeit-Event (Feld 24)',
+          titleEn: 'Halfway Event (Space 24)',
+          bodyDe: 'Auf der Hälfte des Bretts startet „Alles oder Nichts“: Jedes Team wählt geheim SAFE (+1 Punkt sicher) oder RISK (zufällige Solo-Aufgabe: +3 / −1).',
+          bodyEn: 'Halfway across the board triggers “All or Nothing”: each team secretly picks SAFE (+1 guaranteed pt) or RISK (random Solo task: +3 / −1).'
         }
       ];
 
@@ -5627,7 +5576,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
     };
 
     document.getElementById('reset-scores-btn').onclick = () => {
-      askConfirm(t('Alle Punkte, Serien, Geschenke und Runden auf 0 zurücksetzen?', 'Reset all points, streaks, gifts and rounds to 0?'), () => {
+      askConfirm(t('Alle Punkte, Positionen und Runden auf 0 zurücksetzen?', 'Reset all points, positions and rounds to 0?'), () => {
         state.round = 1;
         state.playedIds = [];
         state.playCounts = {};
