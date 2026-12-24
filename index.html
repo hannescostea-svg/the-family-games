@@ -1278,34 +1278,6 @@
         interactive: 'team-cards'
       },
       {
-        id: 'countdown-math',
-        maxPlays: 2,
-        builtIn: true,
-        category: 'solo',
-        icon: '🔢',
-        color: '#2d7d9a',
-        timeSec: 60,
-        shortDe: 'Countdown',
-        shortEn: 'Countdown Math',
-        nameDe: 'Zahlenkette rückwärts',
-        nameEn: 'Countdown Math',
-        summaryDe: 'Zählt innerhalb von 1 Minute fehlerfrei rückwärts in 7er-Schritten von 100! (Weitere Varianten wählbar.)',
-        summaryEn: 'Count backwards from 100 in steps of 7 within 1 minute without mistakes! (More variants available.)',
-        pointsDe: 'Geschafft: +2 Pkt  •  Teilziel (mind. 8 Zahlen): +1 Pkt',
-        pointsEn: 'Completed: +2 pts  •  Partial (8+ numbers): +1 pt',
-        stepsDe: [
-          'Wählt unten eine Zahlenreihe (Standard: 100 in 7er-Schritten).',
-          'Startet den 1-Minuten-Timer – das Team zählt laut rückwärts.',
-          'Der Spielleiter kann den Spickzettel zum Prüfen einblenden.'
-        ],
-        stepsEn: [
-          'Pick a number chain below (default: 100 in steps of 7).',
-          'Start the 1-minute timer and count backwards aloud.',
-          'The host can reveal the answer key to check easily.'
-        ],
-        interactive: 'countdown'
-      },
-      {
         id: 'tower-balance',
         maxPlays: 1,
         builtIn: true,
@@ -1806,14 +1778,6 @@
       { de: 'Standard: Frei wählbare Haushaltsgegenstände – Hauptsache hoch & stabil!', en: 'Classic: any household items — just make it tall and steady!' }
     ];
 
-    const COUNTDOWN_CHAINS = [
-      { labelDe: '🟢 Leicht: 95 in 4er-Schritten', labelEn: '🟢 Easy: 95 in steps of 4', start: 95, step: 4 },
-      { labelDe: '🟢 Mittel: 99 in 9er-Schritten', labelEn: '🟢 Medium: 99 in steps of 9', start: 99, step: 9 },
-      { labelDe: '🟠 Mittel+: 100 in 6er-Schritten', labelEn: '🟠 Medium+: 100 in steps of 6', start: 100, step: 6 },
-      { labelDe: '🔴 Schwer: 100 in 7er-Schritten (Klassiker)', labelEn: '🔴 Hard: 100 in steps of 7 (Classic)', start: 100, step: 7 },
-      { labelDe: '🔴 Schwer: 120 in 8er-Schritten', labelEn: '🔴 Hard: 120 in steps of 8', start: 120, step: 8 }
-    ];
-
     const SECRET_MISSIONS_POOL = [
       {
         de: 'Bringe ein anderes Teammitglied dazu, zweimal das Wort „Weihnachten“ (oder „Christmas“) zu sagen.',
@@ -2035,7 +1999,6 @@
       teamIdx: -1, teamMode: 'all',
       boxIdx: -1, boxDiff: 1,
       towerIdx: -1,
-      countdownIdx: 3, countdownShown: false,
       peterCount: 4, peterCards: [], peterPicked: -1,
       sosTeamA: 0, sosTeamB: 1, sosChoiceA: null, sosChoiceB: null, sosRevealed: false,
       fakeVariant: null, fakeSecret: null, fakeVisible: false, fakeBoxSecret: null, fakeBoxVisible: false, fakeBoxChoice: null, fakeVotesWrong: 0, fakeVotesRight: 0,
@@ -3066,7 +3029,7 @@
       const DIFF_PICK_GAMES = [
         'christmas-songs', 'geography', 'riddles', 'mind-cards',
         'guess-word', 'who-am-i', 'estimate-duel', 'box-ideas',
-        'schwarzer-peter', 'stop-the-clock', 'countdown'
+        'schwarzer-peter', 'stop-the-clock'
       ];
       deckState.prePickDone = !DIFF_PICK_GAMES.includes(g.interactive);
       if (g.interactive === 'who-am-i') {
@@ -3217,12 +3180,6 @@
           { val: '10', emoji: '🟠', title: t('10 Sek. (Mittel)', '10 sec (Med)'), desc: t('Ziel: 10,00s', 'Target: 10.00s'), bg: '#c88d19' },
           { val: '15', emoji: '🔴', title: t('15 Sek. (Schwer)', '15 sec (Hard)'), desc: t('Ziel: 15,00s', 'Target: 15.00s'), bg: '#b83227' }
         ];
-      } else if (g.interactive === 'countdown') {
-        opts = [
-          { val: '0', emoji: '🟢', title: t('Leicht', 'Easy'), desc: t('95 in 4er-Schritten', '95 in steps of 4'), bg: '#1e6b4a' },
-          { val: '1', emoji: '🟠', title: t('Mittel', 'Medium'), desc: t('99 in 9er-Schritten', '99 in steps of 9'), bg: '#c88d19' },
-          { val: '3', emoji: '🔴', title: t('Schwer', 'Hard'), desc: t('100 in 7er-Schritten', '100 in steps of 7'), bg: '#b83227' }
-        ];
       } else {
         opts = [
           { val: '1', emoji: '🟢', title: t('Mittel', 'Medium'), desc: t('+1 Punkt', '+1 Point'), bg: '#1e6b4a' },
@@ -3301,9 +3258,6 @@
             deckState.clockTarget = Number(v);
             deckState.clockResults = [null, null, null, null];
             deckState.clockActiveTeam = 0;
-          } else if (g.interactive === 'countdown') {
-            deckState.countdownIdx = Number(v);
-            deckState.countdownShown = false;
           }
           deckState.prePickDone = true;
           renderInteractiveHelper(g);
@@ -4536,36 +4490,6 @@
           deckState.teamIdx = pickNextIdx(deckState.teamIdx % list.length, list.length);
           renderInteractiveHelper(g);
         };
-      } else if (g.interactive === 'countdown') {
-        const ch = COUNTDOWN_CHAINS[deckState.countdownIdx] || COUNTDOWN_CHAINS[0];
-        const seq = [];
-        for (let v = ch.start; v >= 0; v -= ch.step) seq.push(v);
-        box.innerHTML = `
-          <div class="p-4 sm:p-5 rounded-2xl border-2 border-[#2d7d9a] bg-[var(--background)] space-y-3">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">🔢 ${t('Zahlenkette wählen', 'Choose Number Chain')}</div>
-            <select id="cd-select" class="w-full px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] text-sm font-bold">
-              ${COUNTDOWN_CHAINS.map((c, i) => `<option value="${i}" ${i === deckState.countdownIdx ? 'selected' : ''}>${escapeHtml(t(c.labelDe, c.labelEn))}</option>`).join('')}
-            </select>
-            <div class="text-center text-2xl sm:text-3xl font-extrabold py-1">
-              ${ch.start} → −${ch.step} → −${ch.step} → …
-            </div>
-            ${deckState.countdownShown ? `
-              <div class="p-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-sm font-mono font-bold leading-relaxed text-center">
-                ${seq.join(' · ')}
-              </div>
-            ` : ''}
-            <button type="button" id="cd-toggle" class="btn-press w-full py-3 rounded-2xl font-extrabold text-sm bg-[#2d7d9a] text-white">
-              ${deckState.countdownShown ? t('🙈 Lösung verbergen', '🙈 Hide Answer Key') : t('👁 Spickzettel für Spielleiter zeigen', '👁 Show Host Answer Key')}
-            </button>
-          </div>`;
-        box.querySelector('#cd-select').onchange = (e) => {
-          deckState.countdownIdx = Number(e.target.value);
-          renderInteractiveHelper(g);
-        };
-        box.querySelector('#cd-toggle').onclick = () => {
-          deckState.countdownShown = !deckState.countdownShown;
-          renderInteractiveHelper(g);
-        };
       } else if (g.interactive === 'box-ideas') {
         const bPool = BOX_IDEAS.map((item, i) => item.diff === deckState.boxDiff ? i : -1).filter(i => i >= 0);
         if (bPool.length && !bPool.includes(deckState.boxIdx)) {
@@ -5445,8 +5369,8 @@
           icon: '🗺️',
           titleDe: 'Die 4 Kategorien',
           titleEn: 'The 4 Categories',
-          bodyDe: '• 🔴 Solo: 1 Team allein (Songs, Schwarzer Peter, Split/Steal, Fake it!, Box, Turmbau, Countdown).\n• 🟢 Team: Partner & Duo (Team-Feld, Wort-Stirn, Wer bin ich?, Gleiche Antwort!).\n• 🔵 Mind: Denken & Wissen (Mind-Feld, Geografie, Rätsel).\n• 🟡 Free-for-All: Alle 4 Teams gleichzeitig! (Schätz-Duell, Blindes Zeitgefühl, Verhandeln).',
-          bodyEn: '• 🔴 Solo: 1 team alone (Songs, Black Peter, Split/Steal, Fake it!, Box, Tower, Countdown).\n• 🟢 Team: partner & duo (Team Space, Guess Word, Who Am I?, Match!).\n• 🔵 Mind: brain & trivia (Mind Space, Geography, Riddles).\n• 🟡 Free-for-All: all 4 teams at once! (Estimate Duel, Stop the Clock, Negotiate).'
+          bodyDe: '• 🔴 Solo: 1 Team allein (Songs, Schwarzer Peter, Split/Steal, Fake it!, Box, Turmbau).\n• 🟢 Team: Partner & Duo (Team-Feld, Wort-Stirn, Wer bin ich?, Gleiche Antwort!).\n• 🔵 Mind: Denken & Wissen (Mind-Feld, Geografie, Rätsel).\n• 🟡 Free-for-All: Alle 4 Teams gleichzeitig! (Schätz-Duell, Blindes Zeitgefühl, Verhandeln).',
+          bodyEn: '• 🔴 Solo: 1 team alone (Songs, Black Peter, Split/Steal, Fake it!, Box, Tower).\n• 🟢 Team: partner & duo (Team Space, Guess Word, Who Am I?, Match!).\n• 🔵 Mind: brain & trivia (Mind Space, Geography, Riddles).\n• 🟡 Free-for-All: all 4 teams at once! (Estimate Duel, Stop the Clock, Negotiate).'
         },
         {
           icon: '🎟️',
