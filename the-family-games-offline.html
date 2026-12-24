@@ -1826,23 +1826,6 @@ Check your Browserslist config to be sure that your targets are set up correctly
       { kind: 'pantomime', de: 'Schneeballschlacht', en: 'Snowball fight' }
     ];
 
-    const BOX_IDEAS = [
-      // Mittel (10 Sek. • +1 Pkt)
-      { diff: 1, de: 'Teelöffel', en: 'Teaspoon' },
-      { diff: 1, de: 'Schlüssel', en: 'Key' },
-      { diff: 1, de: 'Wäscheklammer', en: 'Clothespin' },
-      { diff: 1, de: 'Walnuss', en: 'Walnut' },
-      { diff: 1, de: 'Mandarine', en: 'Mandarin' },
-      { diff: 1, de: 'Kamm', en: 'Comb' },
-      // Schwer (5 Sek. • +2 Pkt)
-      { diff: 2, de: 'Spitzer', en: 'Pencil sharpener' },
-      { diff: 2, de: 'Korken', en: 'Cork' },
-      { diff: 2, de: 'Batterie (AA)', en: 'AA Battery' },
-      { diff: 2, de: 'Radiergummi', en: 'Eraser' },
-      { diff: 2, de: 'Würfel', en: 'Die (dice)' },
-      { diff: 2, de: 'Münze (50 Cent / 2 €)', en: 'Coin' }
-    ];
-
     const TOWER_TWISTS = [
       { de: 'Nur mit einer Hand bauen!', en: 'Build using only ONE hand!' },
       { de: 'Mindestens 4 verschiedene Materialien (z. B. Holz, Plastik, Papier, Metall).', en: 'Use at least 4 different materials (e.g. wood, plastic, paper, metal).' },
@@ -2072,7 +2055,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       riddleIdx: -1, riddleShown: false, riddleDiff: 'all',
       mindIdx: -1, mindShown: false, mindDiff: 'all',
       teamIdx: -1, teamMode: 'all',
-      boxIdx: -1, boxDiff: 1,
+      boxDiff: 1,
       towerIdx: -1,
       peterCount: 4, peterCards: [], peterPicked: -1,
       sosTeamA: 0, sosTeamB: 1, sosChoiceA: null, sosChoiceB: null, sosRevealed: false,
@@ -2966,6 +2949,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
       stopTimer();
       timerTotal = sec;
       timerRemaining = sec;
+      const badge = document.getElementById('gm-time-badge');
+      if (badge) badge.textContent = `⏱ ${sec}s`;
       renderTimerUI();
     }
 
@@ -3159,8 +3144,6 @@ Check your Browserslist config to be sure that your targets are set up correctly
         deckState.fakeBoxSecret = null; deckState.fakeBoxVisible = false; deckState.fakeBoxChoice = null;
       } else if (g.interactive === 'team-cards' && deckState.teamIdx < 0) {
         deckState.teamIdx = Math.floor(Math.random() * TEAM_CARDS.length);
-      } else if (g.interactive === 'box-ideas' && deckState.boxIdx < 0) {
-        deckState.boxIdx = Math.floor(Math.random() * BOX_IDEAS.length);
       } else if (g.interactive === 'tower-twists' && deckState.towerIdx < 0) {
         deckState.towerIdx = Math.floor(Math.random() * TOWER_TWISTS.length);
       }
@@ -4566,36 +4549,22 @@ Check your Browserslist config to be sure that your targets are set up correctly
           renderInteractiveHelper(g);
         };
       } else if (g.interactive === 'box-ideas') {
-        const bPool = BOX_IDEAS.map((item, i) => item.diff === deckState.boxDiff ? i : -1).filter(i => i >= 0);
-        if (bPool.length && !bPool.includes(deckState.boxIdx)) {
-          deckState.boxIdx = bPool[Math.floor(Math.random() * bPool.length)];
-        }
-        const idea = BOX_IDEAS[deckState.boxIdx] || BOX_IDEAS[0];
         box.innerHTML = `
           <div class="p-4 rounded-2xl border-2 border-[#7d5a3c] bg-[var(--background)] space-y-3 text-center">
-            <div class="flex justify-center gap-2">
-              <button type="button" data-boxdiff="1" class="btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold border ${deckState.boxDiff === 1 ? 'bg-[#1e6b4a] text-white border-[#1e6b4a]' : 'bg-[var(--card)] border-[var(--border)]'}">${t('Mittel • 10s (+1)', 'Medium • 10s (+1)')}</button>
-              <button type="button" data-boxdiff="2" class="btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold border ${deckState.boxDiff === 2 ? 'bg-[#b83227] text-white border-[#b83227]' : 'bg-[var(--card)] border-[var(--border)]'}">${t('Schwer • 5s (+2)', 'Hard • 5s (+2)')}</button>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">⏱ ${t('Timer-Stufe wählen', 'Choose Timer Level')}</div>
+            <div class="flex flex-wrap justify-center gap-2">
+              <button type="button" data-boxdiff="1" class="btn-press px-4 py-2.5 rounded-xl text-sm font-extrabold border ${deckState.boxDiff === 1 ? 'bg-[#1e6b4a] text-white border-[#1e6b4a]' : 'bg-[var(--card)] border-[var(--border)]'}">${t('Mittel • 10s (+1)', 'Medium • 10s (+1)')}</button>
+              <button type="button" data-boxdiff="2" class="btn-press px-4 py-2.5 rounded-xl text-sm font-extrabold border ${deckState.boxDiff === 2 ? 'bg-[#b83227] text-white border-[#b83227]' : 'bg-[var(--card)] border-[var(--border)]'}">${t('Schwer • 5s (+2)', 'Hard • 5s (+2)')}</button>
             </div>
-            <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">💡 ${t('Idee für die Box (Spielleiter)', 'Object Idea (Host Only)')}</div>
-            <div class="text-xl font-extrabold">${tHtml(idea.de, idea.en)}</div>
-            <button type="button" id="ih-next" class="btn-press px-4 py-2.5 rounded-xl font-extrabold text-sm bg-[#7d5a3c] text-white">🔀 ${t('Andere Idee', 'Another Idea')}</button>
+            <div class="text-xs font-bold text-[var(--muted-foreground)]">📦 ${t('Nur Timer – einfach oben starten!', 'Timer only — just press Start above!')}</div>
           </div>`;
         box.querySelectorAll('[data-boxdiff]').forEach(btn => {
           btn.onclick = () => {
             deckState.boxDiff = Number(btn.dataset.boxdiff);
             setTimerDuration(deckState.boxDiff === 2 ? 5 : 10);
-            const nextP = BOX_IDEAS.map((item, i) => item.diff === deckState.boxDiff ? i : -1).filter(i => i >= 0);
-            if (nextP.length) deckState.boxIdx = nextP[Math.floor(Math.random() * nextP.length)];
             renderInteractiveHelper(g);
           };
         });
-        box.querySelector('#ih-next').onclick = () => {
-          const other = bPool.filter(i => i !== deckState.boxIdx);
-          const pickFrom = other.length ? other : bPool;
-          deckState.boxIdx = pickFrom[Math.floor(Math.random() * pickFrom.length)];
-          renderInteractiveHelper(g);
-        };
       } else if (g.interactive === 'tower-twists') {
         const tw = TOWER_TWISTS[deckState.towerIdx] || TOWER_TWISTS[0];
         box.innerHTML = `
