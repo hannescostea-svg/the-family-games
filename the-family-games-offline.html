@@ -1166,14 +1166,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
         pointsDe: '4 Karten: ✅ +1 / 🃏 0  •  3 Karten: ✅ +2 / 🃏 0  •  2 Karten: ✅ +3 / 🃏 −1',
         pointsEn: '4 cards: ✅ +1 / 🃏 0  •  3 cards: ✅ +2 / 🃏 0  •  2 cards: ✅ +3 / 🃏 −1',
         stepsDe: [
-          'Wählt unten euer Risiko: 4, 3 oder 2 Karten.',
-          'Tippt auf eine der verdeckten Karten, um sie aufzudecken.',
-          'Kein Schwarzer Peter = Punkte gewinnen! Schwarzer Peter = 0 oder −1.'
+          'Wählt euer Risiko: 4, 3 oder 2 echte Karten (1 davon ist der Schwarze Peter).',
+          'Das Team zieht verdeckt eine echte Karte und deckt sie offen auf.',
+          'Tippt unten einfach auf „Kein Peter!“ oder „Schwarzer Peter!“ für die Punkte.'
         ],
         stepsEn: [
-          'Pick your risk level below: 4, 3, or 2 cards.',
-          'Tap one face-down card to reveal it.',
-          'Safe card = win points! Black Peter = 0 or −1.'
+          'Pick your risk: 4, 3, or 2 real cards (1 of them is Black Peter).',
+          'The team draws one real card and reveals it face up.',
+          'Simply tap "Safe!" or "Black Peter!" below to record points.'
         ],
         interactive: 'schwarzer-peter'
       },
@@ -1810,22 +1810,38 @@ Check your Browserslist config to be sure that your targets are set up correctly
     ];
 
     const BOX_IDEAS = [
-      { de: 'Teelöffel', en: 'Teaspoon' },
-      { de: 'Kerze / Teelicht', en: 'Tea light candle' },
-      { de: 'Walnuss', en: 'Walnut' },
-      { de: 'Spitzer', en: 'Pencil sharpener' },
-      { de: 'Batterie (AA)', en: 'AA Battery' },
-      { de: 'Wäscheklammer', en: 'Clothespin' },
-      { de: 'Schlüssel', en: 'Key' },
-      { de: 'Mandarine / Clementine', en: 'Tangerine / Mandarin' },
-      { de: 'Radiergummi', en: 'Eraser' },
-      { de: 'Korken', en: 'Cork' },
-      { de: 'Lippenbalsam', en: 'Lip balm' },
-      { de: 'Würfel', en: 'Die (dice)' },
-      { de: 'Kamm', en: 'Comb' },
-      { de: 'Schwamm', en: 'Sponge' },
-      { de: 'Brillenetui', en: 'Glasses case' },
-      { de: 'Spielkarte', en: 'Playing card' }
+      // Mittel (10 Sek. • +1 Pkt)
+      { diff: 1, de: 'Teelöffel', en: 'Teaspoon' },
+      { diff: 1, de: 'Schlüssel', en: 'Key' },
+      { diff: 1, de: 'Wäscheklammer', en: 'Clothespin' },
+      { diff: 1, de: 'Walnuss', en: 'Walnut' },
+      { diff: 1, de: 'Mandarine', en: 'Mandarin' },
+      { diff: 1, de: 'Kamm', en: 'Comb' },
+      { diff: 1, de: 'Schwamm', en: 'Sponge' },
+      { diff: 1, de: 'Teelicht', en: 'Tea light candle' },
+      { diff: 1, de: 'Spielkarte', en: 'Playing card' },
+      { diff: 1, de: 'Brillenetui', en: 'Glasses case' },
+      { diff: 1, de: 'Bleistift', en: 'Pencil' },
+      { diff: 1, de: 'Tasse / Becher', en: 'Cup / Mug' },
+      { diff: 1, de: 'Weihnachtskugel (Plastik)', en: 'Plastic ornament' },
+      { diff: 1, de: 'Socke', en: 'Sock' },
+      { diff: 1, de: 'Zahnbürste', en: 'Toothbrush' },
+      // Schwer (5 Sek. • +2 Pkt)
+      { diff: 2, de: 'Spitzer', en: 'Pencil sharpener' },
+      { diff: 2, de: 'Korken', en: 'Cork' },
+      { diff: 2, de: 'Batterie (AA)', en: 'AA Battery' },
+      { diff: 2, de: 'Lippenbalsam', en: 'Lip balm' },
+      { diff: 2, de: 'Radiergummi', en: 'Eraser' },
+      { diff: 2, de: 'Würfel', en: 'Die (dice)' },
+      { diff: 2, de: 'Büroklammer', en: 'Paperclip' },
+      { diff: 2, de: 'USB-Stick', en: 'USB flash drive' },
+      { diff: 2, de: 'Kronkorken / Deckel', en: 'Bottle cap' },
+      { diff: 2, de: 'Teebeutel', en: 'Tea bag' },
+      { diff: 2, de: 'Haargummi', en: 'Hair tie' },
+      { diff: 2, de: 'Knopf', en: 'Button' },
+      { diff: 2, de: 'Münze (50 Cent / 2 €)', en: 'Coin' },
+      { diff: 2, de: 'Zimtstange', en: 'Cinnamon stick' },
+      { diff: 2, de: 'Kleiner Tannenzapfen', en: 'Small pinecone' }
     ];
 
     const TOWER_TWISTS = [
@@ -3229,1035 +3245,60 @@ Check your Browserslist config to be sure that your targets are set up correctly
           { val: '2', emoji: '🔴', title: t('Schwer', 'Hard'), desc: t('5 Sek. • +2 Pkt', '5 sec • +2 pts'), bg: '#b83227' }
         ];
       } else if (g.interactive === 'schwarzer-peter') {
-        opts = [
-          { val: '4', emoji: '🟢', title: t('4 Karten (Leicht)', '4 Cards (Easy)'), desc: t('Sicher +1 • Peter 0', 'Safe +1 • Peter 0'), bg: '#1e6b4a' },
-          { val: '3', emoji: '🟠', title: t('3 Karten (Mittel)', '3 Cards (Med)'), desc: t('Sicher +2 • Peter 0', 'Safe +2 • Peter 0'), bg: '#c88d19' },
-          { val: '2', emoji: '🔴', title: t('2 Karten (Schwer)', '2 Cards (Hard)'), desc: t('Sicher +3 • Peter −1', 'Safe +3 • Peter −1'), bg: '#b83227' }
-        ];
-      } else if (g.interactive === 'stop-the-clock') {
-        opts = [
-          { val: '7', emoji: '🟢', title: t('7 Sek. (Leicht)', '7 sec (Easy)'), desc: t('Ziel: 7,00s', 'Target: 7.00s'), bg: '#1e6b4a' },
-          { val: '10', emoji: '🟠', title: t('10 Sek. (Mittel)', '10 sec (Med)'), desc: t('Ziel: 10,00s', 'Target: 10.00s'), bg: '#c88d19' },
-          { val: '15', emoji: '🔴', title: t('15 Sek. (Schwer)', '15 sec (Hard)'), desc: t('Ziel: 15,00s', 'Target: 15.00s'), bg: '#b83227' }
-        ];
-      } else if (g.interactive === 'countdown') {
-        opts = [
-          { val: '0', emoji: '🟢', title: t('Leicht', 'Easy'), desc: t('95 in 4er-Schritten', '95 in steps of 4'), bg: '#1e6b4a' },
-          { val: '1', emoji: '🟠', title: t('Mittel', 'Medium'), desc: t('99 in 9er-Schritten', '99 in steps of 9'), bg: '#c88d19' },
-          { val: '3', emoji: '🔴', title: t('Schwer', 'Hard'), desc: t('100 in 7er-Schritten', '100 in steps of 7'), bg: '#b83227' }
-        ];
-      } else {
-        opts = [
-          { val: '1', emoji: '🟢', title: t('Mittel', 'Medium'), desc: t('+1 Punkt', '+1 Point'), bg: '#1e6b4a' },
-          { val: '2', emoji: '🔴', title: t('Schwer', 'Hard'), desc: t('+2 Punkte', '+2 Points'), bg: '#b83227' },
-          { val: 'all', emoji: '🎲', title: t('Egal / Alle', 'Any / Mix'), desc: t('Zufällig gemischt', 'Random mix'), bg: '#374151' }
-        ];
-      }
-
-      box.innerHTML = `
-        <div class="p-5 sm:p-6 rounded-3xl border-2 border-[#c88d19] bg-[var(--background)] space-y-4 text-center pop-in">
-          <div class="text-4xl leading-none">🎚️</div>
-          <h3 class="text-xl sm:text-2xl font-extrabold">${t('Schwierigkeit wählen', 'Choose Difficulty')}</h3>
-          ${sub ? `<p class="text-xs text-[var(--muted-foreground)] font-semibold">${sub}</p>` : ''}
-          <div class="grid ${opts.length === 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-3'} gap-2.5">
-            ${opts.map(o => `
-              <button type="button" data-prepick="${o.val}" class="prepick-btn btn-press rounded-2xl p-4 text-white shadow-md flex flex-col items-center justify-center gap-1 cursor-pointer" style="background:${o.bg};">
-                <span class="text-2xl leading-none">${o.emoji}</span>
-                <span class="text-base sm:text-lg font-extrabold leading-tight">${o.title}</span>
-                <span class="text-xs font-bold opacity-90">${o.desc}</span>
-              </button>
-            `).join('')}
-          </div>
-        </div>`;
-
-      box.querySelectorAll('.prepick-btn').forEach(btn => {
-        btn.onclick = () => {
-          const v = btn.dataset.prepick;
-          if (g.interactive === 'christmas-songs') {
-            deckState.xmasDiff = v;
-            const pool = CHRISTMAS_SONGS.map((c, i) => ((deckState.xmasFilter === 'all' || c.playable) && matchesDiff(c, v) ? i : -1)).filter(i => i >= 0);
-            if (pool.length) {
-              const avail = pool.filter(i => !deckState.xmasUsed.includes(i));
-              const use = avail.length ? avail : (deckState.xmasUsed = [], pool);
-              deckState.christmasIdx = use[Math.floor(Math.random() * use.length)];
-            }
-            deckState.xmasRevealed = (deckState.xmasMode !== 'guess');
-          } else if (g.interactive === 'geography') {
-            deckState.geoDiff = v;
-            const op = COUNTRY_OUTLINES.map((c, i) => matchesDiff(c, v) ? i : -1).filter(i => i >= 0);
-            if (op.length) deckState.geoOutlineIdx = op[Math.floor(Math.random() * op.length)];
-            const qp = GEOGRAPHY_CARDS.map((c, i) => matchesDiff(c, v) ? i : -1).filter(i => i >= 0);
-            if (qp.length) deckState.geoIdx = qp[Math.floor(Math.random() * qp.length)];
-            deckState.geoOutlineHint = false; deckState.geoOutlineShown = false; deckState.geoShown = false;
-          } else if (g.interactive === 'riddles') {
-            deckState.riddleDiff = v;
-            const rp = RIDDLE_CARDS.map((c, i) => matchesDiff(c, v) ? i : -1).filter(i => i >= 0);
-            if (rp.length) deckState.riddleIdx = rp[Math.floor(Math.random() * rp.length)];
-            deckState.riddleShown = false;
-          } else if (g.interactive === 'mind-cards') {
-            deckState.mindDiff = v;
-            const mp = MIND_CARDS.map((c, i) => matchesDiff(c, v) ? i : -1).filter(i => i >= 0);
-            if (mp.length) deckState.mindIdx = mp[Math.floor(Math.random() * mp.length)];
-            deckState.mindShown = false;
-          } else if (g.interactive === 'guess-word') {
-            deckState.guessWordDiff = v;
-            shuffleGuessWords();
-          } else if (g.interactive === 'who-am-i') {
-            deckState.whoDiff = v;
-            deckState.whoIdx = Math.floor(Math.random() * WHO_AM_I_LIST.length);
-            deckState.whoHint = false;
-            deckState.whoHidden = true; // ALWAYS hidden until player taps Reveal!
-          } else if (g.interactive === 'estimate-duel') {
-            deckState.estDiff = v;
-            const ep = ESTIMATE_QUESTIONS.map((c, i) => matchesDiff(c, v) ? i : -1).filter(i => i >= 0);
-            if (ep.length) deckState.estIdx = ep[Math.floor(Math.random() * ep.length)];
-            deckState.estGuesses = ['', '', '', ''];
-            deckState.estRevealed = false;
-          } else if (g.interactive === 'box-ideas') {
-            deckState.boxDiff = Number(v);
-            setTimerDuration(deckState.boxDiff === 2 ? 5 : 10);
-          } else if (g.interactive === 'schwarzer-peter') {
-            initPeterDeck(Number(v));
-          } else if (g.interactive === 'stop-the-clock') {
-            stopClockGame();
-            deckState.clockTarget = Number(v);
-            deckState.clockResults = [null, null, null, null];
-            deckState.clockActiveTeam = 0;
-          } else if (g.interactive === 'countdown') {
-            deckState.countdownIdx = Number(v);
-            deckState.countdownShown = false;
-          }
-          deckState.prePickDone = true;
-          renderInteractiveHelper(g);
-        };
-      });
-    }
-
-    function renderInteractiveHelper(g) {
-      const box = document.getElementById('gm-interactive');
-      if (!g.interactive) {
-        box.classList.add('hidden');
-        box.innerHTML = '';
-        return;
-      }
-      box.classList.remove('hidden');
-      if (!deckState.prePickDone) {
-        renderDifficultyPrePicker(g, box);
-        return;
-      }
-
-      if (g.interactive === 'christmas-songs') {
-        const poolIndices = CHRISTMAS_SONGS
-          .map((c, i) => ((deckState.xmasFilter === 'all' || c.playable) && matchesDiff(c, deckState.xmasDiff) ? i : -1))
-          .filter(i => i >= 0);
-        if (poolIndices.length === 0) {
-          poolIndices.push(...CHRISTMAS_SONGS.map((c, i) => (deckState.xmasFilter === 'all' || c.playable ? i : -1)).filter(i => i >= 0));
-        }
-        if (!poolIndices.includes(deckState.christmasIdx)) {
-          deckState.christmasIdx = poolIndices[0] || 0;
-        }
-        const card = CHRISTMAS_SONGS[deckState.christmasIdx] || CHRISTMAS_SONGS[0];
-        const diffBadge = card.diff === 2 ? t('Schwer • +2 Pkt', 'Hard • +2 pts') : t('Mittel • +1 Pkt', 'Medium • +1 pt');
-        const hideTitle = deckState.xmasMode === 'guess' && card.playable && !deckState.xmasRevealed;
-
-        box.innerHTML = `
-          <div class="p-4 sm:p-5 rounded-2xl border-2 border-[#b83227] bg-[var(--background)] space-y-3.5 text-center">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex gap-1">
-                <button type="button" id="xmas-f-play" class="btn-press px-2.5 py-1 rounded-lg text-xs font-extrabold border ${deckState.xmasFilter === 'playable' ? 'bg-[#b83227] text-white border-[#b83227]' : 'bg-[var(--card)] border-[var(--border)]'}">🎵 ${t('Mit Ton (12)', 'With Audio (12)')}</button>
-                <button type="button" id="xmas-f-all" class="btn-press px-2.5 py-1 rounded-lg text-xs font-extrabold border ${deckState.xmasFilter === 'all' ? 'bg-[#b83227] text-white border-[#b83227]' : 'bg-[var(--card)] border-[var(--border)]'}">${t('Alle (23)', 'All (23)')}</button>
-              </div>
-              <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${card.diff === 2 ? 'seg-badge-solo' : 'seg-badge-team'}">${diffBadge}</span>
-            </div>
-
-            ${diffBarHtml('xmasdiff', deckState.xmasDiff)}
-
-            <div class="flex justify-center gap-1.5">
-              <button type="button" id="xmas-m-guess" class="btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold border ${deckState.xmasMode === 'guess' ? 'bg-[#1e6b4a] text-white border-[#1e6b4a]' : 'bg-[var(--card)] border-[var(--border)]'}">🎧 ${t('Melodie erraten (Titel geheim)', 'Guess Melody (Hidden)')}</button>
-              <button type="button" id="xmas-m-hum" class="btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold border ${deckState.xmasMode === 'hum' ? 'bg-[#1e6b4a] text-white border-[#1e6b4a]' : 'bg-[var(--card)] border-[var(--border)]'}">🎤 ${t('Summ-Modus (Titel offen)', 'Hum Mode (Visible)')}</button>
-            </div>
-
-            ${card.playable ? `
-              <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
-                <div id="xmas-eq" class="flex items-end justify-center gap-1.5 h-7 ${melodyPlaying ? '' : 'eq-paused'}">
-                  <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
-                </div>
-                <button type="button" id="xmas-play-btn" class="btn-press w-full py-3.5 rounded-2xl font-extrabold text-base text-white shadow" style="background: linear-gradient(135deg, #b83227, #8f2219);">
-                  ${melodyPlaying ? '⏹ ' + t('Stopp', 'Stop') : '▶ ' + t('Melodie abspielen', 'Play Melody')}
-                </button>
-              </div>
-            ` : `
-              <div class="text-xs font-bold px-3 py-1.5 rounded-xl seg-badge-extra inline-block">
-                🎤 ${t('Moderner Hit – zum Summen, Klatschen oder Pantomime!', 'Modern hit — hum, clap, or act it out!')}
-              </div>
-            `}
-
-            ${hideTitle ? `
-              <div class="p-4 rounded-2xl border-2 border-dashed border-[#c88d19] bg-[var(--card)]">
-                <div class="text-lg font-extrabold">🤫 ${t('Titel geheim – erst anhören & raten!', 'Title hidden — listen & guess first!')}</div>
-              </div>
-            ` : `
-              <div class="text-2xl sm:text-3xl font-extrabold py-2">${tHtml(card.de, card.en)}</div>
-            `}
-
-            <div class="flex flex-wrap gap-2 justify-center">
-              ${card.playable && deckState.xmasMode === 'guess' ? `
-                <button type="button" id="xmas-reveal" class="btn-press flex-1 px-4 py-3 rounded-2xl font-extrabold text-sm border border-[var(--border)] bg-[var(--card)]">
-                  ${deckState.xmasRevealed ? '🙈 ' + t('Verbergen', 'Hide') : '👁 ' + t('Lied auflösen', 'Reveal Song')}
-                </button>
-              ` : ''}
-              <button type="button" id="ih-next" class="btn-press flex-1 px-5 py-3 rounded-2xl font-extrabold text-sm bg-[#b83227] text-white">🔀 ${t('Nächstes Lied', 'Next Song')}</button>
-            </div>
-          </div>`;
-
-        box.querySelector('#xmas-f-play').onclick = () => {
-          stopMelody();
-          deckState.xmasFilter = 'playable';
-          const pIdx = CHRISTMAS_SONGS.map((c, i) => c.playable ? i : -1).filter(i => i >= 0);
-          deckState.christmasIdx = pIdx[Math.floor(Math.random() * pIdx.length)];
-          deckState.xmasRevealed = false;
-          renderInteractiveHelper(g);
-        };
-        box.querySelectorAll('[data-xmasdiff]').forEach(btn => {
-          btn.onclick = () => {
-            stopMelody();
-            deckState.xmasDiff = btn.dataset.xmasdiff;
-            const nextPool = CHRISTMAS_SONGS.map((c, i) => ((deckState.xmasFilter === 'all' || c.playable) && matchesDiff(c, deckState.xmasDiff) ? i : -1)).filter(i => i >= 0);
-            if (nextPool.length) deckState.christmasIdx = nextPool[Math.floor(Math.random() * nextPool.length)];
-            deckState.xmasRevealed = (deckState.xmasMode !== 'guess');
-            renderInteractiveHelper(g);
-          };
-        });
-        box.querySelector('#xmas-f-all').onclick = () => {
-          stopMelody();
-          deckState.xmasFilter = 'all';
-          renderInteractiveHelper(g);
-        };
-        box.querySelector('#xmas-m-guess').onclick = () => {
-          deckState.xmasMode = 'guess';
-          deckState.xmasRevealed = false;
-          renderInteractiveHelper(g);
-        };
-        box.querySelector('#xmas-m-hum').onclick = () => {
-          deckState.xmasMode = 'hum';
-          deckState.xmasRevealed = true;
-          renderInteractiveHelper(g);
-        };
-        const playBtn = box.querySelector('#xmas-play-btn');
-        if (playBtn) playBtn.onclick = () => {
-          if (melodyPlaying) stopMelody();
-          else playMelody(card);
-        };
-        const revBtn = box.querySelector('#xmas-reveal');
-        if (revBtn) revBtn.onclick = () => {
-          deckState.xmasRevealed = !deckState.xmasRevealed;
-          renderInteractiveHelper(g);
-        };
-        box.querySelector('#ih-next').onclick = () => {
-          stopMelody();
-          const avail = poolIndices.filter(idx => !deckState.xmasUsed.includes(idx));
-          const pickPool = avail.length > 0 ? avail : (deckState.xmasUsed = [], poolIndices);
-          const nextIdx = pickPool[Math.floor(Math.random() * pickPool.length)];
-          if (!deckState.xmasUsed.includes(nextIdx)) deckState.xmasUsed.push(nextIdx);
-          deckState.christmasIdx = nextIdx;
-          deckState.xmasRevealed = false;
-          renderInteractiveHelper(g);
-        };
-      } else if (g.interactive === 'geography') {
-        const isOutline = deckState.geoMode === 'outline';
-        if (isOutline) {
-          const outPool = COUNTRY_OUTLINES.map((item, i) => matchesDiff(item, deckState.geoDiff) ? i : -1).filter(i => i >= 0);
-          if (outPool.length && !outPool.includes(deckState.geoOutlineIdx)) {
-            deckState.geoOutlineIdx = outPool[Math.floor(Math.random() * outPool.length)];
-            deckState.geoOutlineHint = false;
-            deckState.geoOutlineShown = false;
-          }
-          const c = COUNTRY_OUTLINES[deckState.geoOutlineIdx] || COUNTRY_OUTLINES[0];
-          const diffBadge = c.diff === 2 ? t('Schwer • +2 Pkt', 'Hard • +2 pts') : t('Bekannt • +1 Pkt', 'Well-known • +1 pt');
-          box.innerHTML = `
-            <div class="p-4 sm:p-5 rounded-2xl border-2 border-[#1f6f8b] bg-[var(--background)] space-y-3.5 text-center">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex gap-1">
-                  <button type="button" id="geo-m-out" class="btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#1f6f8b] text-white">🗺️ ${t('Umrisse (26)', 'Outlines (26)')}</button>
-                  <button type="button" id="geo-m-quiz" class="btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold border border-[var(--border)] bg-[var(--card)]">❓ ${t('Quiz (18)', 'Quiz (18)')}</button>
-                </div>
-                <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${c.diff === 2 ? 'seg-badge-solo' : 'seg-badge-team'}">${diffBadge}</span>
-              </div>
-
-              ${diffBarHtml('geodiff', deckState.geoDiff)}
-
-              <div class="text-sm sm:text-base font-extrabold">${t('Welches Land ist das?', 'Which country is this?')}</div>
-
-              <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 flex items-center justify-center shadow-inner">
-                <svg viewBox="0 0 260 200" class="country-silhouette w-full max-w-[310px] h-[200px]" role="img" aria-label="Country outline">
-                  <path d="${escapeHtml(c.d)}"></path>
-                </svg>
-              </div>
-
-              ${deckState.geoOutlineHint && !deckState.geoOutlineShown ? `
-                <div class="text-xs sm:text-sm font-bold px-3 py-2 rounded-xl seg-badge-mind">💡 ${tHtml(c.hintDe, c.hintEn, 'ml-1 opacity-90')}</div>
-              ` : ''}
-
-              ${deckState.geoOutlineShown ? `
-                <div class="p-3.5 rounded-2xl bg-[var(--card)] border-2 border-[#1e6b4a]">
-                  <div class="text-xs font-extrabold uppercase text-[#1e6b4a] mb-0.5">✅ ${t('Gesuchtes Land', 'Answer')}</div>
-                  <div class="text-2xl font-extrabold">${tHtml(c.de, c.en)}</div>
-                  <div class="text-xs text-[var(--muted-foreground)] font-semibold mt-1">${escapeHtml(t(c.hintDe, c.hintEn))}</div>
-                </div>
-              ` : ''}
-
-              <div class="flex flex-wrap gap-2">
-                ${!deckState.geoOutlineShown ? `
-                  <button type="button" id="geo-hint-btn" class="btn-press px-3.5 py-3 rounded-2xl font-extrabold text-sm border border-[var(--border)] bg-[var(--card)]">💡 ${t('Tipp', 'Hint')}</button>
-                ` : ''}
-                <button type="button" id="geo-show-btn" class="btn-press flex-1 px-4 py-3 rounded-2xl font-extrabold text-sm border border-[var(--border)] bg-[var(--card)]">
-                  ${deckState.geoOutlineShown ? '🙈 ' + t('Verbergen', 'Hide') : '👁 ' + t('Land zeigen', 'Reveal')}
-                </button>
-                <button type="button" id="geo-next-btn" class="btn-press flex-1 px-4 py-3 rounded-2xl font-extrabold text-sm bg-[#1f6f8b] text-white">🔀 ${t('Nächstes Land', 'Next Country')}</button>
-              </div>
-            </div>`;
-          box.querySelectorAll('[data-geodiff]').forEach(btn => {
-            btn.onclick = () => {
-              deckState.geoDiff = btn.dataset.geodiff;
-              const pIdx = COUNTRY_OUTLINES.map((item, i) => matchesDiff(item, deckState.geoDiff) ? i : -1).filter(i => i >= 0);
-              if (pIdx.length) deckState.geoOutlineIdx = pIdx[Math.floor(Math.random() * pIdx.length)];
-              deckState.geoOutlineHint = false; deckState.geoOutlineShown = false;
-              renderInteractiveHelper(g);
-            };
-          });
-          box.querySelector('#geo-m-quiz').onclick = () => { deckState.geoMode = 'quiz'; renderInteractiveHelper(g); };
-          const hb = box.querySelector('#geo-hint-btn');
-          if (hb) hb.onclick = () => { deckState.geoOutlineHint = !deckState.geoOutlineHint; renderInteractiveHelper(g); };
-          box.querySelector('#geo-show-btn').onclick = () => { deckState.geoOutlineShown = !deckState.geoOutlineShown; renderInteractiveHelper(g); };
-          box.querySelector('#geo-next-btn').onclick = () => {
-            const availOut = outPool.filter(i => !deckState.geoOutUsed.includes(i));
-            const pickOut = availOut.length ? availOut : (deckState.geoOutUsed = [], outPool);
-            deckState.geoOutlineIdx = pickOut[Math.floor(Math.random() * pickOut.length)];
-            if (!deckState.geoOutUsed.includes(deckState.geoOutlineIdx)) deckState.geoOutUsed.push(deckState.geoOutlineIdx);
-            deckState.geoOutlineHint = false;
-            deckState.geoOutlineShown = false;
-            renderInteractiveHelper(g);
-          };
-        } else {
-          const quizPool = GEOGRAPHY_CARDS.map((item, i) => matchesDiff(item, deckState.geoDiff) ? i : -1).filter(i => i >= 0);
-          if (quizPool.length && !quizPool.includes(deckState.geoIdx)) {
-            deckState.geoIdx = quizPool[Math.floor(Math.random() * quizPool.length)];
-            deckState.geoShown = false;
-          }
-          const card = GEOGRAPHY_CARDS[deckState.geoIdx] || GEOGRAPHY_CARDS[0];
-          const diffBadge = card.diff === 2 ? t('Schwer • +2 Pkt', 'Hard • +2 pts') : t('Mittel • +1 Pkt', 'Medium • +1 pt');
-          box.innerHTML = `
-            <div class="p-4 sm:p-5 rounded-2xl border-2 border-[#1f6f8b] bg-[var(--background)] space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex gap-1">
-                  <button type="button" id="geo-m-out" class="btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold border border-[var(--border)] bg-[var(--card)]">🗺️ ${t('Umrisse (26)', 'Outlines (26)')}</button>
-                  <button type="button" id="geo-m-quiz" class="btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#1f6f8b] text-white">❓ ${t('Quiz (18)', 'Quiz (18)')}</button>
-                </div>
-                <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${card.diff === 2 ? 'seg-badge-solo' : 'seg-badge-team'}">${diffBadge}</span>
-              </div>
-              ${diffBarHtml('geodiff', deckState.geoDiff)}
-              <div class="text-lg sm:text-xl font-extrabold leading-snug py-1">${tHtml(card.qDe, card.qEn)}</div>
-              ${deckState.geoShown ? `
-                <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
-                  <div class="text-xs font-extrabold uppercase text-[#1e6b4a] mb-0.5">✅ ${t('Lösung', 'Answer')}</div>
-                  <div class="text-base sm:text-lg font-extrabold">${tHtml(card.aDe, card.aEn)}</div>
-                </div>
-              ` : ''}
-              <div class="flex flex-wrap gap-2">
-                <button type="button" id="ih-toggle" class="btn-press flex-1 px-4 py-3 rounded-2xl font-extrabold text-sm border border-[var(--border)] bg-[var(--card)]">${deckState.geoShown ? t('🙈 Verbergen', '🙈 Hide') : t('👁 Lösung zeigen', '👁 Show Answer')}</button>
-                <button type="button" id="ih-next" class="btn-press flex-1 px-4 py-3 rounded-2xl font-extrabold text-sm bg-[#1f6f8b] text-white">🔀 ${t('Nächste Frage', 'Next Question')}</button>
-              </div>
-            </div>`;
-          box.querySelectorAll('[data-geodiff]').forEach(btn => {
-            btn.onclick = () => {
-              deckState.geoDiff = btn.dataset.geodiff;
-              const pIdx = GEOGRAPHY_CARDS.map((item, i) => matchesDiff(item, deckState.geoDiff) ? i : -1).filter(i => i >= 0);
-              if (pIdx.length) deckState.geoIdx = pIdx[Math.floor(Math.random() * pIdx.length)];
-              deckState.geoShown = false;
-              renderInteractiveHelper(g);
-            };
-          });
-          box.querySelector('#geo-m-out').onclick = () => { deckState.geoMode = 'outline'; renderInteractiveHelper(g); };
-          box.querySelector('#ih-toggle').onclick = () => { deckState.geoShown = !deckState.geoShown; renderInteractiveHelper(g); };
-          box.querySelector('#ih-next').onclick = () => {
-            const availQ = quizPool.filter(i => !deckState.geoQuizUsed.includes(i));
-            const pickQ = availQ.length ? availQ : (deckState.geoQuizUsed = [], quizPool);
-            deckState.geoIdx = pickQ[Math.floor(Math.random() * pickQ.length)];
-            if (!deckState.geoQuizUsed.includes(deckState.geoIdx)) deckState.geoQuizUsed.push(deckState.geoIdx);
-            deckState.geoShown = false;
-            renderInteractiveHelper(g);
-          };
-        }
-      } else if (g.interactive === 'guess-word') {
-        if (!deckState.guessWordOrder.length) shuffleGuessWords();
-        const gwPool = GUESS_WORDS.map((item, i) => matchesDiff(item, deckState.guessWordDiff) ? i : -1).filter(i => i >= 0);
-        const wOrder = deckState.guessWordOrder.filter(i => gwPool.includes(i));
-        const activeOrder = wOrder.length ? wOrder : gwPool;
-        const wIdx = activeOrder[deckState.guessWordIdx % activeOrder.length];
-        const word = GUESS_WORDS[wIdx] || GUESS_WORDS[0];
-        const curTeam = state.teams[state.selectedAwardTeam] || state.teams[0];
-        box.innerHTML = `
-          <div class="p-4 sm:p-5 rounded-2xl border-2 border-[#2d6a4f] bg-[var(--background)] space-y-3.5 text-center">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">🙈 ${t('Stirn-Modus / Partner erklärt!', 'Forehead Mode / Partner Clues!')}</span>
-              <span class="px-2.5 py-1 rounded-full text-xs font-extrabold seg-badge-team">✅ ${deckState.guessWordScore} · ⏭ ${deckState.guessWordSkipped}</span>
-            </div>
-
-            ${diffBarHtml('gwdiff', deckState.guessWordDiff)}
-
-            <div class="forehead-word rounded-3xl p-6 sm:p-8 shadow-lg select-none">
-              <div class="text-xs font-bold uppercase tracking-widest opacity-80 mb-2">🚫 ${t('Nicht dieses Wort sagen!', 'Do NOT say this word!')}</div>
-              <div class="text-3xl sm:text-4xl font-extrabold leading-tight">${escapeHtml(state.lang === 'en' ? word.en : word.de)}</div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" id="gw-skip" class="btn-press px-2 py-4 rounded-2xl font-extrabold text-sm sm:text-base border-2 border-[var(--border)] bg-[var(--card)]">⏭ ${t('Weiter', 'Skip')}</button>
-              <button type="button" id="gw-hit" class="btn-press px-2 py-4 rounded-2xl font-extrabold text-sm sm:text-base bg-[#1e6b4a] text-white shadow">✅ ${t('Richtig', 'Correct')} (+1)</button>
-            </div>
-
-            <div class="text-xs font-bold text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-1.5">
-              ⚖️ ${t('Fair-Wertung: 0–2 = 0 Pkt • 3–4 = +1 Pkt • 5+ = +2 Pkt', 'Fair cap: 0–2 = 0 pts • 3–4 = +1 pt • 5+ = +2 pts')}
-            </div>
-
-            <div class="text-xs font-semibold text-[var(--muted-foreground)]">
-              ${t('Solo-Spieler? Wähle 1 Joker-Partner aus einem anderen Team!', 'Solo player? Pick 1 Joker helper from another team!')}
-            </div>
-
-            <div class="flex flex-wrap gap-2 pt-1">
-              ${(() => {
-                const earnedPts = deckState.guessWordScore >= 5 ? 2 : deckState.guessWordScore >= 3 ? 1 : 0;
-                return deckState.guessWordScore > 0 ? `
-                  <button type="button" id="gw-bank" data-gwpts="${earnedPts}" class="btn-press flex-1 py-3 rounded-2xl font-extrabold text-sm ${earnedPts > 0 ? 'bg-[#1e6b4a] text-white' : 'bg-[var(--card)] border border-[var(--border)]'}">
-                    🏆 ${earnedPts > 0
-                      ? t(`+${earnedPts} Pkt an ${curTeam.name} (${deckState.guessWordScore} Wörter)!`, `Award +${earnedPts} pt(s) to ${curTeam.name} (${deckState.guessWordScore} words)!`)
-                      : t(`${deckState.guessWordScore} Wörter = 0 Pkt (noch ${3 - deckState.guessWordScore} bis +1!)`, `${deckState.guessWordScore} words = 0 pts (${3 - deckState.guessWordScore} more for +1!)`)}
-                  </button>
-                ` : '';
-              })()}
-              <button type="button" id="gw-reset" class="btn-press px-4 py-3 rounded-2xl font-bold text-xs border border-[var(--border)] bg-[var(--card)]">↺ ${t('Runde neu', 'New Round')}</button>
-            </div>
-          </div>`;
-
-        box.querySelectorAll('[data-gwdiff]').forEach(btn => {
-          btn.onclick = () => {
-            deckState.guessWordDiff = btn.dataset.gwdiff;
-            deckState.guessWordIdx = 0;
-            renderInteractiveHelper(g);
-          };
-        });
-        box.querySelector('#gw-hit').onclick = () => {
-          ensureAudio();
-          playFanfare();
-          deckState.guessWordScore += 1;
-          deckState.guessWordIdx = (deckState.guessWordIdx + 1) % deckState.guessWordOrder.length;
-          renderInteractiveHelper(g);
-        };
-        box.querySelector('#gw-skip').onclick = () => {
-          deckState.guessWordSkipped += 1;
-          deckState.guessWordIdx = (deckState.guessWordIdx + 1) % deckState.guessWordOrder.length;
-          renderInteractiveHelper(g);
-        };
-        const bank = box.querySelector('#gw-bank');
-        if (bank) bank.onclick = () => {
-          const pts = Number(bank.dataset.gwpts || 0);
-          awardPoints(curTeam.id, pts, pts > 0);
-          shuffleGuessWords();
-          renderInteractiveHelper(g);
-        };
-        box.querySelector('#gw-reset').onclick = () => {
-          shuffleGuessWords();
-          renderInteractiveHelper(g);
-        };
-      } else if (g.interactive === 'who-am-i') {
-        const cats = [
-          ['all', t('Alle', 'All')],
-          ['science', t('🔬 Wissenschaft', '🔬 Science')],
-          ['history', t('🏛️ Politik/Gesch.', '🏛️ Leaders')],
-          ['culture', t('🎭 Kultur/Musik', '🎭 Culture')],
-          ['fiction', t('✨ Figuren', '✨ Fiction')]
-        ];
-        const filteredBase = WHO_AM_I_LIST.filter(p => (deckState.whoCat === 'all' || p.cat === deckState.whoCat) && matchesDiff(p, deckState.whoDiff));
-        const filtered = filteredBase.length ? filteredBase : WHO_AM_I_LIST.filter(p => deckState.whoCat === 'all' || p.cat === deckState.whoCat);
-        const person = filtered[deckState.whoIdx % filtered.length] || WHO_AM_I_LIST[0];
-        const catLabel = (cats.find(c => c[0] === person.cat) || ['', ''])[1];
-        box.innerHTML = `
-          <div class="p-4 sm:p-5 rounded-2xl border-2 border-[#3c4f65] bg-[var(--background)] space-y-3.5 text-center">
-            <div class="flex flex-wrap justify-center gap-1.5">
-              ${cats.map(([k, lbl]) => `
-                <button type="button" data-wcat="${k}" class="wcat-btn btn-press px-2.5 py-1 rounded-xl text-xs font-extrabold border ${deckState.whoCat === k ? 'bg-[#3c4f65] text-white border-[#3c4f65]' : 'bg-[var(--card)] border-[var(--border)]'}">${lbl}</button>
-              `).join('')}
-            </div>
-
-            ${diffBarHtml('whodiff', deckState.whoDiff)}
-
-            ${deckState.whoHidden ? `
-              <div class="p-7 sm:p-8 rounded-3xl border-2 border-dashed border-[#c88d19] bg-[var(--card)] space-y-3">
-                <div class="text-4xl">🙈</div>
-                <div class="text-base sm:text-lg font-extrabold">${t('Name ist noch verborgen!', 'Name is hidden!')}</div>
-                <button type="button" id="who-reveal-main" class="btn-press px-6 py-3.5 rounded-2xl font-extrabold text-base bg-[#1e6b4a] text-white shadow">
-                  👁 ${t('Name anzeigen', 'Show Name')}
-                </button>
-              </div>
-            ` : `
-              <div class="whoami-word rounded-3xl p-6 sm:p-7 shadow-lg space-y-2 select-none">
-                <div class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white/20">${catLabel}</div>
-                <div class="text-3xl sm:text-4xl font-extrabold leading-tight">${escapeHtml(state.lang === 'en' ? person.en : person.de)}</div>
-              </div>
-            `}
-
-            ${deckState.whoHint ? `
-              <div class="p-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-sm font-bold">
-                💡 ${tHtml(person.hintDe, person.hintEn)}
-              </div>
-            ` : ''}
-
-            <div class="flex flex-wrap gap-2">
-              <button type="button" id="who-hint-btn" class="btn-press px-3.5 py-3 rounded-2xl font-extrabold text-sm border border-[var(--border)] bg-[var(--card)]">💡 ${deckState.whoHint ? t('Tipp weg', 'Hide hint') : t('Tipp zeigen', 'Hint')}</button>
-              <button type="button" id="who-hide-btn" class="btn-press px-3.5 py-3 rounded-2xl font-extrabold text-sm border border-[var(--border)] bg-[var(--card)]">${deckState.whoHidden ? '👁 ' + t('Zeigen', 'Show') : '🙈 ' + t('Verbergen', 'Hide')}</button>
-              <button type="button" id="who-next-btn" class="btn-press flex-1 px-4 py-3 rounded-2xl font-extrabold text-sm bg-[#3c4f65] text-white">🔀 ${t('Nächste Person', 'Next Person')}</button>
-            </div>
-          </div>`;
-
-        const revMain = box.querySelector('#who-reveal-main');
-        if (revMain) revMain.onclick = () => { deckState.whoHidden = false; renderInteractiveHelper(g); };
-        box.querySelectorAll('.wcat-btn').forEach(btn => {
-          btn.onclick = () => {
-            deckState.whoCat = btn.dataset.wcat;
-            deckState.whoIdx = 0;
-            deckState.whoHint = false;
-            deckState.whoHidden = true;
-            renderInteractiveHelper(g);
-          };
-        });
-        box.querySelectorAll('[data-whodiff]').forEach(btn => {
-          btn.onclick = () => {
-            deckState.whoDiff = btn.dataset.whodiff;
-            deckState.whoIdx = 0; deckState.whoHint = false; deckState.whoHidden = true;
-            renderInteractiveHelper(g);
-          };
-        });
-        box.querySelector('#who-hint-btn').onclick = () => { deckState.whoHint = !deckState.whoHint; renderInteractiveHelper(g); };
-        box.querySelector('#who-hide-btn').onclick = () => { deckState.whoHidden = !deckState.whoHidden; renderInteractiveHelper(g); };
-        box.querySelector('#who-next-btn').onclick = () => {
-          const availWho = filtered.map((x, idx) => ({ idx, orig: WHO_AM_I_LIST.indexOf(x) })).filter(o => !deckState.whoUsed.includes(o.orig));
-          const whoPool = availWho.length > 0 ? availWho : (deckState.whoUsed = [], filtered.map((x, idx) => ({ idx, orig: WHO_AM_I_LIST.indexOf(x) })));
-          const chosen = whoPool[Math.floor(Math.random() * whoPool.length)];
-          deckState.whoUsed.push(chosen.orig);
-          deckState.whoIdx = chosen.idx;
-          deckState.whoHint = false;
-          deckState.whoHidden = true;
-          renderInteractiveHelper(g);
-        };
-      } else if (g.interactive === 'stop-the-clock') {
-        const target = deckState.clockTarget;
-        const doneResults = deckState.clockResults
-          .map((res, i) => res !== null ? { id: i, tm: state.teams[i], time: res, diff: Math.abs(res - target) } : null)
-          .filter(Boolean);
-        const allDone = doneResults.length === 4;
-        const minDiff = doneResults.length ? Math.min(...doneResults.map(r => r.diff)) : Infinity;
-        const winners = doneResults.filter(r => Math.abs(r.diff - minDiff) < 0.005);
-        const activeTm = state.teams[deckState.clockActiveTeam] || state.teams[0];
-
-        box.innerHTML = `
-          <div class="p-4 sm:p-5 rounded-2xl border-2 border-[#1d4e89] bg-[var(--background)] space-y-4 text-center">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">⏱️ ${t('Zielzeit wählen', 'Pick Target Time')}</span>
-              <div class="flex gap-1.5">
-                ${[[7, t('7s Leicht', '7s Easy')], [10, t('10s Mittel', '10s Med')], [15, t('15s Schwer', '15s Hard')]].map(([sec, lbl]) => `
-                  <button type="button" data-ctarget="${sec}" class="ctarget-btn btn-press px-2.5 py-1 rounded-xl text-xs font-extrabold border ${sec === target ? 'bg-[#1d4e89] text-white border-[#1d4e89]' : 'bg-[var(--card)] border-[var(--border)]'}">${lbl}</button>
-                `).join('')}
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-              ${state.teams.map(tm => {
-                const isAct = tm.id === deckState.clockActiveTeam;
-                const val = deckState.clockResults[tm.id];
-                const isWin = doneResults.length >= 2 && val !== null && Math.abs(Math.abs(val - target) - minDiff) < 0.005;
-                return `
-                  <button type="button" data-cteam="${tm.id}" class="cteam-btn btn-press p-2 rounded-xl border-2 text-xs font-extrabold flex flex-col items-center ${isWin && !deckState.clockRunning ? 'border-[#c88d19] seg-badge-extra' : isAct ? 'border-[#1d4e89] bg-[#1d4e89] text-white' : 'border-[var(--border)] bg-[var(--card)]'}">
-                    <span>${isWin ? '🏆 ' : ''}${tm.emoji}</span>
-                    <span class="truncate max-w-full">${escapeHtml(tm.name)}</span>
-                    <span class="font-mono mt-0.5">${val !== null ? val.toFixed(2) + 's (±' + Math.abs(val - target).toFixed(2) + ')' : '—'}</span>
-                  </button>`;
-              }).join('')}
-            </div>
-
-            <div id="clock-display-box" class="${deckState.clockHidden ? 'clock-curtain' : 'bg-[var(--card)] border-2 border-[#1d4e89]'} rounded-3xl p-6 sm:p-8 shadow-inner select-none">
-              <div class="text-xs font-bold uppercase tracking-widest opacity-80 mb-1">${activeTm.emoji} ${escapeHtml(activeTm.name)} • ${t('Ziel:', 'Target:')} ${target},00s</div>
-              <div id="clock-readout" class="text-4xl sm:text-5xl font-extrabold font-mono tabular-nums">
-                ${deckState.clockRunning
-                  ? (deckState.clockHidden ? '🙈 ?.?? s' : '0.00 s')
-                  : (deckState.clockResults[deckState.clockActiveTeam] !== null ? deckState.clockResults[deckState.clockActiveTeam].toFixed(2) + ' s' : '0.00 s')}
-              </div>
-              <div id="clock-sub" class="text-xs font-semibold opacity-80 mt-2">
-                ${deckState.clockRunning
-                  ? (deckState.clockHidden ? t('Zähle im Kopf mit und drücke STOPP!', 'Count in your head and hit STOP!') : t('Achtung – gleich unsichtbar!', 'Watch out — hiding soon!'))
-                  : t('Drücke START – nach 1,5 Sek. verschwindet die Zeit!', 'Press START — timer hides after 1.5 sec!')}
-              </div>
-            </div>
-
-            <button type="button" id="clock-action-btn" class="btn-press w-full py-4 rounded-2xl font-extrabold text-lg text-white shadow" style="background:${deckState.clockRunning ? '#c0392b' : '#1e6b4a'}">
-              ${deckState.clockRunning ? '⏹ ' + t('STOPP!', 'STOP!') : '▶ ' + t(`START (${activeTm.name})`, `START (${activeTm.name})`)}
-            </button>
-
-            ${doneResults.length >= 2 && !deckState.clockRunning ? `
-              <div class="p-3.5 rounded-2xl seg-badge-team border border-[#1e6b4a]/30 space-y-2">
-                <div class="text-sm sm:text-base font-extrabold">
-                  🏆 ${allDone ? t('Gewinner:', 'Winner:') : t('Aktuell vorne:', 'Currently closest:')} ${winners.map(w => w.tm.emoji + ' ' + w.tm.name + ' (±' + w.diff.toFixed(2) + 's)').join(' & ')}
-                </div>
-                <div class="flex flex-wrap gap-2 justify-center">
-                  ${winners.map(w => {
-                    const pts = w.diff <= 0.15 ? 3 : 2;
-                    return `<button type="button" data-clockwin="${w.id}:${pts}" class="clockwin-btn btn-press px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-[#1e6b4a] text-white">${w.diff <= 0.15 ? '🎯 ' : '🏆 '}${t(`+${pts} Pkt an ${w.tm.name}`, `+${pts} pts to ${w.tm.name}`)}</button>`;
-                  }).join('')}
-                </div>
-              </div>
-            ` : ''}
-
-            <button type="button" id="clock-reset-btn" class="btn-press px-4 py-2.5 rounded-xl font-bold text-xs border border-[var(--border)] bg-[var(--card)]">↺ ${t('Neue Runde (alle löschen)', 'New Round (clear all)')}</button>
-          </div>`;
-
-        box.querySelectorAll('.ctarget-btn').forEach(btn => {
-          btn.onclick = () => {
-            if (deckState.clockRunning) return;
-            deckState.clockTarget = Number(btn.dataset.ctarget);
-            deckState.clockResults = [null, null, null, null];
-            renderInteractiveHelper(g);
-          };
-        });
-        box.querySelectorAll('.cteam-btn').forEach(btn => {
-          btn.onclick = () => {
-            if (deckState.clockRunning) return;
-            deckState.clockActiveTeam = Number(btn.dataset.cteam);
-            renderInteractiveHelper(g);
-          };
-        });
-        box.querySelector('#clock-action-btn').onclick = () => {
-          ensureAudio();
-          if (!deckState.clockRunning) {
-            deckState.clockRunning = true;
-            deckState.clockHidden = false;
-            deckState.clockStartMs = performance.now();
-            renderInteractiveHelper(g);
-
-            const tick = () => {
-              if (!deckState.clockRunning) return;
-              const elapsed = (performance.now() - deckState.clockStartMs) / 1000;
-              const ro = document.getElementById('clock-readout');
-              if (ro && !deckState.clockHidden) {
-                ro.textContent = elapsed.toFixed(2) + ' s';
-              }
-              deckState.clockRaf = requestAnimationFrame(tick);
-            };
-            deckState.clockRaf = requestAnimationFrame(tick);
-
-            deckState.clockTimerHide = setTimeout(() => {
-              if (!deckState.clockRunning) return;
-              deckState.clockHidden = true;
-              const dbox = document.getElementById('clock-display-box');
-              const ro = document.getElementById('clock-readout');
-              if (dbox) {
-                dbox.className = 'clock-curtain rounded-3xl p-6 sm:p-8 shadow-inner select-none';
-              }
-              if (ro) ro.textContent = '🙈 ?.?? s';
-              const sub = document.getElementById('clock-sub');
-              if (sub) sub.textContent = t('Zähle im Kopf mit und drücke STOPP!', 'Count in your head and hit STOP!');
-            }, 1500);
-          } else {
-            const elapsed = (performance.now() - deckState.clockStartMs) / 1000;
-            stopClockGame();
-            deckState.clockHidden = false;
-            deckState.clockResults[deckState.clockActiveTeam] = elapsed;
-            const diff = Math.abs(elapsed - target);
-            if (diff <= 0.15) { playFanfare(); fireConfetti(70); showToast(t('🎯 VOLLTREFFER!!', '🎯 BULLSEYE!!')); }
-            else playTick();
-            // Auto-move to next team without result yet
-            const nextEmpty = state.teams.findIndex(tm => deckState.clockResults[tm.id] === null);
-            if (nextEmpty >= 0) deckState.clockActiveTeam = nextEmpty;
-            renderInteractiveHelper(g);
-          }
-        };
-        box.querySelectorAll('.clockwin-btn').forEach(btn => {
-          btn.onclick = () => {
-            const [id, pts] = btn.dataset.clockwin.split(':');
-            awardPoints(Number(id), Number(pts), true);
-            deckState.clockResults = [null, null, null, null];
-            deckState.clockActiveTeam = 0;
-            renderInteractiveHelper(g);
-          };
-        });
-        box.querySelector('#clock-reset-btn').onclick = () => {
-          stopClockGame();
-          deckState.clockResults = [null, null, null, null];
-          deckState.clockActiveTeam = 0;
-          renderInteractiveHelper(g);
-        };
-      } else if (g.interactive === 'estimate-duel') {
-        const estPool = ESTIMATE_QUESTIONS.map((item, i) => matchesDiff(item, deckState.estDiff) ? i : -1).filter(i => i >= 0);
-        if (estPool.length && !estPool.includes(deckState.estIdx)) {
-          deckState.estIdx = estPool[Math.floor(Math.random() * estPool.length)];
-          deckState.estGuesses = ['', '', '', ''];
-          deckState.estRevealed = false;
-        }
-        const q = ESTIMATE_QUESTIONS[deckState.estIdx] || ESTIMATE_QUESTIONS[0];
-        const parsed = deckState.estGuesses.map((val, i) => {
-          const cleaned = String(val).trim().replace(',', '.');
-          const num = cleaned === '' ? NaN : Number(cleaned);
-          return Number.isFinite(num) ? { id: i, tm: state.teams[i], num, diff: Math.abs(num - q.ans) } : null;
-        }).filter(Boolean);
-        const minDiff = parsed.length ? Math.min(...parsed.map(r => r.diff)) : Infinity;
-        const winners = parsed.filter(r => Math.abs(r.diff - minDiff) < 1e-6);
-
-        box.innerHTML = `
-          <div class="p-4 sm:p-5 rounded-2xl border-2 border-[#8f4f12] bg-[var(--background)] space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">📏 ${t('Alle 4 Teams schätzen!', 'All 4 Teams Guess!')}</span>
-              <span class="px-2.5 py-1 rounded-full text-xs font-extrabold seg-badge-extra">+2 Pkt</span>
-            </div>
-
-            ${diffBarHtml('estdiff', deckState.estDiff)}
-
-            <div class="text-lg sm:text-xl font-extrabold leading-snug text-center py-1">${tHtml(q.qDe, q.qEn)}</div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              ${state.teams.map(tm => {
-                const entry = parsed.find(x => x.id === tm.id);
-                const isWin = deckState.estRevealed && entry && Math.abs(entry.diff - minDiff) < 1e-6;
-                return `
-                  <div class="p-3 rounded-2xl border-2 flex items-center justify-between gap-2 ${isWin ? 'border-[#1e6b4a] seg-badge-team' : 'border-[var(--border)] bg-[var(--card)]'}">
-                    <label for="est-inp-${tm.id}" class="font-extrabold text-sm flex items-center gap-1.5 min-w-0">
-                      <span class="text-xl shrink-0">${isWin ? '🏆' : tm.emoji}</span>
-                      <span class="leading-tight break-words">${escapeHtml(tm.name)}</span>
-                    </label>
-                    <input id="est-inp-${tm.id}" data-est="${tm.id}" type="number" step="any" inputmode="decimal" value="${escapeHtml(deckState.estGuesses[tm.id])}" placeholder="?" class="est-inp w-24 px-2.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-right font-extrabold text-base text-[var(--foreground)]" />
-                  </div>`;
-              }).join('')}
-            </div>
-
-            ${deckState.estRevealed ? `
-              <div class="p-4 rounded-2xl bg-[var(--card)] border-2 border-[#1e6b4a] text-center space-y-2.5">
-                <div class="text-xs font-extrabold uppercase text-[#1e6b4a]">✅ ${t('Echte Antwort', 'Exact Answer')}</div>
-                <div class="text-3xl font-extrabold">${q.ans.toLocaleString(state.lang === 'en' ? 'en-US' : 'de-AT')} ${escapeHtml(q.unit.includes(' / ') ? t(q.unit.split(' / ')[0], q.unit.split(' / ')[1]) : q.unit)}</div>
-                ${winners.length > 0 ? `
-                  <div class="text-sm font-extrabold">
-                    🏆 ${t('Am nächsten:', 'Closest:')} ${winners.map(w => `${w.tm.emoji} ${w.tm.name} (${w.num}, ±${w.diff.toLocaleString('de-AT')})`).join(' & ')}
-                  </div>
-                  <div class="flex flex-wrap gap-2 justify-center">
-                    ${winners.map(w => {
-                      const pts = w.diff === 0 ? 3 : winners.length > 1 ? 1 : 2;
-                      return `<button type="button" data-estwin="${w.id}:${pts}" class="estwin-btn btn-press px-4 py-2.5 rounded-xl font-extrabold text-sm bg-[#1e6b4a] text-white">${t(`+${pts} Pkt an ${w.tm.name}`, `+${pts} pts to ${w.tm.name}`)}</button>`;
-                    }).join('')}
-                  </div>
-                ` : `<div class="text-xs text-[var(--muted-foreground)]">${t('Tragt oben die Schätzungen ein!', 'Enter guesses above to auto-pick a winner!')}</div>`}
-              </div>
-            ` : ''}
-
-            <div class="flex flex-wrap gap-2">
-              <button type="button" id="est-reveal-btn" class="btn-press flex-1 px-4 py-3 rounded-2xl font-extrabold text-sm bg-[#c88d19] text-white">${deckState.estRevealed ? '🙈 ' + t('Lösung verbergen', 'Hide Answer') : '👁 ' + t('Lösung & Gewinner!', 'Reveal & Winner!')}</button>
-              <button type="button" id="est-next-btn" class="btn-press flex-1 px-4 py-3 rounded-2xl font-extrabold text-sm bg-[#8f4f12] text-white">🔀 ${t('Nächste Frage', 'Next Question')}</button>
-            </div>
-          </div>`;
-
-        box.querySelectorAll('.est-inp').forEach(inp => {
-          inp.oninput = () => {
-            deckState.estGuesses[Number(inp.dataset.est)] = inp.value;
-          };
-        });
-        box.querySelectorAll('[data-estdiff]').forEach(btn => {
-          btn.onclick = () => {
-            deckState.estDiff = btn.dataset.estdiff;
-            const pIdx = ESTIMATE_QUESTIONS.map((item, i) => matchesDiff(item, deckState.estDiff) ? i : -1).filter(i => i >= 0);
-            if (pIdx.length) deckState.estIdx = pIdx[Math.floor(Math.random() * pIdx.length)];
-            deckState.estGuesses = ['', '', '', '']; deckState.estRevealed = false;
-            renderInteractiveHelper(g);
-          };
-        });
-        box.querySelector('#est-reveal-btn').onclick = () => {
-          deckState.estRevealed = !deckState.estRevealed;
-          if (deckState.estRevealed) { playFanfare(); fireConfetti(55); }
-          renderInteractiveHelper(g);
-        };
-        box.querySelectorAll('.estwin-btn').forEach(btn => {
-          btn.onclick = () => {
-            const [id, pts] = btn.dataset.estwin.split(':');
-            awardPoints(Number(id), Number(pts), true);
-          };
-        });
-        box.querySelector('#est-next-btn').onclick = () => {
-          const availE = estPool.filter(i => !deckState.estUsed.includes(i));
-          const pickE = availE.length ? availE : (deckState.estUsed = [], estPool);
-          deckState.estIdx = pickE[Math.floor(Math.random() * pickE.length)];
-          if (!deckState.estUsed.includes(deckState.estIdx)) deckState.estUsed.push(deckState.estIdx);
-          deckState.estGuesses = ['', '', '', ''];
-          deckState.estRevealed = false;
-          renderInteractiveHelper(g);
-        };
-      } else if (g.interactive === 'match-partner') {
-        const pr = MATCH_PROMPTS[deckState.matchIdx] || MATCH_PROMPTS[0];
-        const curTeam = state.teams[state.selectedAwardTeam] || state.teams[0];
-        const isShout = deckState.matchMode === 'shout';
-        box.innerHTML = `
-          <div class="p-4 sm:p-5 rounded-2xl border-2 border-[#0e7490] bg-[var(--background)] space-y-3.5 text-center">
-            <div class="flex flex-wrap justify-center gap-1.5">
-              <button type="button" id="mp-m-shout" class="btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold border ${isShout ? 'bg-[#0e7490] text-white border-[#0e7490]' : 'bg-[var(--card)] border-[var(--border)]'}">📢 ${t('3-2-1 Rufen', '3-2-1 Shout')}</button>
-              <button type="button" id="mp-m-type" class="btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold border ${!isShout ? 'bg-[#0e7490] text-white border-[#0e7490]' : 'bg-[var(--card)] border-[var(--border)]'}">🤫 ${t('Geheim tippen', 'Secret Type-in')}</button>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)] mb-1">${curTeam.emoji} ${escapeHtml(curTeam.name)}</div>
-              <div class="text-xl sm:text-2xl font-extrabold leading-snug">${tHtml(pr.de, pr.en)}</div>
-            </div>
-
-            <div class="text-xs font-semibold text-[var(--muted-foreground)]">
-              ${t('Solo-Spieler? Wähle 1 Joker-Partner aus einem anderen Team!', 'Solo player? Pick 1 Joker helper from another team!')}
-            </div>
-
-            ${isShout ? `
-              <div id="mp-shout-box" class="${deckState.matchCountdown ? 'match-shout' : 'bg-[var(--card)] border border-[var(--border)]'} rounded-2xl p-5 space-y-2">
-                <div id="mp-cd-text" class="text-4xl sm:text-5xl font-extrabold leading-none">
-                  ${deckState.matchCountdown || '3 – 2 – 1'}
-                </div>
-                <div class="text-xs font-bold opacity-85">${deckState.matchCountdown ? '' : t('Beide rufen exakt gleichzeitig ihre Antwort!', 'Both shout your answer at the exact same moment!')}</div>
-              </div>
-              <button type="button" id="mp-shout-btn" class="btn-press w-full py-4 rounded-2xl font-extrabold text-lg bg-[#b83227] text-white shadow">
-                📢 ${t('3-2-1 Countdown starten!', 'Start 3-2-1 Countdown!')}
-              </button>
-            ` : `
-              ${!deckState.matchRevealed ? `
-                <div class="space-y-2.5 text-left">
-                  <div class="p-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2">
-                    <div class="text-xs font-extrabold">👤 ${t('Partner A (geheim)', 'Partner A (secret)')}</div>
-                    ${deckState.matchLockedA
-                      ? `<div class="text-sm font-bold text-[#1e6b4a]">🔒 ${t('Eingeloggt! Weitergeben an Partner B.', 'Locked in! Pass to Partner B.')}</div>`
-                      : `<div class="flex gap-2">
-                          <input id="mp-inp-a" type="text" value="${escapeHtml(deckState.matchAnsA)}" placeholder="${t('Antwort…', 'Answer…')}" class="flex-1 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm font-bold" />
-                          <button type="button" id="mp-lock-a" class="btn-press px-4 py-2 rounded-xl font-extrabold text-xs bg-[#0e7490] text-white">OK</button>
-                        </div>`}
-                  </div>
-                  <div class="p-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2">
-                    <div class="text-xs font-extrabold">👤 ${t('Partner B (geheim)', 'Partner B (secret)')}</div>
-                    ${deckState.matchLockedB
-                      ? `<div class="text-sm font-bold text-[#1e6b4a]">🔒 ${t('Eingeloggt!', 'Locked in!')}</div>`
-                      : `<div class="flex gap-2">
-                          <input id="mp-inp-b" type="text" value="${escapeHtml(deckState.matchAnsB)}" placeholder="${t('Antwort…', 'Answer…')}" class="flex-1 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm font-bold" />
-                          <button type="button" id="mp-lock-b" class="btn-press px-4 py-2 rounded-xl font-extrabold text-xs bg-[#0e7490] text-white">OK</button>
-                        </div>`}
-                  </div>
-                </div>
-                ${deckState.matchLockedA && deckState.matchLockedB ? `
-                  <button type="button" id="mp-reveal-btn" class="btn-press w-full py-4 rounded-2xl font-extrabold text-lg bg-[#c88d19] text-white">🎉 ${t('GLEICHZEITIG AUFDECKEN!', 'REVEAL TOGETHER!')}</button>
-                ` : ''}
-              ` : `
-                <div class="grid grid-cols-2 gap-2.5">
-                  <div class="p-4 rounded-2xl bg-[var(--card)] border-2 border-[#0e7490]">
-                    <div class="text-xs font-bold text-[var(--muted-foreground)]">Partner A</div>
-                    <div class="text-xl font-extrabold mt-1">${escapeHtml(deckState.matchAnsA || '—')}</div>
-                  </div>
-                  <div class="p-4 rounded-2xl bg-[var(--card)] border-2 border-[#0e7490]">
-                    <div class="text-xs font-bold text-[var(--muted-foreground)]">Partner B</div>
-                    <div class="text-xl font-extrabold mt-1">${escapeHtml(deckState.matchAnsB || '—')}</div>
-                  </div>
-                </div>
-              `}
-            `}
-
-            <div class="flex flex-wrap gap-2 pt-1">
-              <button type="button" id="mp-win-btn" class="btn-press flex-1 px-3 py-3 rounded-2xl font-extrabold text-sm bg-[#1e6b4a] text-white">✅ ${t('Gleich! (+2 Pkt)', 'Match! (+2 pts)')}</button>
-              <button type="button" id="mp-next-btn" class="btn-press flex-1 px-3 py-3 rounded-2xl font-extrabold text-sm bg-[#0e7490] text-white">🔀 ${t('Nächste Frage', 'Next Prompt')}</button>
-            </div>
-          </div>`;
-
-        box.querySelector('#mp-m-shout').onclick = () => { stopMatchCountdown(); deckState.matchMode = 'shout'; renderInteractiveHelper(g); };
-        box.querySelector('#mp-m-type').onclick = () => { stopMatchCountdown(); deckState.matchMode = 'type'; renderInteractiveHelper(g); };
-        const sbtn = box.querySelector('#mp-shout-btn');
-        if (sbtn) sbtn.onclick = () => {
-          ensureAudio();
-          stopMatchCountdown();
-          let step = 3;
-          deckState.matchCountdown = '3';
-          playTick();
-          renderInteractiveHelper(g);
-          deckState.matchShoutTimer = setInterval(() => {
-            step -= 1;
-            const txt = document.getElementById('mp-cd-text');
-            if (step > 0) {
-              deckState.matchCountdown = String(step);
-              playTick();
-              if (txt) txt.textContent = deckState.matchCountdown;
-            } else {
-              stopMatchCountdown();
-              deckState.matchCountdown = t('JETZT!', 'NOW!');
-              playFanfare();
-              const sbox = document.getElementById('mp-shout-box');
-              if (sbox) sbox.className = 'match-shout rounded-2xl p-5 space-y-2';
-              if (txt) txt.textContent = deckState.matchCountdown;
-            }
-          }, 850);
-        };
-        const la = box.querySelector('#mp-lock-a');
-        if (la) la.onclick = () => {
-          const val = (box.querySelector('#mp-inp-a').value || '').trim();
-          if (!val) return;
-          deckState.matchAnsA = val;
-          deckState.matchLockedA = true;
-          renderInteractiveHelper(g);
-        };
-        const lb = box.querySelector('#mp-lock-b');
-        if (lb) lb.onclick = () => {
-          const val = (box.querySelector('#mp-inp-b').value || '').trim();
-          if (!val) return;
-          deckState.matchAnsB = val;
-          deckState.matchLockedB = true;
-          renderInteractiveHelper(g);
-        };
-        const rv = box.querySelector('#mp-reveal-btn');
-        if (rv) rv.onclick = () => {
-          deckState.matchRevealed = true;
-          playFanfare();
-          if (deckState.matchAnsA.toLowerCase() === deckState.matchAnsB.toLowerCase()) fireConfetti(70);
-          renderInteractiveHelper(g);
-        };
-        box.querySelector('#mp-win-btn').onclick = () => {
-          awardPoints(curTeam.id, 2, true);
-          fireConfetti(60);
-        };
-        box.querySelector('#mp-next-btn').onclick = () => {
-          stopMatchCountdown();
-          deckState.matchIdx = drawFromPool(MATCH_PROMPTS.length, deckState.matchUsed, deckState.matchIdx);
-          deckState.matchAnsA = ''; deckState.matchAnsB = '';
-          deckState.matchLockedA = false; deckState.matchLockedB = false;
-          deckState.matchRevealed = false;
-          renderInteractiveHelper(g);
-        };
-      } else if (g.interactive === 'riddles' || g.interactive === 'mind-cards') {
-        const map = {
-          riddles: { list: RIDDLE_CARDS, idxKey: 'riddleIdx', showKey: 'riddleShown', color: '#6b4c9a', label: t('🧩 Rätsel-Karte', '🧩 Riddle Card') },
-          'mind-cards': { list: MIND_CARDS, idxKey: 'mindIdx', showKey: 'mindShown', color: '#25638b', label: t('🧠 Denk-Aufgabe', '🧠 Mind Challenge') }
-        };
-        const cfg = map[g.interactive];
-        const dKey = g.interactive === 'riddles' ? 'riddleDiff' : 'mindDiff';
-        const dAttr = g.interactive === 'riddles' ? 'riddlediff' : 'minddiff';
-        const dPool = cfg.list.map((item, i) => matchesDiff(item, deckState[dKey]) ? i : -1).filter(i => i >= 0);
-        if (dPool.length && !dPool.includes(deckState[cfg.idxKey])) {
-          deckState[cfg.idxKey] = dPool[Math.floor(Math.random() * dPool.length)];
-          deckState[cfg.showKey] = false;
-        }
-        const card = cfg.list[deckState[cfg.idxKey]] || cfg.list[0];
-        const shown = deckState[cfg.showKey];
-        const diffBadge = card.diff === 2 ? t('Schwer • +2 Pkt', 'Hard • +2 pts') : t('Mittel • +1 Pkt', 'Medium • +1 pt');
-        box.innerHTML = `
-          <div class="p-4 sm:p-5 rounded-2xl border-2 bg-[var(--background)] space-y-3" style="border-color:${cfg.color}">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">${cfg.label}</span>
-              <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${card.diff === 2 ? 'seg-badge-solo' : 'seg-badge-team'}">${diffBadge}</span>
-            </div>
-            ${diffBarHtml(dAttr, deckState[dKey])}
-            <div class="text-lg sm:text-xl font-extrabold leading-snug py-1">${tHtml(card.qDe, card.qEn)}</div>
-            ${shown ? `
-              <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
-                <div class="text-xs font-extrabold uppercase text-[#1e6b4a] mb-0.5">✅ ${t('Lösung', 'Answer')}</div>
-                <div class="text-base sm:text-lg font-extrabold">${tHtml(card.aDe, card.aEn)}</div>
-              </div>
-            ` : ''}
-            <div class="flex flex-wrap gap-2">
-              <button type="button" id="ih-toggle" class="btn-press flex-1 px-4 py-3 rounded-2xl font-extrabold text-sm border border-[var(--border)] bg-[var(--card)]">${shown ? t('🙈 Lösung verbergen', '🙈 Hide Answer') : t('👁 Lösung zeigen', '👁 Show Answer')}</button>
-              <button type="button" id="ih-next" class="btn-press flex-1 px-4 py-3 rounded-2xl font-extrabold text-sm text-white" style="background:${cfg.color}">🔀 ${t('Nächste Karte', 'Next Card')}</button>
-            </div>
-          </div>`;
-        box.querySelectorAll(`[data-${dAttr}]`).forEach(btn => {
-          btn.onclick = () => {
-            deckState[dKey] = btn.getAttribute(`data-${dAttr}`);
-            const pIdx = cfg.list.map((item, i) => matchesDiff(item, deckState[dKey]) ? i : -1).filter(i => i >= 0);
-            if (pIdx.length) deckState[cfg.idxKey] = pIdx[Math.floor(Math.random() * pIdx.length)];
-            deckState[cfg.showKey] = false;
-            renderInteractiveHelper(g);
-          };
-        });
-        box.querySelector('#ih-toggle').onclick = () => {
-          deckState[cfg.showKey] = !deckState[cfg.showKey];
-          renderInteractiveHelper(g);
-        };
-        box.querySelector('#ih-next').onclick = () => {
-          if (g.interactive === 'riddles') {
-            const availR = dPool.filter(i => !deckState.riddleUsed.includes(i));
-            const pickR = availR.length ? availR : (deckState.riddleUsed = [], dPool);
-            deckState[cfg.idxKey] = pickR[Math.floor(Math.random() * pickR.length)];
-            if (!deckState.riddleUsed.includes(deckState[cfg.idxKey])) deckState.riddleUsed.push(deckState[cfg.idxKey]);
-          } else {
-            deckState[cfg.idxKey] = dPool[Math.floor(Math.random() * dPool.length)];
-          }
-          deckState[cfg.showKey] = false;
-          renderInteractiveHelper(g);
-        };
-      } else if (g.interactive === 'schwarzer-peter') {
-        const picked = deckState.peterPicked;
         const n = deckState.peterCount;
-        const riskInfo = {
-          4: t('4 Karten: Sicher = +1 Pkt • Peter = 0 Pkt', '4 cards: Safe = +1 pt • Peter = 0 pts'),
-          3: t('3 Karten: Sicher = +2 Pkt • Peter = 0 Pkt', '3 cards: Safe = +2 pts • Peter = 0 pts'),
-          2: t('2 Karten: Sicher = +3 Pkt • Peter = −1 Pkt', '2 cards: Safe = +3 pts • Peter = −1 pt')
-        }[n];
         const safePts = n === 4 ? 1 : n === 3 ? 2 : 3;
         const failPts = n === 2 ? -1 : 0;
+        const curTeam = state.teams[state.selectedAwardTeam] || state.teams[0];
+        const riskInfo = {
+          4: t('4 echte Karten: Kein Peter = +1 • Peter = 0', '4 real cards: Safe = +1 • Peter = 0'),
+          3: t('3 echte Karten: Kein Peter = +2 • Peter = 0', '3 real cards: Safe = +2 • Peter = 0'),
+          2: t('2 echte Karten: Kein Peter = +3 • Peter = −1', '2 real cards: Safe = +3 • Peter = −1')
+        }[n];
 
         box.innerHTML = `
-          <div class="p-4 sm:p-5 rounded-2xl border-2 border-[#2c3e50] bg-[var(--background)] space-y-4">
+          <div class="p-4 sm:p-5 rounded-2xl border-2 border-[#2c3e50] bg-[var(--background)] space-y-4 text-center">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">${t('🃏 Digitales Kartenziehen', '🃏 Digital Card Draw')}</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">🃏 ${t('Mit echten Karten', 'Played with real cards')}</span>
               <div class="flex gap-1.5">
                 ${[4, 3, 2].map(c => `
                   <button type="button" data-pcount="${c}" class="pcount-btn btn-press px-2.5 py-1.5 rounded-xl text-xs font-extrabold border ${c === n ? 'bg-[#2c3e50] text-white border-[#2c3e50]' : 'bg-[var(--card)] border-[var(--border)]'}">${c} (${c === 4 ? t('Leicht', 'Easy') : c === 3 ? t('Mittel', 'Med') : t('Schwer', 'Hard')})</button>
                 `).join('')}
               </div>
             </div>
-            <div class="text-xs sm:text-sm font-bold text-center text-[var(--muted-foreground)]">${riskInfo}</div>
-            <div class="grid ${n === 2 ? 'grid-cols-2' : n === 3 ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'} gap-3">
-              ${deckState.peterCards.map((val, i) => {
-                const isRevealed = picked !== -1;
-                const isMine = picked === i;
-                if (!isRevealed) {
-                  return `
-                    <button type="button" data-pick="${i}" class="pcard-btn btn-press card-back-pattern rounded-2xl h-28 sm:h-32 flex flex-col items-center justify-center shadow-md cursor-pointer border-2 border-white/40">
-                      <span class="text-3xl font-extrabold">?</span>
-                      <span class="text-xs font-bold mt-1 opacity-90">${t('Karte', 'Card')} ${i + 1}</span>
-                    </button>`;
-                }
-                const isPeter = val === 'peter';
-                return `
-                  <div class="rounded-2xl h-28 sm:h-32 flex flex-col items-center justify-center border-2 p-2 text-center pop-in ${isMine ? 'ring-4 ring-[#c88d19] scale-105' : 'opacity-50'}" style="background:${isPeter ? '#c0392b' : '#1e6b4a'}; color:#fff; border-color:rgba(255,255,255,0.6);">
-                    <span class="text-3xl">${isPeter ? '🃏' : '⭐'}</span>
-                    <span class="text-xs font-extrabold mt-1">${isPeter ? t('SCHWARZER PETER', 'BLACK PETER') : t('SICHER!', 'SAFE!')}</span>
-                  </div>`;
-              }).join('')}
+
+            <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+              <div class="text-3xl leading-none">${Array(n).fill('🂠').join(' ')}</div>
+              <div class="text-sm font-extrabold pt-1">${riskInfo}</div>
+              <div class="text-xs text-[var(--muted-foreground)] font-semibold">${t(`Team ${curTeam.name} zieht 1 echte Karte`, `${curTeam.name} draws 1 real card`)}</div>
             </div>
-            ${picked !== -1 ? `
-              <div class="p-3 rounded-2xl text-center font-extrabold text-base sm:text-lg ${deckState.peterCards[picked] === 'peter' ? 'seg-badge-solo border border-[#c0392b]/30' : 'seg-badge-team border border-[#1e6b4a]/30'}">
-                ${deckState.peterCards[picked] === 'peter'
-                  ? t(`Oh nein! Schwarzer Peter! Ergebnis: ${failPts} Pkt`, `Oh no! Black Peter! Result: ${failPts} pts`)
-                  : t(`Glück gehabt! Ergebnis: +${safePts} Pkt`, `Lucky draw! Result: +${safePts} pts`)}
-              </div>
-              <button type="button" id="ih-peter-reset" class="btn-press w-full py-3 rounded-2xl font-extrabold text-sm bg-[#2c3e50] text-white">🔀 ${t('Neu mischen & ziehen', 'Shuffle & Draw Again')}</button>
-            ` : ''}
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="sp-safe-btn" class="btn-press py-4 px-2 rounded-2xl font-extrabold text-sm sm:text-base bg-[#1e6b4a] text-white shadow">
+                ✅ ${t('Kein Peter!', 'Safe!')} (+${safePts})
+              </button>
+              <button type="button" id="sp-fail-btn" class="btn-press py-4 px-2 rounded-2xl font-extrabold text-sm sm:text-base bg-[#b83227] text-white shadow">
+                🃏 ${t('Peter!', 'Black Peter!')} (${failPts})
+              </button>
+            </div>
           </div>`;
+
         box.querySelectorAll('.pcount-btn').forEach(btn => {
           btn.onclick = () => {
-            initPeterDeck(Number(btn.dataset.pcount));
+            deckState.peterCount = Number(btn.dataset.pcount);
             renderInteractiveHelper(g);
           };
         });
-        box.querySelectorAll('.pcard-btn').forEach(btn => {
-          btn.onclick = () => {
-            const idx = Number(btn.dataset.pick);
-            deckState.peterPicked = idx;
-            ensureAudio();
-            if (deckState.peterCards[idx] === 'peter') playAlarm();
-            else { playFanfare(); fireConfetti(45); }
-            renderInteractiveHelper(g);
-          };
-        });
-        const rst = box.querySelector('#ih-peter-reset');
-        if (rst) rst.onclick = () => { initPeterDeck(deckState.peterCount); renderInteractiveHelper(g); };
+        box.querySelector('#sp-safe-btn').onclick = () => {
+          ensureAudio();
+          playFanfare();
+          fireConfetti(60);
+          awardPoints(curTeam.id, safePts, true);
+        };
+        box.querySelector('#sp-fail-btn').onclick = () => {
+          ensureAudio();
+          playAlarm();
+          awardPoints(curTeam.id, failPts, false);
+        };
       } else if (g.interactive === 'split-or-steal') {
         const tA = state.teams[deckState.sosTeamA];
         const tB = state.teams[deckState.sosTeamB];
@@ -4459,6 +3500,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
           renderInteractiveHelper(g);
         };
       } else if (g.interactive === 'box-ideas') {
+        const bPool = BOX_IDEAS.map((item, i) => item.diff === deckState.boxDiff ? i : -1).filter(i => i >= 0);
+        if (bPool.length && !bPool.includes(deckState.boxIdx)) {
+          deckState.boxIdx = bPool[Math.floor(Math.random() * bPool.length)];
+        }
         const idea = BOX_IDEAS[deckState.boxIdx] || BOX_IDEAS[0];
         box.innerHTML = `
           <div class="p-4 rounded-2xl border-2 border-[#7d5a3c] bg-[var(--background)] space-y-3 text-center">
@@ -4474,11 +3519,15 @@ Check your Browserslist config to be sure that your targets are set up correctly
           btn.onclick = () => {
             deckState.boxDiff = Number(btn.dataset.boxdiff);
             setTimerDuration(deckState.boxDiff === 2 ? 5 : 10);
+            const nextP = BOX_IDEAS.map((item, i) => item.diff === deckState.boxDiff ? i : -1).filter(i => i >= 0);
+            if (nextP.length) deckState.boxIdx = nextP[Math.floor(Math.random() * nextP.length)];
             renderInteractiveHelper(g);
           };
         });
         box.querySelector('#ih-next').onclick = () => {
-          deckState.boxIdx = pickNextIdx(deckState.boxIdx, BOX_IDEAS.length);
+          const other = bPool.filter(i => i !== deckState.boxIdx);
+          const pickFrom = other.length ? other : bPool;
+          deckState.boxIdx = pickFrom[Math.floor(Math.random() * pickFrom.length)];
           renderInteractiveHelper(g);
         };
       } else if (g.interactive === 'tower-twists') {
