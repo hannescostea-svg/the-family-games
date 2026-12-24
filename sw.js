@@ -1,4 +1,4 @@
-const CACHE_NAME = 'family-games-v2';
+const CACHE_NAME = 'family-games-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -22,6 +22,19 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  const isNav = e.request.mode === 'navigate' || e.request.url.endsWith('.html');
+  if (isNav) {
+    e.respondWith(
+      fetch(e.request).then((res) => {
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
+        }
+        return res;
+      }).catch(() => caches.match(e.request).then((c) => c || caches.match('./index.html')))
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then((cached) =>
       cached || fetch(e.request).then((res) => {
