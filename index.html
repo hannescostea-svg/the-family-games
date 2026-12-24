@@ -622,7 +622,14 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 id="score-heading" class="text-2xl font-extrabold"></h2>
-            <p id="score-round-text" class="text-sm font-bold text-[var(--muted-foreground)] mt-0.5"></p>
+            <div class="flex flex-wrap items-center gap-2 mt-1">
+              <p id="score-round-text" class="text-sm font-bold text-[var(--muted-foreground)]"></p>
+              <div class="flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2 py-0.5 text-xs font-extrabold">
+                <span id="max-round-label" class="text-[var(--muted-foreground)]"></span>
+                <button type="button" data-maxr="2" class="maxr-btn px-1.5 py-0.5 rounded btn-press">2</button>
+                <button type="button" data-maxr="3" class="maxr-btn px-1.5 py-0.5 rounded btn-press">3</button>
+              </div>
+            </div>
           </div>
           <div class="flex flex-wrap gap-2">
             <button type="button" id="next-round-btn" class="btn-press px-4 py-2.5 rounded-xl font-extrabold text-sm bg-[#1e6b4a] text-white"></button>
@@ -1025,7 +1032,7 @@
         category: 'mind',
         icon: '🌍',
         color: '#1f6f8b',
-        timeSec: 60,
+        timeSec: 30,
         shortDe: 'Geografie',
         shortEn: 'Geography',
         nameDe: 'Geografie',
@@ -1053,7 +1060,7 @@
         category: 'mind',
         icon: '🧩',
         color: '#6b4c9a',
-        timeSec: 60,
+        timeSec: 30,
         shortDe: 'Rätsel',
         shortEn: 'Riddles',
         nameDe: 'Rätsel',
@@ -1193,7 +1200,7 @@
         category: 'mind',
         icon: '🧠',
         color: '#25638b',
-        timeSec: 60,
+        timeSec: 30,
         shortDe: 'Mind-Feld',
         shortEn: 'Mind Space',
         nameDe: 'Mind-Feld (Mathe & Denken)',
@@ -1643,13 +1650,13 @@
     const MIND_CARDS = [
       { diff: 1, qDe: 'Rechne im Kopf: 15 × 6 − 14 = ?', qEn: 'Mental math: 15 × 6 − 14 = ?', aDe: '76 (90 − 14)', aEn: '76 (90 − 14)' },
       { diff: 1, qDe: 'Nenne die nächsten 2 Zahlen: 2, 4, 8, 16, __, __', qEn: 'Next 2 numbers: 2, 4, 8, 16, __, __', aDe: '32 und 64', aEn: '32 and 64' },
-      { diff: 1, qDe: 'Buchstabiere „WEIHNACHTEN“ (oder „CHRISTMAS“) rückwärts!', qEn: 'Spell “CHRISTMAS” (or “WEIHNACHTEN”) backwards!', aDe: 'NETHCANHIEW / SAMTSIRHC', aEn: 'SAMTSIRHC / NETHCANHIEW' },
-      { diff: 1, qDe: 'Zähle alle Tiere, die man mit dem Buchstaben „K“ kennt – mindestens 6 Stück in 30 Sek.!', qEn: 'Name at least 6 animals starting with the letter “C” (or “K”) in 30 sec!', aDe: 'Z. B. Katze, Kuh, Känguru, Krokodil, Koala, Kamel', aEn: 'e.g. Cat, Cow, Kangaroo, Crocodile, Koala, Camel' },
+      { diff: 1, qDe: 'Buchstabiere „WINTER“ rückwärts!', qEn: 'Spell “WINTER” backwards!', aDe: 'RETNIW', aEn: 'RETNIW' },
+      { diff: 1, qDe: 'Nenne 5 Tiere mit „K“ in 30 Sek.!', qEn: 'Name 5 animals starting with “C” in 30 sec!', aDe: 'Z. B. Katze, Kuh, Känguru, Koala, Kamel', aEn: 'e.g. Cat, Cow, Kangaroo, Koala, Camel' },
       { diff: 2, qDe: 'Rechne im Kopf: (12 + 8) × 4 − 17 + 9 = ?', qEn: 'Mental math: (12 + 8) × 4 − 17 + 9 = ?', aDe: '72 (80 − 17 + 9)', aEn: '72 (80 − 17 + 9)' },
       { diff: 2, qDe: 'Nenne die nächsten 2 Zahlen (Fibonacci): 1, 1, 2, 3, 5, 8, 13, __, __', qEn: 'Next 2 numbers (Fibonacci): 1, 1, 2, 3, 5, 8, 13, __, __', aDe: '21 und 34', aEn: '21 and 34' },
-      { diff: 2, qDe: 'Gedächtnis: Ein Spieler nennt 6 Wörter. Alle anderen schließen die Augen und sagen sie in EXAKT derselben Reihenfolge auf!', qEn: 'Memory: One player reads 6 words (Apple, Snow, Chair, Train, Candle, Dog). Repeat in EXACT order!', aDe: 'Apfel, Schnee, Stuhl, Zug, Kerze, Hund', aEn: 'Apple, Snow, Chair, Train, Candle, Dog' },
+      { diff: 2, qDe: 'Kurz-Merkspiel: Apfel, Schnee, Zug, Kerze – Augen zu und exakt wiederholen!', qEn: 'Quick memory: Apple, Snow, Train, Candle — close eyes and repeat in order!', aDe: 'Apfel, Schnee, Zug, Kerze', aEn: 'Apple, Snow, Train, Candle' },
       { diff: 2, qDe: 'Wie viele Minuten liegen zwischen 14:35 Uhr und 17:10 Uhr?', qEn: 'How many minutes are between 2:35 PM and 5:10 PM?', aDe: '155 Minuten (2 Std. 35 Min.)', aEn: '155 minutes (2 hr 35 min)' },
-      { diff: 2, qDe: 'Ein Schläger und ein Ball kosten zusammen 1,10 €. Der Schläger kostet 1,00 € mehr als der Ball. Was kostet der Ball?', qEn: 'A bat and a ball cost €1.10 total. The bat costs €1.00 more than the ball. How much is the ball?', aDe: '0,05 € (5 Cent!)', aEn: '€0.05 (5 cents!)' },
+      { diff: 2, qDe: 'Schläger + Ball = 1,10 €. Schläger kostet 1 € mehr. Preis des Balls?', qEn: 'Bat + ball = €1.10. Bat costs €1 more. Ball price?', aDe: '0,05 € (5 Cent!)', aEn: '€0.05 (5 cents!)' },
       { diff: 1, qDe: 'Zähle laut alle 12 Monate rückwärts auf – ohne Stocken!', qEn: 'Say all 12 months backwards out loud without freezing!', aDe: 'Dez → Nov → Okt → Sep → Aug → Jul → Jun → Mai → Apr → Mär → Feb → Jan', aEn: 'Dec → Nov → Oct → Sep → Aug → Jul → Jun → May → Apr → Mar → Feb → Jan' }
     ];
 
@@ -1742,31 +1749,13 @@
       { diff: 1, de: 'Walnuss', en: 'Walnut' },
       { diff: 1, de: 'Mandarine', en: 'Mandarin' },
       { diff: 1, de: 'Kamm', en: 'Comb' },
-      { diff: 1, de: 'Schwamm', en: 'Sponge' },
-      { diff: 1, de: 'Teelicht', en: 'Tea light candle' },
-      { diff: 1, de: 'Spielkarte', en: 'Playing card' },
-      { diff: 1, de: 'Brillenetui', en: 'Glasses case' },
-      { diff: 1, de: 'Bleistift', en: 'Pencil' },
-      { diff: 1, de: 'Tasse / Becher', en: 'Cup / Mug' },
-      { diff: 1, de: 'Weihnachtskugel (Plastik)', en: 'Plastic ornament' },
-      { diff: 1, de: 'Socke', en: 'Sock' },
-      { diff: 1, de: 'Zahnbürste', en: 'Toothbrush' },
       // Schwer (5 Sek. • +2 Pkt)
       { diff: 2, de: 'Spitzer', en: 'Pencil sharpener' },
       { diff: 2, de: 'Korken', en: 'Cork' },
       { diff: 2, de: 'Batterie (AA)', en: 'AA Battery' },
-      { diff: 2, de: 'Lippenbalsam', en: 'Lip balm' },
       { diff: 2, de: 'Radiergummi', en: 'Eraser' },
       { diff: 2, de: 'Würfel', en: 'Die (dice)' },
-      { diff: 2, de: 'Büroklammer', en: 'Paperclip' },
-      { diff: 2, de: 'USB-Stick', en: 'USB flash drive' },
-      { diff: 2, de: 'Kronkorken / Deckel', en: 'Bottle cap' },
-      { diff: 2, de: 'Teebeutel', en: 'Tea bag' },
-      { diff: 2, de: 'Haargummi', en: 'Hair tie' },
-      { diff: 2, de: 'Knopf', en: 'Button' },
-      { diff: 2, de: 'Münze (50 Cent / 2 €)', en: 'Coin' },
-      { diff: 2, de: 'Zimtstange', en: 'Cinnamon stick' },
-      { diff: 2, de: 'Kleiner Tannenzapfen', en: 'Small pinecone' }
+      { diff: 2, de: 'Münze (50 Cent / 2 €)', en: 'Coin' }
     ];
 
     const TOWER_TWISTS = [
@@ -1933,14 +1922,15 @@
       customGames: [],
       lastPickedId: null,
       round: 1,
+      maxPtsPerRound: 2,
       prizeText: '10 € Amazon-Gutschein',
       selectedAwardTeam: 0,
       activeTeamId: 0,
       teams: [
-        { id: 0, figureId: 'dino', emoji: '🦖', name: 'Team Dino', players: 'Spieler 1 & 2', score: 0, pos: 0, streak: 0, cooldown: 0, giftsWon: 0 },
-        { id: 1, figureId: 'hat', emoji: '🎩', name: 'Team Hut', players: 'Spieler 3 & 4', score: 0, pos: 0, streak: 0, cooldown: 0, giftsWon: 0 },
-        { id: 2, figureId: 'dog', emoji: '🐶', name: 'Team Hund', players: 'Spieler 5 & 6', score: 0, pos: 0, streak: 0, cooldown: 0, giftsWon: 0 },
-        { id: 3, figureId: 'penguin', emoji: '🐧', name: 'Team Pinguin', players: 'Einzelspieler', score: 0, pos: 0, streak: 0, cooldown: 0, giftsWon: 0 }
+        { id: 0, figureId: 'dino', emoji: '🦖', roundEarned: 0, name: 'Team Dino', players: 'Spieler 1 & 2', score: 0, pos: 0, streak: 0, cooldown: 0, giftsWon: 0 },
+        { id: 1, figureId: 'hat', emoji: '🎩', roundEarned: 0, name: 'Team Hut', players: 'Spieler 3 & 4', score: 0, pos: 0, streak: 0, cooldown: 0, giftsWon: 0 },
+        { id: 2, figureId: 'dog', emoji: '🐶', roundEarned: 0, name: 'Team Hund', players: 'Spieler 5 & 6', score: 0, pos: 0, streak: 0, cooldown: 0, giftsWon: 0 },
+        { id: 3, figureId: 'penguin', emoji: '🐧', roundEarned: 0, name: 'Team Pinguin', players: 'Einzelspieler', score: 0, pos: 0, streak: 0, cooldown: 0, giftsWon: 0 }
       ],
       missions: [], // [{ teamId, missionIdx, done }]
       checklist: { 'app-ready': true },
@@ -1960,9 +1950,10 @@
           ...parsed,
           lang: parsed.lang === 'en' ? 'en' : 'de',
           prizeText: typeof parsed.prizeText === 'string' && parsed.prizeText.trim() ? parsed.prizeText : base.prizeText,
+          maxPtsPerRound: Number(parsed.maxPtsPerRound) >= 1 ? Number(parsed.maxPtsPerRound) : 2,
           activeTeamId: typeof parsed.activeTeamId === 'number' ? parsed.activeTeamId : 0,
           teams: Array.isArray(parsed.teams) && parsed.teams.length === 4
-            ? parsed.teams.map((tm, i) => ({ ...base.teams[i], ...tm, name: tm.name === 'Team Hut / Hat' ? 'Team Hut' : tm.name === 'Team Hund / Dog' ? 'Team Hund' : tm.name, players: tm.players ?? base.teams[i].players, pos: typeof tm.pos === 'number' ? Math.max(0, Math.min(48, tm.pos)) : Math.max(0, Math.min(48, tm.score || 0)) }))
+            ? parsed.teams.map((tm, i) => ({ ...base.teams[i], ...tm, name: tm.name === 'Team Hut / Hat' ? 'Team Hut' : tm.name === 'Team Hund / Dog' ? 'Team Hund' : tm.name, players: tm.players ?? base.teams[i].players, roundEarned: typeof tm.roundEarned === 'number' ? tm.roundEarned : 0, pos: typeof tm.pos === 'number' ? Math.max(0, Math.min(48, tm.pos)) : Math.max(0, Math.min(48, tm.score || 0)) }))
             : base.teams,
           customGames: Array.isArray(parsed.customGames) ? parsed.customGames : [],
           playedIds: Array.isArray(parsed.playedIds) ? parsed.playedIds : [],
@@ -3020,7 +3011,9 @@
       document.getElementById('gm-timer-label').textContent = '⏱ Timer';
       const presetsEl = document.getElementById('gm-timer-presets');
       const presets = g.id === 'whats-in-box'
-        ? [{ s: 10, l: '10s' }, { s: 5, l: '5s' }, { s: 60, l: '60s' }]
+        ? [{ s: 10, l: '10s' }, { s: 5, l: '5s' }, { s: 30, l: '30s' }]
+        : normCat(g.category) === 'mind'
+        ? [{ s: 20, l: '20s' }, { s: 30, l: '30s' }, { s: 45, l: '45s' }]
         : [{ s: 30, l: '30s' }, { s: 60, l: '60s' }, { s: 90, l: '90s' }];
       presetsEl.innerHTML = presets.map(p =>
         `<button type="button" data-preset="${p.s}" class="preset-btn btn-press px-2.5 py-1 rounded-lg text-xs font-extrabold border border-[var(--border)] bg-[var(--card)]">${p.l}</button>`
@@ -4454,7 +4447,7 @@
 
     function renderAwardSection() {
       const target = state.teams[state.selectedAwardTeam] || state.teams[0];
-      document.getElementById('gm-award-label').textContent = `👉 ${target.emoji} ${target.name}`;
+      document.getElementById('gm-award-label').textContent = `👉 ${target.emoji} ${target.name} • ${t('Runde:', 'Round:')} ${target.roundEarned || 0}/${state.maxPtsPerRound || 2}`;
       const wrap = document.getElementById('gm-award-teams');
       wrap.innerHTML = state.teams.map(tm => {
         const active = tm.id === state.selectedAwardTeam;
@@ -4480,9 +4473,21 @@
     function awardPoints(teamId, delta, countAsSuccess = null) {
       const tm = state.teams.find(x => x.id === teamId);
       if (!tm) return;
+      const cap = Number(state.maxPtsPerRound || 2);
+      const earned = Number(tm.roundEarned || 0);
+      let actual = delta;
+      if (delta > 0) {
+        const room = Math.max(0, cap - earned);
+        if (room <= 0) {
+          showToast(t(`🛑 Runden-Limit erreicht! (${tm.name}: max. +${cap} Pkt)`, `🛑 Round limit reached! (${tm.name}: max +${cap} pts)`));
+          return;
+        }
+        actual = Math.min(delta, room);
+        tm.roundEarned = earned + actual;
+      }
       const prevPos = typeof tm.pos === 'number' ? tm.pos : Math.max(0, Math.min(48, tm.score));
-      tm.score += delta;
-      tm.pos = Math.max(0, Math.min(48, prevPos + delta));
+      tm.score += actual;
+      tm.pos = Math.max(0, Math.min(48, prevPos + actual));
       if (tm.pos >= 24 && prevPos < 24 && !state.halfwayAlerted) {
         state.halfwayAlerted = true;
         setTimeout(() => showToast(t('⚡ HALBZEIT (Feld 24)! Alles oder Nichts in Events!', '⚡ HALFWAY (Space 24)! All or Nothing in Events!')), 1200);
@@ -4491,7 +4496,8 @@
         setTimeout(() => openWinnerModal(), 900);
       }
 
-      showToast(`${tm.emoji} ${tm.name}: ${delta > 0 ? '+' : ''}${delta} ${t('Pkt', 'pts')}`);
+      const capNote = delta > 0 && actual < delta ? ` (${t('Limit', 'Cap')} ${tm.roundEarned}/${cap})` : '';
+      showToast(`${tm.emoji} ${tm.name}: ${actual > 0 ? '+' : ''}${actual} ${t('Pkt', 'pts')}${capNote}`);
       saveState();
       renderTurnBanner();
       renderMiniScoreboard();
@@ -5061,6 +5067,19 @@
       document.getElementById('crown-winner-btn').textContent = '🏆 ' + t('Gewinner feiern', 'Crown Winner');
       renderPrizeBanners();
       document.getElementById('score-round-text').textContent = `${t('Runde', 'Round')} ${state.round}`;
+      const mrl = document.getElementById('max-round-label');
+      if (mrl) mrl.textContent = t('Max/Runde:', 'Max/Round:');
+      document.querySelectorAll('.maxr-btn').forEach(btn => {
+        const active = Number(btn.dataset.maxr) === Number(state.maxPtsPerRound || 2);
+        btn.style.backgroundColor = active ? '#1e6b4a' : 'transparent';
+        btn.style.color = active ? '#fff' : 'var(--foreground, #1f1d1a)';
+        btn.onclick = () => {
+          state.maxPtsPerRound = Number(btn.dataset.maxr);
+          saveState();
+          renderScoreboard();
+          if (currentGameId) renderAwardSection();
+        };
+      });
       document.getElementById('next-round-btn').textContent = t(`➡ Nächste Runde`, `➡ Next Round`);
       document.getElementById('score-halfway-btn').textContent = t('⚡ Halbzeit-Event', '⚡ Halfway Event');
       document.getElementById('tiebreak-btn').textContent = t('🧩 Rätsel-Duell', '🧩 Tie-Breaker');
@@ -5110,6 +5129,7 @@
               <div class="text-right">
                 <div class="text-xs font-bold uppercase text-[var(--muted-foreground)]">${t('Feld', 'Space')}</div>
                 <div class="text-2xl font-extrabold font-mono tabular-nums leading-tight mt-0.5">${tm.pos || 0}/48</div>
+                <div class="text-xs font-extrabold mt-0.5 ${(tm.roundEarned || 0) >= (state.maxPtsPerRound || 2) ? 'text-[#b83227]' : 'text-[var(--muted-foreground)]'}">${t('Runde:', 'Rnd:')} ${tm.roundEarned || 0}/${state.maxPtsPerRound || 2}</div>
               </div>
             </div>
 
@@ -5188,6 +5208,7 @@
     function advanceRound() {
       state.round += 1;
       state.teams.forEach(tm => {
+        tm.roundEarned = 0;
         if (tm.cooldown > 0) tm.cooldown -= 1;
       });
       saveState();
@@ -5656,7 +5677,7 @@
         state.halfwayChoices = [null, null, null, null];
         state.halfwayRevealed = false;
         state.halfwayAlerted = false;
-        state.teams.forEach(tm => { tm.score = 0; tm.pos = 0; tm.streak = 0; tm.cooldown = 0; tm.giftsWon = 0; });
+        state.teams.forEach(tm => { tm.score = 0; tm.pos = 0; tm.roundEarned = 0; tm.streak = 0; tm.cooldown = 0; tm.giftsWon = 0; });
         saveState();
         renderAll();
         showToast(t('Neues Spiel bereit!', 'New game ready!'));
