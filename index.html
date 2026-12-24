@@ -1983,7 +1983,8 @@
       geoMode: 'outline', geoOutlineIdx: -1, geoOutlineHint: false, geoOutlineShown: false, geoDiff: 'all',
       geoIdx: -1, geoShown: false,
       guessWordIdx: 0, guessWordScore: 0, guessWordSkipped: 0, guessWordOrder: [], guessWordMode: 'forehead', guessWordDiff: 'all',
-      whoIdx: 0, whoCat: 'all', whoDiff: 'all', whoHint: false, whoHidden: false, whoForehead: true,
+      whoIdx: 0, whoCat: 'all', whoDiff: 'all', whoHint: false, whoHidden: true, whoForehead: true,
+      prePickDone: true,
       riddleIdx: -1, riddleShown: false, riddleDiff: 'all',
       mindIdx: -1, mindShown: false, mindDiff: 'all',
       teamIdx: -1, teamMode: 'all',
@@ -3014,6 +3015,18 @@
       document.getElementById('gm-timer-dog').textContent = t('🐶 +30s', '🐶 +30s');
       setTimerDuration(g.timeSec || 60);
 
+      // Always require choosing difficulty first on games where difficulty applies!
+      const DIFF_PICK_GAMES = [
+        'christmas-songs', 'geography', 'riddles', 'mind-cards',
+        'guess-word', 'who-am-i', 'estimate-duel', 'box-ideas',
+        'schwarzer-peter', 'stop-the-clock', 'countdown'
+      ];
+      deckState.prePickDone = !DIFF_PICK_GAMES.includes(g.interactive);
+      if (g.interactive === 'who-am-i') {
+        deckState.whoHidden = true;
+        deckState.whoHint = false;
+      }
+
       // Prepare fresh Schwarzer Peter / Secret card when opening
       if (g.interactive === 'schwarzer-peter') {
         initPeterDeck(deckState.peterCount || 4);
@@ -3132,6 +3145,119 @@
       </div>`;
     }
 
+    function renderDifficultyPrePicker(g, box) {
+      let opts = [];
+      let sub = '';
+      if (g.interactive === 'box-ideas') {
+        opts = [
+          { val: '1', emoji: '🟢', title: t('Mittel', 'Medium'), desc: t('10 Sek. • +1 Pkt', '10 sec • +1 pt'), bg: '#1e6b4a' },
+          { val: '2', emoji: '🔴', title: t('Schwer', 'Hard'), desc: t('5 Sek. • +2 Pkt', '5 sec • +2 pts'), bg: '#b83227' }
+        ];
+      } else if (g.interactive === 'schwarzer-peter') {
+        opts = [
+          { val: '4', emoji: '🟢', title: t('4 Karten (Leicht)', '4 Cards (Easy)'), desc: t('Sicher +1 • Peter 0', 'Safe +1 • Peter 0'), bg: '#1e6b4a' },
+          { val: '3', emoji: '🟠', title: t('3 Karten (Mittel)', '3 Cards (Med)'), desc: t('Sicher +2 • Peter 0', 'Safe +2 • Peter 0'), bg: '#c88d19' },
+          { val: '2', emoji: '🔴', title: t('2 Karten (Schwer)', '2 Cards (Hard)'), desc: t('Sicher +3 • Peter −1', 'Safe +3 • Peter −1'), bg: '#b83227' }
+        ];
+      } else if (g.interactive === 'stop-the-clock') {
+        opts = [
+          { val: '7', emoji: '🟢', title: t('7 Sek. (Leicht)', '7 sec (Easy)'), desc: t('Ziel: 7,00s', 'Target: 7.00s'), bg: '#1e6b4a' },
+          { val: '10', emoji: '🟠', title: t('10 Sek. (Mittel)', '10 sec (Med)'), desc: t('Ziel: 10,00s', 'Target: 10.00s'), bg: '#c88d19' },
+          { val: '15', emoji: '🔴', title: t('15 Sek. (Schwer)', '15 sec (Hard)'), desc: t('Ziel: 15,00s', 'Target: 15.00s'), bg: '#b83227' }
+        ];
+      } else if (g.interactive === 'countdown') {
+        opts = [
+          { val: '0', emoji: '🟢', title: t('Leicht', 'Easy'), desc: t('95 in 4er-Schritten', '95 in steps of 4'), bg: '#1e6b4a' },
+          { val: '1', emoji: '🟠', title: t('Mittel', 'Medium'), desc: t('99 in 9er-Schritten', '99 in steps of 9'), bg: '#c88d19' },
+          { val: '3', emoji: '🔴', title: t('Schwer', 'Hard'), desc: t('100 in 7er-Schritten', '100 in steps of 7'), bg: '#b83227' }
+        ];
+      } else {
+        opts = [
+          { val: '1', emoji: '🟢', title: t('Mittel', 'Medium'), desc: t('+1 Punkt', '+1 Point'), bg: '#1e6b4a' },
+          { val: '2', emoji: '🔴', title: t('Schwer', 'Hard'), desc: t('+2 Punkte', '+2 Points'), bg: '#b83227' },
+          { val: 'all', emoji: '🎲', title: t('Egal / Alle', 'Any / Mix'), desc: t('Zufällig gemischt', 'Random mix'), bg: '#374151' }
+        ];
+      }
+
+      box.innerHTML = `
+        <div class="p-5 sm:p-6 rounded-3xl border-2 border-[#c88d19] bg-[var(--background)] space-y-4 text-center pop-in">
+          <div class="text-4xl leading-none">🎚️</div>
+          <h3 class="text-xl sm:text-2xl font-extrabold">${t('Schwierigkeit wählen', 'Choose Difficulty')}</h3>
+          ${sub ? `<p class="text-xs text-[var(--muted-foreground)] font-semibold">${sub}</p>` : ''}
+          <div class="grid ${opts.length === 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-3'} gap-2.5">
+            ${opts.map(o => `
+              <button type="button" data-prepick="${o.val}" class="prepick-btn btn-press rounded-2xl p-4 text-white shadow-md flex flex-col items-center justify-center gap-1 cursor-pointer" style="background:${o.bg};">
+                <span class="text-2xl leading-none">${o.emoji}</span>
+                <span class="text-base sm:text-lg font-extrabold leading-tight">${o.title}</span>
+                <span class="text-xs font-bold opacity-90">${o.desc}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>`;
+
+      box.querySelectorAll('.prepick-btn').forEach(btn => {
+        btn.onclick = () => {
+          const v = btn.dataset.prepick;
+          if (g.interactive === 'christmas-songs') {
+            deckState.xmasDiff = v;
+            const pool = CHRISTMAS_SONGS.map((c, i) => ((deckState.xmasFilter === 'all' || c.playable) && matchesDiff(c, v) ? i : -1)).filter(i => i >= 0);
+            if (pool.length) {
+              const avail = pool.filter(i => !deckState.xmasUsed.includes(i));
+              const use = avail.length ? avail : (deckState.xmasUsed = [], pool);
+              deckState.christmasIdx = use[Math.floor(Math.random() * use.length)];
+            }
+            deckState.xmasRevealed = (deckState.xmasMode !== 'guess');
+          } else if (g.interactive === 'geography') {
+            deckState.geoDiff = v;
+            const op = COUNTRY_OUTLINES.map((c, i) => matchesDiff(c, v) ? i : -1).filter(i => i >= 0);
+            if (op.length) deckState.geoOutlineIdx = op[Math.floor(Math.random() * op.length)];
+            const qp = GEOGRAPHY_CARDS.map((c, i) => matchesDiff(c, v) ? i : -1).filter(i => i >= 0);
+            if (qp.length) deckState.geoIdx = qp[Math.floor(Math.random() * qp.length)];
+            deckState.geoOutlineHint = false; deckState.geoOutlineShown = false; deckState.geoShown = false;
+          } else if (g.interactive === 'riddles') {
+            deckState.riddleDiff = v;
+            const rp = RIDDLE_CARDS.map((c, i) => matchesDiff(c, v) ? i : -1).filter(i => i >= 0);
+            if (rp.length) deckState.riddleIdx = rp[Math.floor(Math.random() * rp.length)];
+            deckState.riddleShown = false;
+          } else if (g.interactive === 'mind-cards') {
+            deckState.mindDiff = v;
+            const mp = MIND_CARDS.map((c, i) => matchesDiff(c, v) ? i : -1).filter(i => i >= 0);
+            if (mp.length) deckState.mindIdx = mp[Math.floor(Math.random() * mp.length)];
+            deckState.mindShown = false;
+          } else if (g.interactive === 'guess-word') {
+            deckState.guessWordDiff = v;
+            shuffleGuessWords();
+          } else if (g.interactive === 'who-am-i') {
+            deckState.whoDiff = v;
+            deckState.whoIdx = Math.floor(Math.random() * WHO_AM_I_LIST.length);
+            deckState.whoHint = false;
+            deckState.whoHidden = true; // ALWAYS hidden until player taps Reveal!
+          } else if (g.interactive === 'estimate-duel') {
+            deckState.estDiff = v;
+            const ep = ESTIMATE_QUESTIONS.map((c, i) => matchesDiff(c, v) ? i : -1).filter(i => i >= 0);
+            if (ep.length) deckState.estIdx = ep[Math.floor(Math.random() * ep.length)];
+            deckState.estGuesses = ['', '', '', ''];
+            deckState.estRevealed = false;
+          } else if (g.interactive === 'box-ideas') {
+            deckState.boxDiff = Number(v);
+            setTimerDuration(deckState.boxDiff === 2 ? 5 : 10);
+          } else if (g.interactive === 'schwarzer-peter') {
+            initPeterDeck(Number(v));
+          } else if (g.interactive === 'stop-the-clock') {
+            stopClockGame();
+            deckState.clockTarget = Number(v);
+            deckState.clockResults = [null, null, null, null];
+            deckState.clockActiveTeam = 0;
+          } else if (g.interactive === 'countdown') {
+            deckState.countdownIdx = Number(v);
+            deckState.countdownShown = false;
+          }
+          deckState.prePickDone = true;
+          renderInteractiveHelper(g);
+        };
+      });
+    }
+
     function renderInteractiveHelper(g) {
       const box = document.getElementById('gm-interactive');
       if (!g.interactive) {
@@ -3140,6 +3266,10 @@
         return;
       }
       box.classList.remove('hidden');
+      if (!deckState.prePickDone) {
+        renderDifficultyPrePicker(g, box);
+        return;
+      }
 
       if (g.interactive === 'christmas-songs') {
         const poolIndices = CHRISTMAS_SONGS
@@ -3486,9 +3616,12 @@
             ${diffBarHtml('whodiff', deckState.whoDiff)}
 
             ${deckState.whoHidden ? `
-              <div class="p-8 rounded-3xl border-2 border-dashed border-[#c88d19] bg-[var(--card)] space-y-2">
+              <div class="p-7 sm:p-8 rounded-3xl border-2 border-dashed border-[#c88d19] bg-[var(--card)] space-y-3">
                 <div class="text-4xl">🙈</div>
-                <div class="text-lg font-extrabold">${t('Person verborgen (kein Linsen!)', 'Hidden (no peeking!)')}</div>
+                <div class="text-base sm:text-lg font-extrabold">${t('Name ist noch verborgen!', 'Name is hidden!')}</div>
+                <button type="button" id="who-reveal-main" class="btn-press px-6 py-3.5 rounded-2xl font-extrabold text-base bg-[#1e6b4a] text-white shadow">
+                  👁 ${t('Name anzeigen', 'Show Name')}
+                </button>
               </div>
             ` : `
               <div class="whoami-word rounded-3xl p-6 sm:p-7 shadow-lg space-y-2 select-none">
@@ -3510,19 +3643,21 @@
             </div>
           </div>`;
 
+        const revMain = box.querySelector('#who-reveal-main');
+        if (revMain) revMain.onclick = () => { deckState.whoHidden = false; renderInteractiveHelper(g); };
         box.querySelectorAll('.wcat-btn').forEach(btn => {
           btn.onclick = () => {
             deckState.whoCat = btn.dataset.wcat;
             deckState.whoIdx = 0;
             deckState.whoHint = false;
-            deckState.whoHidden = false;
+            deckState.whoHidden = true;
             renderInteractiveHelper(g);
           };
         });
         box.querySelectorAll('[data-whodiff]').forEach(btn => {
           btn.onclick = () => {
             deckState.whoDiff = btn.dataset.whodiff;
-            deckState.whoIdx = 0; deckState.whoHint = false; deckState.whoHidden = false;
+            deckState.whoIdx = 0; deckState.whoHint = false; deckState.whoHidden = true;
             renderInteractiveHelper(g);
           };
         });
@@ -3535,7 +3670,7 @@
           deckState.whoUsed.push(chosen.orig);
           deckState.whoIdx = chosen.idx;
           deckState.whoHint = false;
-          deckState.whoHidden = false;
+          deckState.whoHidden = true;
           renderInteractiveHelper(g);
         };
       } else if (g.interactive === 'stop-the-clock') {
