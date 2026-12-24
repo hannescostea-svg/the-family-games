@@ -385,6 +385,29 @@ Check your Browserslist config to be sure that your targets are set up correctly
       box-shadow: 0 0 0 2px #f6c453, 0 4px 10px rgba(0,0,0,0.45) !important;
       animation: tokenHop 1.4s ease-in-out infinite;
     }
+    :fullscreen, ::backdrop {
+      background-color: var(--background, #f7f3eb);
+    }
+    :fullscreen body, :-webkit-full-screen body, html.app-fullscreen body {
+      overflow-y: auto !important;
+      min-height: 100vh;
+      background-color: var(--background, #f7f3eb);
+    }
+    html.app-fullscreen main {
+      max-width: 100% !important;
+      padding-left: 1rem !important;
+      padding-right: 1rem !important;
+    }
+    html.app-fullscreen header > div {
+      max-width: 100% !important;
+      padding-top: 0.45rem !important;
+      padding-bottom: 0.45rem !important;
+    }
+    .fs-active {
+      background-color: #1e6b4a !important;
+      color: #ffffff !important;
+      border-color: #1e6b4a !important;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen flex flex-col">
@@ -427,6 +450,11 @@ Check your Browserslist config to be sure that your targets are set up correctly
         <!-- Sound Toggle -->
         <button type="button" id="sound-btn" class="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--background)] flex items-center justify-center text-base btn-press" title="Ton / Sound" aria-label="Sound">
           🔊
+        </button>
+
+        <!-- Fullscreen Toggle -->
+        <button type="button" id="fullscreen-btn" class="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--background)] flex items-center justify-center text-base font-extrabold btn-press" title="Vollbild / Fullscreen" aria-label="Fullscreen">
+          ⛶
         </button>
 
         <!-- Global Help (?) Button -->
@@ -1224,19 +1252,19 @@ Check your Browserslist config to be sure that your targets are set up correctly
         shortEn: 'Fake it!',
         nameDe: 'Fake it till you make it!',
         nameEn: 'Fake it till you make it!',
-        summaryDe: 'Pokerface zeigen! Eine Person isst heimlich 1 gestrichenen Teelöffel Zucker oder Salz. Alle anderen raten: War es süß oder salzig?',
-        summaryEn: 'Show your poker face! One player secretly eats 1 level teaspoon of sugar or salt. Everyone else guesses which it was!',
-        pointsDe: 'Mehrheit liegt falsch: +2 Pkt  •  Mehrheit liegt richtig: 0 Pkt',
-        pointsEn: 'Majority guesses wrong: +2 pts  •  Majority guesses right: 0 pts',
+        summaryDe: 'Zwei Bluff-Varianten! Die App lost entweder „Salz oder Zucker“ (mit Pokerface essen) oder „Box-Bluff“ (etwas in der Box oder leer – lügen, damit du es behältst oder bekommst!).',
+        summaryEn: 'Two bluff variants! The app picks either “Sugar or Salt” (eat with a poker face) or “Box Bluff” (something in the box or empty — lie to keep or steal it!).',
+        pointsDe: 'Erfolgreich geblufft / durchschaut: +2 Pkt',
+        pointsEn: 'Successful bluff / caught the bluff: +2 pts',
         stepsDe: [
-          'Tippt unten auf „Geheim ziehen“ – nur die Testperson darf schauen!',
-          'Die Person isst 1 gestrichenen TL Zucker oder Salz mit Pokerface.',
-          'Alle anderen stimmen ab. Täuscht die Mehrheit? +2 Punkte!'
+          'Zufall wählt: 🧂 Salz/Zucker ODER 📦 Box-Bluff (oben jederzeit wechselbar).',
+          'Salz/Zucker: Geheim ziehen, essen & Pokerface halten – Mehrheit täuschen = +2 Pkt.',
+          'Box-Bluff: Geheim ziehen (Voll/Leer), lügen oder Wahrheit sagen. Das andere Team entscheidet: Tauschen oder nicht!'
         ],
         stepsEn: [
-          'Tap "Draw Secret" below — only the taster may look!',
-          'They eat 1 level tsp of sugar or salt while keeping a poker face.',
-          'Everyone else votes. Fool the majority? +2 points!'
+          'Random picks: 🧂 Sugar/Salt OR 📦 Box Bluff (switchable anytime above).',
+          'Sugar/Salt: Draw secretly, eat with a poker face — fool the majority = +2 pts.',
+          'Box Bluff: Draw secretly (Full/Empty), lie or tell the truth. The other team decides: Swap or keep!'
         ],
         interactive: 'fake-it'
       },
@@ -2085,7 +2113,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       countdownIdx: 3, countdownShown: false,
       peterCount: 4, peterCards: [], peterPicked: -1,
       sosTeamA: 0, sosTeamB: 1, sosChoiceA: null, sosChoiceB: null, sosRevealed: false,
-      fakeSecret: null, fakeVisible: false, fakeVotesWrong: 0, fakeVotesRight: 0,
+      fakeVariant: null, fakeSecret: null, fakeVisible: false, fakeBoxSecret: null, fakeBoxVisible: false, fakeBoxChoice: null, fakeVotesWrong: 0, fakeVotesRight: 0,
       // Stop the Clock
       clockTarget: 10, clockActiveTeam: 0, clockRunning: false, clockStartMs: 0, clockHidden: false,
       clockResults: [null, null, null, null], clockRaf: null, clockTimerHide: null,
@@ -3162,6 +3190,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
       } else if (g.interactive === 'mind-cards' && deckState.mindIdx < 0) {
         deckState.mindIdx = Math.floor(Math.random() * MIND_CARDS.length);
         deckState.mindShown = false;
+      } else if (g.interactive === 'fake-it') {
+        deckState.fakeVariant = Math.random() < 0.5 ? 'sugar-salt' : 'box-bluff';
+        deckState.fakeSecret = null; deckState.fakeVisible = false;
+        deckState.fakeBoxSecret = null; deckState.fakeBoxVisible = false; deckState.fakeBoxChoice = null;
       } else if (g.interactive === 'team-cards' && deckState.teamIdx < 0) {
         deckState.teamIdx = Math.floor(Math.random() * TEAM_CARDS.length);
       } else if (g.interactive === 'box-ideas' && deckState.boxIdx < 0) {
@@ -4440,30 +4472,101 @@ Check your Browserslist config to be sure that your targets are set up correctly
           renderInteractiveHelper(g);
         };
       } else if (g.interactive === 'fake-it') {
-        const s = deckState.fakeSecret;
-        box.innerHTML = `
-          <div class="p-4 sm:p-5 rounded-2xl border-2 border-[#c9641c] bg-[var(--background)] space-y-3 text-center">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">🧂 ${t('Geheimer Zufallsgenerator', 'Secret Randomizer')}</div>
-            ${!s ? `
-              <p class="text-sm text-[var(--muted-foreground)]">${t('Nur die Person, die gleich isst, schaut auf den Bildschirm!', 'Only the person eating should look at the screen!')}</p>
-              <button type="button" id="fk-draw" class="btn-press w-full py-3.5 rounded-2xl font-extrabold text-base bg-[#c9641c] text-white">🎲 ${t('Geheim ziehen: Zucker oder Salz?', 'Draw Secret: Sugar or Salt?')}</button>
-            ` : `
-              ${deckState.fakeVisible ? `
-                <div class="p-5 rounded-2xl text-white font-extrabold text-3xl pop-in" style="background:${s === 'sugar' ? '#1e6b4a' : '#25638b'}">
-                  ${s === 'sugar' ? '🍬 ' + t('ZUCKER!', 'SUGAR!') : '🧂 ' + t('SALZ!', 'SALT!')}
+        const variant = deckState.fakeVariant || 'sugar-salt';
+        const modeBar = `
+          <div class="flex flex-wrap items-center justify-center gap-1.5">
+            <button type="button" data-fkmode="random" class="fkmode-btn btn-press px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-[var(--border)] bg-[var(--card)]">🎲 ${t('Zufall', 'Random')}</button>
+            <button type="button" data-fkmode="sugar-salt" class="fkmode-btn btn-press px-2.5 py-1.5 rounded-xl text-xs font-extrabold border ${variant === 'sugar-salt' ? 'bg-[#c9641c] text-white border-[#c9641c]' : 'bg-[var(--card)] border-[var(--border)]'}">🧂 ${t('Salz / Zucker', 'Sugar / Salt')}</button>
+            <button type="button" data-fkmode="box-bluff" class="fkmode-btn btn-press px-2.5 py-1.5 rounded-xl text-xs font-extrabold border ${variant === 'box-bluff' ? 'bg-[#c9641c] text-white border-[#c9641c]' : 'bg-[var(--card)] border-[var(--border)]'}">📦 ${t('Box-Bluff', 'Box Bluff')}</button>
+          </div>`;
+
+        if (variant === 'box-bluff') {
+          const bs = deckState.fakeBoxSecret;
+          const choice = deckState.fakeBoxChoice;
+          let outcomeHtml = '';
+          if (bs && choice) {
+            const playerWins = (bs === 'full' && choice === 'keep') || (bs === 'empty' && choice === 'swap');
+            const title = bs === 'full' && choice === 'keep'
+              ? t('🏆 Du behältst es! (+2 Pkt)', '🏆 You keep it! (+2 pts)')
+              : bs === 'full' && choice === 'swap'
+              ? t('😱 Geklaut! (+2 Pkt ans andere Team)', '😱 Stolen! (+2 pts to other team)')
+              : bs === 'empty' && choice === 'swap'
+              ? t('😈 Reingelegt! (+2 Pkt)', '😈 Fooled them! (+2 pts)')
+              : t('🧠 Durchschaut! (+2 Pkt ans andere Team)', '🧠 Caught! (+2 pts to other team)');
+            const sub = bs === 'full'
+              ? t('In deiner Box war wirklich ETWAS DRIN!', 'Your box really HAD IT inside!')
+              : t('Deine Box war LEER!', 'Your box was EMPTY!');
+            outcomeHtml = `
+              <div class="p-4 rounded-2xl text-white space-y-1.5 pop-in" style="background:${playerWins ? '#1e6b4a' : '#25638b'}">
+                <div class="text-xl sm:text-2xl font-extrabold">${title}</div>
+                <div class="text-xs sm:text-sm font-bold opacity-95">${sub}</div>
+              </div>
+              <button type="button" id="fkb-new" class="btn-press w-full py-3 rounded-2xl font-extrabold text-sm bg-[#c9641c] text-white">🔀 ${t('Neue Box-Runde', 'New Box Round')}</button>`;
+          }
+          box.innerHTML = `
+            <div class="p-4 sm:p-5 rounded-2xl border-2 border-[#c9641c] bg-[var(--background)] space-y-3 text-center">
+              ${modeBar}
+              <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">📦 ${t('Box-Bluff: Drin oder leer?', 'Box Bluff: Full or Empty?')}</div>
+              ${!bs ? `
+                <p class="text-sm text-[var(--muted-foreground)]">${t('Nur DU schaust hin! Danach bluffst du – das andere Team entscheidet: tauschen oder nicht!', 'Only YOU look! Then bluff — the other team chooses to swap or keep!')}</p>
+                <button type="button" id="fkb-draw" class="btn-press w-full py-3.5 rounded-2xl font-extrabold text-base bg-[#c9641c] text-white">🎲 ${t('Geheim ziehen: Voll oder Leer?', 'Draw Secret: Full or Empty?')}</button>
+              ` : choice ? outcomeHtml : deckState.fakeBoxVisible ? `
+                <div class="p-5 rounded-2xl text-white font-extrabold text-2xl sm:text-3xl pop-in" style="background:${bs === 'full' ? '#1e6b4a' : '#475569'}">
+                  ${bs === 'full' ? '🎁 ' + t('VOLL! (Du hast es!)', 'FULL! (You have it!)') : '📭 ' + t('LEER! (Nichts drin!)', 'EMPTY! (Nothing inside!)')}
                 </div>
-                <button type="button" id="fk-hide" class="btn-press w-full py-3 rounded-2xl font-extrabold text-sm bg-[var(--card)] border border-[var(--border)]">🙈 ${t('Wieder verstecken (damit niemand linst!)', 'Hide again (no peeking!)')}</button>
+                <button type="button" id="fkb-hide" class="btn-press w-full py-3 rounded-2xl font-extrabold text-sm bg-[var(--card)] border border-[var(--border)]">🙈 ${t('Verdecken (Handy umdrehen!)', 'Hide (don’t peek!)')}</button>
               ` : `
-                <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] font-bold text-sm">
-                  🔒 ${t('Geheime Wahl ist bereit! Jetzt essen & abstimmen lassen.', 'Secret is ready! Eat now and let everyone vote.')}
+                <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+                  <div class="font-extrabold text-sm">🔒 ${t('Geheimnis bereit! Jetzt lügen oder Wahrheit sagen.', 'Secret locked! Now lie or tell the truth.')}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${t('Das andere Team wählt jetzt:', 'Other team chooses now:')}</div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <button type="button" id="fkb-keep" class="btn-press py-3.5 px-3 rounded-2xl font-extrabold text-sm bg-[#1e6b4a] text-white">✋ ${t('Nicht tauschen', 'Don’t Swap')}</button>
+                  <button type="button" id="fkb-swap" class="btn-press py-3.5 px-3 rounded-2xl font-extrabold text-sm bg-[#b83227] text-white">🔄 ${t('Tauschen!', 'Swap Boxes!')}</button>
                 </div>
                 <div class="flex gap-2">
-                  <button type="button" id="fk-show" class="btn-press flex-1 py-3 rounded-2xl font-extrabold text-sm border border-[var(--border)] bg-[var(--card)]">👁 ${t('Auflösung zeigen', 'Reveal')}</button>
-                  <button type="button" id="fk-new" class="btn-press flex-1 py-3 rounded-2xl font-extrabold text-sm bg-[#c9641c] text-white">🔀 ${t('Neu ziehen', 'New Draw')}</button>
+                  <button type="button" id="fkb-show" class="btn-press flex-1 py-2.5 rounded-xl font-extrabold text-xs border border-[var(--border)] bg-[var(--card)]">👁 ${t('Nochmal kurz schauen', 'Peek again')}</button>
+                  <button type="button" id="fkb-new" class="btn-press flex-1 py-2.5 rounded-xl font-extrabold text-xs bg-[var(--card)] border border-[var(--border)]">🔀 ${t('Neu ziehen', 'New Draw')}</button>
                 </div>
               `}
-            `}
-          </div>`;
+            </div>`;
+        } else {
+          const s = deckState.fakeSecret;
+          box.innerHTML = `
+            <div class="p-4 sm:p-5 rounded-2xl border-2 border-[#c9641c] bg-[var(--background)] space-y-3 text-center">
+              ${modeBar}
+              <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">🧂 ${t('Geheimer Zufallsgenerator', 'Secret Randomizer')}</div>
+              ${!s ? `
+                <p class="text-sm text-[var(--muted-foreground)]">${t('Nur die Person, die gleich isst, schaut auf den Bildschirm!', 'Only the person eating should look at the screen!')}</p>
+                <button type="button" id="fk-draw" class="btn-press w-full py-3.5 rounded-2xl font-extrabold text-base bg-[#c9641c] text-white">🎲 ${t('Geheim ziehen: Zucker oder Salz?', 'Draw Secret: Sugar or Salt?')}</button>
+              ` : `
+                ${deckState.fakeVisible ? `
+                  <div class="p-5 rounded-2xl text-white font-extrabold text-3xl pop-in" style="background:${s === 'sugar' ? '#1e6b4a' : '#25638b'}">
+                    ${s === 'sugar' ? '🍬 ' + t('ZUCKER!', 'SUGAR!') : '🧂 ' + t('SALZ!', 'SALT!')}
+                  </div>
+                  <button type="button" id="fk-hide" class="btn-press w-full py-3 rounded-2xl font-extrabold text-sm bg-[var(--card)] border border-[var(--border)]">🙈 ${t('Wieder verstecken (damit niemand linst!)', 'Hide again (no peeking!)')}</button>
+                ` : `
+                  <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] font-bold text-sm">
+                    🔒 ${t('Geheime Wahl ist bereit! Jetzt essen & abstimmen lassen.', 'Secret is ready! Eat now and let everyone vote.')}
+                  </div>
+                  <div class="flex gap-2">
+                    <button type="button" id="fk-show" class="btn-press flex-1 py-3 rounded-2xl font-extrabold text-sm border border-[var(--border)] bg-[var(--card)]">👁 ${t('Auflösung zeigen', 'Reveal')}</button>
+                    <button type="button" id="fk-new" class="btn-press flex-1 py-3 rounded-2xl font-extrabold text-sm bg-[#c9641c] text-white">🔀 ${t('Neu ziehen', 'New Draw')}</button>
+                  </div>
+                `}
+              `}
+            </div>`;
+        }
+
+        box.querySelectorAll('.fkmode-btn').forEach(btn => {
+          btn.onclick = () => {
+            const m = btn.dataset.fkmode;
+            deckState.fakeVariant = m === 'random' ? (Math.random() < 0.5 ? 'sugar-salt' : 'box-bluff') : m;
+            deckState.fakeSecret = null; deckState.fakeVisible = false;
+            deckState.fakeBoxSecret = null; deckState.fakeBoxVisible = false; deckState.fakeBoxChoice = null;
+            renderInteractiveHelper(g);
+          };
+        });
         const draw = box.querySelector('#fk-draw');
         if (draw) draw.onclick = () => { deckState.fakeSecret = Math.random() < 0.5 ? 'sugar' : 'salt'; deckState.fakeVisible = true; renderInteractiveHelper(g); };
         const hide = box.querySelector('#fk-hide');
@@ -4472,6 +4575,19 @@ Check your Browserslist config to be sure that your targets are set up correctly
         if (show) show.onclick = () => { deckState.fakeVisible = true; renderInteractiveHelper(g); };
         const nw = box.querySelector('#fk-new');
         if (nw) nw.onclick = () => { deckState.fakeSecret = Math.random() < 0.5 ? 'sugar' : 'salt'; deckState.fakeVisible = true; renderInteractiveHelper(g); };
+
+        const bDraw = box.querySelector('#fkb-draw');
+        if (bDraw) bDraw.onclick = () => { deckState.fakeBoxSecret = Math.random() < 0.5 ? 'full' : 'empty'; deckState.fakeBoxVisible = true; deckState.fakeBoxChoice = null; renderInteractiveHelper(g); };
+        const bHide = box.querySelector('#fkb-hide');
+        if (bHide) bHide.onclick = () => { deckState.fakeBoxVisible = false; renderInteractiveHelper(g); };
+        const bShow = box.querySelector('#fkb-show');
+        if (bShow) bShow.onclick = () => { deckState.fakeBoxVisible = true; renderInteractiveHelper(g); };
+        const bKeep = box.querySelector('#fkb-keep');
+        if (bKeep) bKeep.onclick = () => { deckState.fakeBoxChoice = 'keep'; playFanfare(); fireConfetti(45); renderInteractiveHelper(g); };
+        const bSwap = box.querySelector('#fkb-swap');
+        if (bSwap) bSwap.onclick = () => { deckState.fakeBoxChoice = 'swap'; playFanfare(); fireConfetti(45); renderInteractiveHelper(g); };
+        const bNew = box.querySelector('#fkb-new');
+        if (bNew) bNew.onclick = () => { deckState.fakeBoxSecret = Math.random() < 0.5 ? 'full' : 'empty'; deckState.fakeBoxVisible = true; deckState.fakeBoxChoice = null; renderInteractiveHelper(g); };
       } else if (g.interactive === 'team-cards') {
         const list = TEAM_CARDS.filter(c => deckState.teamMode === 'all' || c.kind === deckState.teamMode);
         const card = list[deckState.teamIdx % list.length] || TEAM_CARDS[0];
@@ -4878,6 +4994,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         state.textSize === 'xl' ? 'XL' : state.textSize === 'lg' ? 'L' : 'M';
 
       document.getElementById('sound-btn').textContent = state.soundOn ? '🔊' : '🔇';
+      if (typeof updateFullscreenBtn === 'function') updateFullscreenBtn();
 
       const tabs = [
         { id: 'wheel', icon: '🎡', de: 'Rad', en: 'Wheel' },
@@ -5629,6 +5746,63 @@ Check your Browserslist config to be sure that your targets are set up correctly
       renderHeaderAndNav();
       showToast(state.soundOn ? t('Ton eingeschaltet', 'Sound enabled') : t('Ton stumm', 'Sound muted'));
     };
+
+    function isAppFullscreen() {
+      return Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.documentElement.classList.contains('app-fullscreen'));
+    }
+    function updateFullscreenBtn() {
+      const btn = document.getElementById('fullscreen-btn');
+      if (!btn) return;
+      const active = isAppFullscreen();
+      btn.classList.toggle('fs-active', active);
+      btn.textContent = active ? '✕' : '⛶';
+      btn.title = active ? t('Vollbild beenden', 'Exit fullscreen') : t('Vollbild', 'Fullscreen');
+      btn.setAttribute('aria-label', btn.title);
+    }
+    document.getElementById('fullscreen-btn').onclick = () => {
+      const el = document.documentElement;
+      const nativeActive = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      const pseudoActive = el.classList.contains('app-fullscreen');
+      if (nativeActive) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) Promise.resolve(exit.call(document)).catch(() => {});
+        el.classList.remove('app-fullscreen');
+        updateFullscreenBtn();
+        showToast(t('Vollbild beendet', 'Fullscreen off'));
+        return;
+      }
+      if (pseudoActive) {
+        el.classList.remove('app-fullscreen');
+        updateFullscreenBtn();
+        showToast(t('Vollbild beendet', 'Fullscreen off'));
+        return;
+      }
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) {
+        el.classList.add('app-fullscreen');
+        updateFullscreenBtn();
+        Promise.resolve(req.call(el)).then(() => {
+          updateFullscreenBtn();
+          showToast(t('⛶ Vollbild aktiv', '⛶ Fullscreen on'));
+        }).catch(() => {
+          // Fallback to clean pseudo-fullscreen (e.g. iOS Safari)
+          updateFullscreenBtn();
+          showToast(t('⛶ Vollbild-Modus aktiv', '⛶ Fullscreen mode on'));
+        });
+      } else {
+        el.classList.add('app-fullscreen');
+        updateFullscreenBtn();
+        showToast(t('⛶ Vollbild-Modus aktiv (Tipp: Home-Bildschirm)', '⛶ Fullscreen mode on (tip: Add to Home Screen)'));
+      }
+    };
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(evt => {
+      document.addEventListener(evt, () => {
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+          document.documentElement.classList.remove('app-fullscreen');
+        }
+        updateFullscreenBtn();
+      });
+    });
 
     function switchTab(tab) {
       state.activeTab = tab;
