@@ -1231,21 +1231,21 @@
         timeSec: 60,
         shortDe: 'Team-Feld',
         shortEn: 'Team Space',
-        nameDe: 'Team-Feld (Partner & Team)',
-        nameEn: 'Team Space (Partner & Team)',
-        summaryDe: 'Wie gut kennt ihr euch? Entweder beantwortet Spieler A eine Frage geheim und Spieler B rät – oder ihr löst gemeinsam eine Teamaufgabe!',
-        summaryEn: 'How well do you know each other? Player A answers secretly and B guesses — or tackle a team challenge together!',
+        nameDe: 'Team-Feld (Aufgabe & Pantomime)',
+        nameEn: 'Team Space (Task & Mime)',
+        summaryDe: 'Löst gemeinsam eine kurze Teamaufgabe oder stellt einen Begriff als Pantomime dar – ohne zu reden!',
+        summaryEn: 'Complete a quick team task together or act out a word as pantomime — no talking!',
         pointsDe: 'Geschafft: +1 oder +2 Pkt  •  Nicht geschafft: 0 Pkt',
         pointsEn: 'Success: +1 or +2 pts  •  Failed: 0 pts',
         stepsDe: [
-          'Zieht eine Partnerfrage ODER eine Teamaufgabe unten.',
-          'Partnerfrage: A antwortet geheim, B rät → danach vergleichen!',
-          'Teamaufgabe: Gemeinsam in max. 1 Minute schaffen.'
+          'Zieht unten eine Aufgabe ODER eine Pantomime.',
+          'Aufgabe: Gemeinsam lösen, bevor die Zeit abläuft.',
+          'Pantomime: Nur mit Gesten zeigen (nicht reden!) – der Partner rät!'
         ],
         stepsEn: [
-          'Draw a partner question OR a team challenge below.',
-          'Partner question: A answers secretly, B guesses → compare!',
-          'Team challenge: finish together within 1 minute.'
+          'Draw a task OR a pantomime card below.',
+          'Task: complete it together before time runs out.',
+          'Mime: act it out with gestures only (no talking!) — your partner guesses!'
         ],
         interactive: 'team-cards'
       },
@@ -1284,23 +1284,23 @@
         category: 'solo',
         icon: '🗼',
         color: '#b57b16',
-        timeSec: 60,
+        timeSec: 30,
         shortDe: 'Turmbau',
         shortEn: 'Tower Balance',
         nameDe: 'Turmbau unter Zeitdruck',
         nameEn: 'Tower Balance',
-        summaryDe: 'Baut innerhalb von 1 Minute einen stabilen Turm aus zufälligen Haushaltsgegenständen – er muss 5 Sekunden frei stehen!',
-        summaryEn: 'Build a stable tower out of random household items within 1 minute — it must stand free for 5 seconds!',
+        summaryDe: 'Baut innerhalb von 30 Sekunden einen stabilen Turm aus zufälligen Haushaltsgegenständen – er muss 5 Sekunden frei stehen!',
+        summaryEn: 'Build a stable tower out of random household items within 30 seconds — it must stand free for 5 seconds!',
         pointsDe: 'Steht 5 Sek. stabil: +1 oder +2 Pkt  •  Stürzt ein: 0 Pkt',
         pointsEn: 'Stands 5 sec steady: +1 or +2 pts  •  Falls: 0 pts',
         stepsDe: [
           'Sucht euch 5–7 sichere Gegenstände vom Tisch (oder zieht einen Twist).',
-          'Startet den 1-Minuten-Timer und baut los!',
+          'Startet den 30-Sekunden-Timer und baut los!',
           'Hände weg: Steht der Turm 5 Sekunden? Punkte kassieren!'
         ],
         stepsEn: [
           'Grab 5–7 safe items from the room (or draw a twist card).',
-          'Start the 1-minute timer and build!',
+          'Start the 30-second timer and build!',
           'Hands off: does it stand for 5 seconds? Score the points!'
         ],
         interactive: 'tower-twists'
@@ -1434,14 +1434,14 @@
         pointsDe: 'Nächstes Team: +2 Pkt  •  Gleichstand: je +1 Pkt  •  Volltreffer: +3 Pkt',
         pointsEn: 'Closest team: +2 pts  •  Tie: +1 pt each  •  Exact match: +3 pts',
         stepsDe: [
-          'Lest die Schätzfrage laut auf Deutsch/Englisch vor.',
-          'Tragt die Zahl von jedem der 4 Teams direkt in die Felder ein.',
-          'Tippt auf „Lösung & Gewinner!“ – die App rechnet den Sieger sofort aus.'
+          'Lest die Schätzfrage laut vor und gebt das Handy reihum.',
+          'Jedes Team tippt seine Zahl ein und drückt „🔒 OK“ – dann ist sie verdeckt!',
+          'Wenn alle fertig sind: „Lösung & Gewinner!“ deckt alles auf und berechnet den Sieger.'
         ],
         stepsEn: [
-          'Read the estimation question aloud in German/English.',
-          'Type in each of the 4 teams’ number guesses below.',
-          'Tap "Reveal & Winner!" — the app calculates the closest team automatically.'
+          'Read the question aloud and pass the phone around.',
+          'Each team types its number and taps “🔒 OK” — it is hidden right away!',
+          'Once everyone is done: “Reveal & Winner!” uncovers all guesses and picks the winner.'
         ],
         interactive: 'estimate-duel'
       },
@@ -1723,22 +1723,32 @@
     ];
 
     const TEAM_CARDS = [
-      { kind: 'partner', de: 'Was wäre das Traum-Urlaubsziel deines Partners / deiner Partnerin?', en: 'What is your partner’s dream vacation destination?' },
-      { kind: 'partner', de: 'Welche Eissorte oder welches Dessert würde er/sie sofort wählen?', en: 'Which ice cream flavor or dessert would they pick instantly?' },
-      { kind: 'partner', de: 'Was bringt deinen Partner / deine Partnerin am schnellsten zum Lachen?', en: 'What makes your partner laugh the fastest?' },
-      { kind: 'partner', de: 'Lieber Berge/Winter oder Strand/Sommer?', en: 'Mountains/winter or beach/summer?' },
-      { kind: 'partner', de: 'Was ist das Lieblingsessen aus der Kindheit?', en: 'What is their favorite childhood meal?' },
-      { kind: 'partner', de: 'Morgenmensch oder Nachteule?', en: 'Morning person or night owl?' },
-      { kind: 'partner', de: 'Welches Geschenk würde er/sie auf keinen Fall umtauschen?', en: 'What gift would they never ever return?' },
-      { kind: 'partner', de: 'Welcher Film oder welche Serie geht immer?', en: 'Which movie or show do they always love watching?' },
-      { kind: 'partner', de: 'Wie trinkt er/sie Kaffee oder Tee am liebsten?', en: 'How do they like their coffee or tea best?' },
-      { kind: 'partner', de: 'Was ist die größte Stärke deines Teampartners?', en: 'What is your teammate’s biggest strength?' },
-      { kind: 'challenge', de: 'Sagt gleichzeitig nach „3, 2, 1!“ dasselbe Wort zur Kategorie „WEIHNACHTEN“!', en: 'After “3, 2, 1!” say the SAME word at the same time for “CHRISTMAS”!' },
-      { kind: 'challenge', de: 'Erzählt gemeinsam in 1 Minute eine lustige Geschichte – jeder darf pro Satz immer nur 1 Wort sagen!', en: 'Tell a funny story together in 1 minute — each player may say only 1 word at a time!' },
+      // 🤝 Teamaufgaben (challenge)
       { kind: 'challenge', de: 'Nennt abwechselnd in 30 Sekunden 10 Dinge, die man in der Küche findet!', en: 'Take turns naming 10 things found in a kitchen within 30 seconds!' },
-      { kind: 'challenge', de: 'Malt Rücken an Rücken (oder zeichnet auf Papier) gemeinsam ein Haus – ohne zu reden!', en: 'Draw a house together without speaking (or take turns drawing 1 line at a time)!' },
-      { kind: 'challenge', de: 'Spiegelt euch: Spieler A macht 10 Sekunden lang langsame Bewegungen, Spieler B macht sie exakt nach!', en: 'Mirror game: Player A moves slowly for 10 seconds, Player B copies every move smoothly!' },
-      { kind: 'challenge', de: 'Nennt gleichzeitig auf „3, 2, 1!“ ein Land in Europa!', en: 'On “3, 2, 1!” both say the same country in Europe!' }
+      { kind: 'challenge', de: 'Zeichnet gemeinsam ein Haus auf Papier – jeder malt immer nur 1 Linie, ohne zu reden!', en: 'Draw a house together on paper — take turns drawing 1 line at a time, no talking!' },
+      { kind: 'challenge', de: 'Spiegelt euch: Spieler A macht 15 Sekunden langsame Bewegungen, Spieler B macht sie exakt nach!', en: 'Mirror game: Player A moves slowly for 15 seconds, Player B copies every move smoothly!' },
+      { kind: 'challenge', de: 'Erzählt gemeinsam eine kurze Geschichte – jeder darf pro Satz immer nur 1 Wort sagen!', en: 'Tell a short story together — each player may say only 1 word at a time!' },
+      { kind: 'challenge', de: 'Sucht gemeinsam in 30 Sekunden 3 rote Gegenstände im Raum!', en: 'Find 3 red objects in the room together within 30 seconds!' },
+      { kind: 'challenge', de: 'Klatscht einen kurzen Rhythmus: A klatscht vor, B wiederholt ihn 3× fehlerfrei!', en: 'Clap a short rhythm: A claps it first, B repeats it 3 times without mistakes!' },
+      { kind: 'challenge', de: 'Buchstabiert abwechselnd „WEIHNACHTEN“ (immer nur 1 Buchstabe pro Person) ohne Fehler!', en: 'Take turns spelling “CHRISTMAS” (1 letter per person) without any mistakes!' },
+      { kind: 'challenge', de: 'Stellt gemeinsam ein stummes Foto-Motiv („Familienurlaub“) in 5 Sekunden nach!', en: 'Freeze together into a silent photo pose (“Family Vacation”) in 5 seconds!' },
+      // 🎭 Pantomime (pantomime)
+      { kind: 'pantomime', de: 'Schneemann bauen', en: 'Building a snowman' },
+      { kind: 'pantomime', de: 'Weihnachtsbaum schmücken', en: 'Decorating a Christmas tree' },
+      { kind: 'pantomime', de: 'Ski fahren', en: 'Skiing' },
+      { kind: 'pantomime', de: 'Klavier spielen', en: 'Playing the piano' },
+      { kind: 'pantomime', de: 'Spaghetti essen', en: 'Eating spaghetti' },
+      { kind: 'pantomime', de: 'Foto machen / Selfie', en: 'Taking a photo / Selfie' },
+      { kind: 'pantomime', de: 'Zähne putzen', en: 'Brushing teeth' },
+      { kind: 'pantomime', de: 'Geschenk auspacken', en: 'Unwrapping a gift' },
+      { kind: 'pantomime', de: 'Angeln', en: 'Fishing' },
+      { kind: 'pantomime', de: 'Staubsaugen', en: 'Vacuuming' },
+      { kind: 'pantomime', de: 'Schlittschuh laufen', en: 'Ice skating' },
+      { kind: 'pantomime', de: 'Pfannkuchen wenden', en: 'Flipping a pancake' },
+      { kind: 'pantomime', de: 'Einen schweren Koffer tragen', en: 'Carrying a heavy suitcase' },
+      { kind: 'pantomime', de: 'Kaffee einschenken', en: 'Pouring coffee' },
+      { kind: 'pantomime', de: 'Dirigent im Orchester', en: 'Orchestra conductor' },
+      { kind: 'pantomime', de: 'Schneeballschlacht', en: 'Snowball fight' }
     ];
 
     const BOX_IDEAS = [
@@ -2005,7 +2015,7 @@
       clockTarget: 10, clockActiveTeam: 0, clockRunning: false, clockStartMs: 0, clockHidden: false,
       clockResults: [null, null, null, null], clockRaf: null, clockTimerHide: null,
       // Estimate Duel
-      estIdx: -1, estDiff: 'all', estGuesses: ['', '', '', ''], estRevealed: false, estUsed: [],
+      estIdx: -1, estDiff: 'all', estGuesses: ['', '', '', ''], estLocked: [false, false, false, false], estRevealed: false, estUsed: [],
       // Match Your Partner
       matchIdx: -1, matchMode: 'shout', matchCountdown: '', matchShoutTimer: null,
       matchAnsA: '', matchAnsB: '', matchLockedA: false, matchLockedB: false, matchRevealed: false, matchUsed: [],
@@ -3012,7 +3022,7 @@
       const presetsEl = document.getElementById('gm-timer-presets');
       const presets = g.id === 'whats-in-box'
         ? [{ s: 10, l: '10s' }, { s: 5, l: '5s' }, { s: 30, l: '30s' }]
-        : normCat(g.category) === 'mind'
+        : (normCat(g.category) === 'mind' || g.id === 'tower-balance')
         ? [{ s: 20, l: '20s' }, { s: 30, l: '30s' }, { s: 45, l: '45s' }]
         : [{ s: 30, l: '30s' }, { s: 60, l: '60s' }, { s: 90, l: '90s' }];
       presetsEl.innerHTML = presets.map(p =>
@@ -3061,6 +3071,7 @@
         if (deckState.estIdx < 0) {
           deckState.estIdx = drawFromPool(ESTIMATE_QUESTIONS.length, deckState.estUsed, -1);
           deckState.estGuesses = ['', '', '', ''];
+          deckState.estLocked = [false, false, false, false];
           deckState.estRevealed = false;
         }
       } else if (g.interactive === 'match-partner') {
@@ -3246,6 +3257,7 @@
             const ep = ESTIMATE_QUESTIONS.map((c, i) => matchesDiff(c, v) ? i : -1).filter(i => i >= 0);
             if (ep.length) deckState.estIdx = ep[Math.floor(Math.random() * ep.length)];
             deckState.estGuesses = ['', '', '', ''];
+            deckState.estLocked = [false, false, false, false];
             deckState.estRevealed = false;
           } else if (g.interactive === 'box-ideas') {
             deckState.boxDiff = Number(v);
@@ -3832,6 +3844,7 @@
         if (estPool.length && !estPool.includes(deckState.estIdx)) {
           deckState.estIdx = estPool[Math.floor(Math.random() * estPool.length)];
           deckState.estGuesses = ['', '', '', ''];
+          deckState.estLocked = [false, false, false, false];
           deckState.estRevealed = false;
         }
         const q = ESTIMATE_QUESTIONS[deckState.estIdx] || ESTIMATE_QUESTIONS[0];
@@ -3845,8 +3858,11 @@
 
         box.innerHTML = `
           <div class="p-4 sm:p-5 rounded-2xl border-2 border-[#8f4f12] bg-[var(--background)] space-y-4">
+            ${(() => {
+              const lockedCount = deckState.estLocked.filter(Boolean).length;
+              return `
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">📏 ${t('Alle 4 Teams schätzen!', 'All 4 Teams Guess!')}</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">📏 ${t(`Verdeckt schätzen (${lockedCount}/4)`, `Secret guesses (${lockedCount}/4)`)}</span>
               <span class="px-2.5 py-1 rounded-full text-xs font-extrabold seg-badge-extra">+2 Pkt</span>
             </div>
 
@@ -3858,16 +3874,39 @@
               ${state.teams.map(tm => {
                 const entry = parsed.find(x => x.id === tm.id);
                 const isWin = deckState.estRevealed && entry && Math.abs(entry.diff - minDiff) < 1e-6;
+                const isLocked = Boolean(deckState.estLocked[tm.id]);
+                const rawVal = deckState.estGuesses[tm.id];
+                let controlHtml = '';
+                if (deckState.estRevealed) {
+                  controlHtml = `
+                    <div class="text-right shrink-0">
+                      <div class="font-extrabold text-base font-mono tabular-nums">${rawVal !== '' ? escapeHtml(rawVal) : '—'}</div>
+                      ${entry ? `<div class="text-[11px] font-bold text-[var(--muted-foreground)]">±${entry.diff.toLocaleString(state.lang === 'en' ? 'en-US' : 'de-AT')}</div>` : ''}
+                    </div>`;
+                } else if (isLocked) {
+                  controlHtml = `
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <span class="px-2.5 py-1.5 rounded-xl bg-[#1e6b4a]/15 text-[#1e6b4a] text-xs font-extrabold">🔒 ${t('Verdeckt', 'Hidden')}</span>
+                      <button type="button" data-estclear="${tm.id}" title="${t('Neu eingeben (löscht Wert)', 'Re-enter (clears value)')}" class="est-clear-btn btn-press px-2 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-extrabold">↺</button>
+                    </div>`;
+                } else {
+                  controlHtml = `
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <input id="est-inp-${tm.id}" data-est="${tm.id}" type="number" step="any" inputmode="decimal" autocomplete="off" value="${escapeHtml(rawVal)}" placeholder="?" class="est-inp w-20 px-2 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-right font-extrabold text-base text-[var(--foreground)]" />
+                      <button type="button" data-estlock="${tm.id}" class="est-lock-btn btn-press px-2.5 py-2 rounded-xl bg-[#1e6b4a] text-white text-xs font-extrabold">🔒 OK</button>
+                    </div>`;
+                }
                 return `
-                  <div class="p-3 rounded-2xl border-2 flex items-center justify-between gap-2 ${isWin ? 'border-[#1e6b4a] seg-badge-team' : 'border-[var(--border)] bg-[var(--card)]'}">
-                    <label for="est-inp-${tm.id}" class="font-extrabold text-sm flex items-center gap-1.5 min-w-0">
+                  <div class="p-3 rounded-2xl border-2 flex items-center justify-between gap-2 ${isWin ? 'border-[#1e6b4a] seg-badge-team' : isLocked && !deckState.estRevealed ? 'border-[#1e6b4a]/50 bg-[var(--card)]' : 'border-[var(--border)] bg-[var(--card)]'}">
+                    <label ${(!isLocked && !deckState.estRevealed) ? `for="est-inp-${tm.id}"` : ''} class="font-extrabold text-sm flex items-center gap-1.5 min-w-0">
                       <span class="text-xl shrink-0">${isWin ? '🏆' : tm.emoji}</span>
                       <span class="leading-tight break-words">${escapeHtml(tm.name)}</span>
                     </label>
-                    <input id="est-inp-${tm.id}" data-est="${tm.id}" type="number" step="any" inputmode="decimal" value="${escapeHtml(deckState.estGuesses[tm.id])}" placeholder="?" class="est-inp w-24 px-2.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-right font-extrabold text-base text-[var(--foreground)]" />
+                    ${controlHtml}
                   </div>`;
               }).join('')}
-            </div>
+            </div>`;
+            })()}
 
             ${deckState.estRevealed ? `
               <div class="p-4 rounded-2xl bg-[var(--card)] border-2 border-[#1e6b4a] text-center space-y-2.5">
@@ -3893,9 +3932,38 @@
             </div>
           </div>`;
 
+        function lockEstimateTeam(id) {
+          const val = String(deckState.estGuesses[id] ?? '').trim();
+          if (val === '') {
+            showToast(t('Bitte zuerst eine Zahl eingeben!', 'Please enter a number first!'));
+            const inpEl = box.querySelector(`#est-inp-${id}`);
+            if (inpEl) inpEl.focus();
+            return;
+          }
+          deckState.estLocked[id] = true;
+          renderInteractiveHelper(g);
+        }
         box.querySelectorAll('.est-inp').forEach(inp => {
+          const id = Number(inp.dataset.est);
           inp.oninput = () => {
-            deckState.estGuesses[Number(inp.dataset.est)] = inp.value;
+            deckState.estGuesses[id] = inp.value;
+          };
+          inp.onkeydown = (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              lockEstimateTeam(id);
+            }
+          };
+        });
+        box.querySelectorAll('.est-lock-btn').forEach(btn => {
+          btn.onclick = () => lockEstimateTeam(Number(btn.dataset.estlock));
+        });
+        box.querySelectorAll('.est-clear-btn').forEach(btn => {
+          btn.onclick = () => {
+            const id = Number(btn.dataset.estclear);
+            deckState.estGuesses[id] = '';
+            deckState.estLocked[id] = false;
+            renderInteractiveHelper(g);
           };
         });
         box.querySelectorAll('[data-estdiff]').forEach(btn => {
@@ -3903,7 +3971,9 @@
             deckState.estDiff = btn.dataset.estdiff;
             const pIdx = ESTIMATE_QUESTIONS.map((item, i) => matchesDiff(item, deckState.estDiff) ? i : -1).filter(i => i >= 0);
             if (pIdx.length) deckState.estIdx = pIdx[Math.floor(Math.random() * pIdx.length)];
-            deckState.estGuesses = ['', '', '', '']; deckState.estRevealed = false;
+            deckState.estGuesses = ['', '', '', ''];
+            deckState.estLocked = [false, false, false, false];
+            deckState.estRevealed = false;
             renderInteractiveHelper(g);
           };
         });
@@ -3924,6 +3994,7 @@
           deckState.estIdx = pickE[Math.floor(Math.random() * pickE.length)];
           if (!deckState.estUsed.includes(deckState.estIdx)) deckState.estUsed.push(deckState.estIdx);
           deckState.estGuesses = ['', '', '', ''];
+          deckState.estLocked = [false, false, false, false];
           deckState.estRevealed = false;
           renderInteractiveHelper(g);
         };
@@ -4332,14 +4403,14 @@
         box.innerHTML = `
           <div class="p-4 sm:p-5 rounded-2xl border-2 border-[#1e6b4a] bg-[var(--background)] space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">${card.kind === 'partner' ? t('💬 Partnerfrage', '💬 Partner Question') : t('🤝 Teamaufgabe', '🤝 Team Challenge')}</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">${card.kind === 'pantomime' ? t('🎭 Pantomime (nicht reden!)', '🎭 Pantomime (no talking!)') : t('🤝 Teamaufgabe', '🤝 Team Task')}</span>
               <div class="flex gap-1">
-                ${[['all', t('Alle', 'All')], ['partner', t('Partner', 'Partner')], ['challenge', t('Aufgabe', 'Task')]].map(([k, lbl]) => `
+                ${[['all', t('Alle', 'All')], ['challenge', t('Aufgabe', 'Task')], ['pantomime', t('Pantomime', 'Mime')]].map(([k, lbl]) => `
                   <button type="button" data-tm="${k}" class="tm-btn btn-press px-2.5 py-1 rounded-lg text-xs font-extrabold border ${deckState.teamMode === k ? 'bg-[#1e6b4a] text-white border-[#1e6b4a]' : 'bg-[var(--card)] border-[var(--border)]'}">${lbl}</button>
                 `).join('')}
               </div>
             </div>
-            <div class="text-lg sm:text-xl font-extrabold leading-snug py-1">${tHtml(card.de, card.en)}</div>
+            <div class="${card.kind === 'pantomime' ? 'text-2xl sm:text-3xl text-center py-3' : 'text-lg sm:text-xl py-1'} font-extrabold leading-snug">${tHtml(card.de, card.en)}</div>
             <button type="button" id="ih-next" class="btn-press w-full py-3 rounded-2xl font-extrabold text-sm bg-[#1e6b4a] text-white">🔀 ${t('Nächste Team-Karte', 'Next Team Card')}</button>
           </div>`;
         box.querySelectorAll('.tm-btn').forEach(btn => {
