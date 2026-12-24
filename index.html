@@ -342,7 +342,6 @@
         <div class="flex items-center rounded-xl border border-[var(--border)] bg-[var(--background)] p-0.5" role="group" aria-label="Language">
           <button type="button" data-lang="de" class="lang-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-extrabold btn-press">DE</button>
           <button type="button" data-lang="en" class="lang-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-extrabold btn-press">EN</button>
-          <button type="button" data-lang="both" class="lang-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-extrabold btn-press" title="Deutsch & English">DE+EN</button>
         </div>
 
         <!-- Text Size Cycle (great for older players!) -->
@@ -1493,7 +1492,7 @@
         notes: 'C4:1 F4:0.75 F4:0.25 F4:1 G4:1 A4:0.75 A4:0.25 A4:1.5 A4:0.5 G4:0.5 A4:0.5 Bb4:1 E4:1 G4:1 F4:2 C4:1 F4:0.75 F4:0.25 F4:1 G4:1 A4:0.75 A4:0.25 A4:1.5 A4:0.5 G4:0.5 A4:0.5 Bb4:1 E4:1 G4:1 F4:2' },
       { diff: 1, playable: true, bpm: 148, de: 'We Wish You a Merry Christmas', en: 'We Wish You a Merry Christmas',
         notes: 'D4:1 G4:1 G4:0.5 A4:0.5 G4:0.5 F#4:0.5 E4:1 E4:1 E4:1 A4:1 A4:0.5 B4:0.5 A4:0.5 G4:0.5 F#4:1 D4:1 D4:1 B4:1 B4:0.5 C5:0.5 B4:0.5 A4:0.5 G4:1 E4:1 D4:0.5 D4:0.5 E4:1 A4:1 F#4:1 G4:2' },
-      { diff: 1, playable: true, bpm: 126, de: 'Morgen kommt der Weihnachtsmann', en: 'Morgen kommt der Weihnachtsmann (Twinkle tune)',
+      { diff: 1, playable: true, bpm: 126, de: 'Morgen kommt der Weihnachtsmann', en: 'Twinkle Tune (Christmas)',
         notes: 'C4:1 C4:1 G4:1 G4:1 A4:1 A4:1 G4:2 F4:1 F4:1 E4:1 E4:1 D4:1 D4:1 C4:2 G4:1 G4:1 F4:1 F4:1 E4:1 E4:1 D4:2 G4:1 G4:1 F4:1 F4:1 E4:1 E4:1 D4:2' },
       { diff: 1, playable: true, bpm: 112, de: 'Oh du fröhliche', en: 'Oh du fröhliche (O Sanctissima)',
         notes: 'A4:2 B4:2 A4:1.5 G4:0.5 F#4:1 G4:1 A4:2 B4:2 A4:1.5 G4:0.5 F#4:1 G4:1 A4:2 A4:2 B4:2 C#5:1 D5:1 C#5:2 B4:2 A4:4' },
@@ -1514,7 +1513,7 @@
       { diff: 1, playable: false, de: 'Last Christmas (Wham!)', en: 'Last Christmas (Wham!)' },
       { diff: 1, playable: false, de: 'Rudolph, the Red-Nosed Reindeer', en: 'Rudolph, the Red-Nosed Reindeer' },
       { diff: 1, playable: false, de: 'All I Want for Christmas Is You', en: 'All I Want for Christmas Is You' },
-      { diff: 1, playable: false, de: 'Kling, Glöckchen, klingelingeling', en: 'Kling, Glöckchen (German Classic)' },
+      { diff: 1, playable: false, de: 'Kling, Glöckchen, klingelingeling', en: 'Kling, Glöckchen' },
       { diff: 1, playable: false, de: 'Leise rieselt der Schnee', en: 'Leise rieselt der Schnee' },
       { diff: 2, playable: false, de: 'Driving Home for Christmas', en: 'Driving Home for Christmas' },
       { diff: 2, playable: false, de: 'Rockin’ Around the Christmas Tree', en: 'Rockin’ Around the Christmas Tree' },
@@ -1529,89 +1528,89 @@
 
     /* 40 Bilingual Everyday/Family Words for "Wort auf der Stirn / Guess the Word" */
     const GUESS_WORDS = [
-      { de: 'Weihnachtsmann', en: 'Santa Claus' },
-      { de: 'Schneemann', en: 'Snowman' },
-      { de: 'Tannenbaum', en: 'Christmas Tree' },
-      { de: 'Geschenk', en: 'Gift / Present' },
-      { de: 'Plätzchen / Kekse', en: 'Cookies' },
-      { de: 'Kerze', en: 'Candle' },
-      { de: 'Fahrrad', en: 'Bicycle' },
-      { de: 'Kaffeemaschine', en: 'Coffee Maker' },
-      { de: 'Regenschirm', en: 'Umbrella' },
-      { de: 'Zahnbürste', en: 'Toothbrush' },
-      { de: 'Flughafen', en: 'Airport' },
-      { de: 'Fußball', en: 'Soccer / Football' },
-      { de: 'Gitarre', en: 'Guitar' },
-      { de: 'Klavier', en: 'Piano' },
-      { de: 'Pinguin', en: 'Penguin' },
-      { de: 'Elefant', en: 'Elephant' },
-      { de: 'Giraffe', en: 'Giraffe' },
-      { de: 'Känguru', en: 'Kangaroo' },
-      { de: 'Schmetterling', en: 'Butterfly' },
-      { de: 'Pizza', en: 'Pizza' },
-      { de: 'Apfelstrudel', en: 'Apple Strudel' },
-      { de: 'Eiscreme', en: 'Ice Cream' },
-      { de: 'Spaghetti', en: 'Spaghetti' },
-      { de: 'Brezel', en: 'Pretzel' },
-      { de: 'Krankenhaus', en: 'Hospital' },
-      { de: 'Kino', en: 'Cinema / Movie Theater' },
-      { de: 'Bibliothek', en: 'Library' },
-      { de: 'Sonnenbrille', en: 'Sunglasses' },
-      { de: 'Handtuch', en: 'Towel' },
-      { de: 'Staubsauger', en: 'Vacuum Cleaner' },
-      { de: 'Waschmaschine', en: 'Washing Machine' },
-      { de: 'Feuerwehr', en: 'Fire Brigade' },
-      { de: 'Astronaut', en: 'Astronaut' },
-      { de: 'Koch', en: 'Chef / Cook' },
-      { de: 'Armbanduhr', en: 'Wristwatch' },
-      { de: 'Schlüssel', en: 'Key' },
-      { de: 'Schokolade', en: 'Chocolate' },
-      { de: 'Geburtstag', en: 'Birthday' },
-      { de: 'Sommerurlaub', en: 'Summer Vacation' },
-      { de: 'Kühlschrank', en: 'Refrigerator' }
+      { diff: 1, de: 'Weihnachtsmann', en: 'Santa Claus' },
+      { diff: 1, de: 'Schneemann', en: 'Snowman' },
+      { diff: 1, de: 'Tannenbaum', en: 'Christmas Tree' },
+      { diff: 1, de: 'Geschenk', en: 'Gift' },
+      { diff: 1, de: 'Plätzchen', en: 'Cookies' },
+      { diff: 1, de: 'Kerze', en: 'Candle' },
+      { diff: 1, de: 'Fahrrad', en: 'Bicycle' },
+      { diff: 2, de: 'Kaffeemaschine', en: 'Coffee Maker' },
+      { diff: 2, de: 'Regenschirm', en: 'Umbrella' },
+      { diff: 1, de: 'Zahnbürste', en: 'Toothbrush' },
+      { diff: 2, de: 'Flughafen', en: 'Airport' },
+      { diff: 1, de: 'Fußball', en: 'Soccer' },
+      { diff: 1, de: 'Gitarre', en: 'Guitar' },
+      { diff: 1, de: 'Klavier', en: 'Piano' },
+      { diff: 1, de: 'Pinguin', en: 'Penguin' },
+      { diff: 1, de: 'Elefant', en: 'Elephant' },
+      { diff: 1, de: 'Giraffe', en: 'Giraffe' },
+      { diff: 2, de: 'Känguru', en: 'Kangaroo' },
+      { diff: 2, de: 'Schmetterling', en: 'Butterfly' },
+      { diff: 1, de: 'Pizza', en: 'Pizza' },
+      { diff: 2, de: 'Apfelstrudel', en: 'Apple Strudel' },
+      { diff: 1, de: 'Eiscreme', en: 'Ice Cream' },
+      { diff: 1, de: 'Spaghetti', en: 'Spaghetti' },
+      { diff: 1, de: 'Brezel', en: 'Pretzel' },
+      { diff: 2, de: 'Krankenhaus', en: 'Hospital' },
+      { diff: 1, de: 'Kino', en: 'Cinema' },
+      { diff: 2, de: 'Bibliothek', en: 'Library' },
+      { diff: 1, de: 'Sonnenbrille', en: 'Sunglasses' },
+      { diff: 1, de: 'Handtuch', en: 'Towel' },
+      { diff: 2, de: 'Staubsauger', en: 'Vacuum Cleaner' },
+      { diff: 2, de: 'Waschmaschine', en: 'Washing Machine' },
+      { diff: 2, de: 'Feuerwehr', en: 'Fire Brigade' },
+      { diff: 2, de: 'Astronaut', en: 'Astronaut' },
+      { diff: 1, de: 'Koch', en: 'Chef' },
+      { diff: 2, de: 'Armbanduhr', en: 'Wristwatch' },
+      { diff: 1, de: 'Schlüssel', en: 'Key' },
+      { diff: 1, de: 'Schokolade', en: 'Chocolate' },
+      { diff: 1, de: 'Geburtstag', en: 'Birthday' },
+      { diff: 2, de: 'Sommerurlaub', en: 'Summer Vacation' },
+      { diff: 2, de: 'Kühlschrank', en: 'Refrigerator' }
     ];
 
     /* 32 Famous People & Characters for "Wer bin ich?" (includes scientists & presidents for older generation!) */
     const WHO_AM_I_LIST = [
       // Wissenschaft / Science
-      { cat: 'science', de: 'Albert Einstein', en: 'Albert Einstein', hintDe: 'Physiker • Relativitätstheorie (E=mc²) • wildes weißes Haar', hintEn: 'Physicist • Theory of Relativity (E=mc²) • wild white hair' },
-      { cat: 'science', de: 'Isaac Newton', en: 'Isaac Newton', hintDe: 'Entdeckte die Schwerkraft (der Apfel am Baum!)', hintEn: 'Discovered gravity (famous falling apple!)' },
-      { cat: 'science', de: 'Marie Curie', en: 'Marie Curie', hintDe: 'Zweifache Nobelpreisträgerin • Radioaktivität', hintEn: 'Two-time Nobel Prize winner • Radioactivity' },
-      { cat: 'science', de: 'Nikola Tesla', en: 'Nikola Tesla', hintDe: 'Erfinder • Wechselstrom & Elektrizität', hintEn: 'Inventor • Alternating current & electricity' },
-      { cat: 'science', de: 'Galileo Galilei', en: 'Galileo Galilei', hintDe: 'Italienischer Astronom • Fernrohr & Erde kreist um die Sonne', hintEn: 'Italian astronomer • Telescope & heliocentrism' },
-      { cat: 'science', de: 'Charles Darwin', en: 'Charles Darwin', hintDe: 'Biologe • Evolutionstheorie', hintEn: 'Biologist • Theory of Evolution' },
-      { cat: 'science', de: 'Sigmund Freud', en: 'Sigmund Freud', hintDe: 'Österreichischer Arzt aus Wien • Psychoanalyse & Träume', hintEn: 'Austrian physician from Vienna • Psychoanalysis & dreams' },
-      { cat: 'science', de: 'Neil Armstrong', en: 'Neil Armstrong', hintDe: 'Erster Mensch auf dem Mond (1969)', hintEn: 'First human to walk on the Moon (1969)' },
+      { cat: 'science', diff: 1, de: 'Albert Einstein', en: 'Albert Einstein', hintDe: 'Physiker • Relativitätstheorie (E=mc²) • wildes weißes Haar', hintEn: 'Physicist • Theory of Relativity (E=mc²) • wild white hair' },
+      { cat: 'science', diff: 1, de: 'Isaac Newton', en: 'Isaac Newton', hintDe: 'Entdeckte die Schwerkraft (der Apfel am Baum!)', hintEn: 'Discovered gravity (famous falling apple!)' },
+      { cat: 'science', diff: 1, de: 'Marie Curie', en: 'Marie Curie', hintDe: 'Zweifache Nobelpreisträgerin • Radioaktivität', hintEn: 'Two-time Nobel Prize winner • Radioactivity' },
+      { cat: 'science', diff: 2, de: 'Nikola Tesla', en: 'Nikola Tesla', hintDe: 'Erfinder • Wechselstrom & Elektrizität', hintEn: 'Inventor • Alternating current & electricity' },
+      { cat: 'science', diff: 2, de: 'Galileo Galilei', en: 'Galileo Galilei', hintDe: 'Italienischer Astronom • Fernrohr & Erde kreist um die Sonne', hintEn: 'Italian astronomer • Telescope & heliocentrism' },
+      { cat: 'science', diff: 2, de: 'Charles Darwin', en: 'Charles Darwin', hintDe: 'Biologe • Evolutionstheorie', hintEn: 'Biologist • Theory of Evolution' },
+      { cat: 'science', diff: 2, de: 'Sigmund Freud', en: 'Sigmund Freud', hintDe: 'Österreichischer Arzt aus Wien • Psychoanalyse & Träume', hintEn: 'Austrian physician from Vienna • Psychoanalysis & dreams' },
+      { cat: 'science', diff: 1, de: 'Neil Armstrong', en: 'Neil Armstrong', hintDe: 'Erster Mensch auf dem Mond (1969)', hintEn: 'First human to walk on the Moon (1969)' },
 
       // Politik & Geschichte / Leaders & History
-      { cat: 'history', de: 'John F. Kennedy', en: 'John F. Kennedy', hintDe: 'US-Präsident in den 1960ern („Ich bin ein Berliner“)', hintEn: 'US President in the 1960s (“Ich bin ein Berliner”)' },
-      { cat: 'history', de: 'Abraham Lincoln', en: 'Abraham Lincoln', hintDe: '16. US-Präsident • hoher Zylinderhut & Bart', hintEn: '16th US President • tall top hat & beard' },
-      { cat: 'history', de: 'Nelson Mandela', en: 'Nelson Mandela', hintDe: 'Südafrikas Präsident & Friedensnobelpreisträger', hintEn: 'South African President & Nobel Peace laureate' },
-      { cat: 'history', de: 'Barack Obama', en: 'Barack Obama', hintDe: '44. US-Präsident (2009–2017)', hintEn: '44th US President (2009–2017)' },
-      { cat: 'history', de: 'Mahatma Gandhi', en: 'Mahatma Gandhi', hintDe: 'Friedlicher Freiheitskämpfer aus Indien • runde Brille', hintEn: 'Peaceful leader from India • round glasses' },
-      { cat: 'history', de: 'Queen Elizabeth II', en: 'Queen Elizabeth II', hintDe: 'Langjährige Königin von Großbritannien • bunte Hüte & Corgis', hintEn: 'Long-reigning UK Queen • colorful hats & corgis' },
-      { cat: 'history', de: 'Julius Caesar', en: 'Julius Caesar', hintDe: 'Römischer Feldherr • Lorbeerkranz', hintEn: 'Roman leader • laurel wreath' },
-      { cat: 'history', de: 'Kleopatra', en: 'Cleopatra', hintDe: 'Berühmteste Königin des alten Ägypten', hintEn: 'Most famous queen of ancient Egypt' },
-      { cat: 'history', de: 'Kaiserin Sisi (Elisabeth)', en: 'Empress Sisi of Austria', hintDe: 'Berühmte österreichische Kaiserin • sehr langes Haar', hintEn: 'Famous Austrian empress • very long hair' },
+      { cat: 'history', diff: 1, de: 'John F. Kennedy', en: 'John F. Kennedy', hintDe: 'US-Präsident in den 1960ern („Ich bin ein Berliner“)', hintEn: 'US President in the 1960s (“Ich bin ein Berliner”)' },
+      { cat: 'history', diff: 1, de: 'Abraham Lincoln', en: 'Abraham Lincoln', hintDe: '16. US-Präsident • hoher Zylinderhut & Bart', hintEn: '16th US President • tall top hat & beard' },
+      { cat: 'history', diff: 2, de: 'Nelson Mandela', en: 'Nelson Mandela', hintDe: 'Südafrikas Präsident & Friedensnobelpreisträger', hintEn: 'South African President & Nobel Peace laureate' },
+      { cat: 'history', diff: 1, de: 'Barack Obama', en: 'Barack Obama', hintDe: '44. US-Präsident (2009–2017)', hintEn: '44th US President (2009–2017)' },
+      { cat: 'history', diff: 2, de: 'Mahatma Gandhi', en: 'Mahatma Gandhi', hintDe: 'Friedlicher Freiheitskämpfer aus Indien • runde Brille', hintEn: 'Peaceful leader from India • round glasses' },
+      { cat: 'history', diff: 1, de: 'Queen Elizabeth II', en: 'Queen Elizabeth II', hintDe: 'Langjährige Königin von Großbritannien • bunte Hüte & Corgis', hintEn: 'Long-reigning UK Queen • colorful hats & corgis' },
+      { cat: 'history', diff: 2, de: 'Julius Caesar', en: 'Julius Caesar', hintDe: 'Römischer Feldherr • Lorbeerkranz', hintEn: 'Roman leader • laurel wreath' },
+      { cat: 'history', diff: 2, de: 'Kleopatra', en: 'Cleopatra', hintDe: 'Berühmteste Königin des alten Ägypten', hintEn: 'Most famous queen of ancient Egypt' },
+      { cat: 'history', diff: 2, de: 'Kaiserin Sisi (Elisabeth)', en: 'Empress Sisi of Austria', hintDe: 'Berühmte österreichische Kaiserin • sehr langes Haar', hintEn: 'Famous Austrian empress • very long hair' },
 
       // Musik, Kunst & Film / Culture & Arts
-      { cat: 'culture', de: 'Wolfgang Amadeus Mozart', en: 'Wolfgang Amadeus Mozart', hintDe: 'Österreichisches Musikgenie aus Salzburg („Zauberflöte“)', hintEn: 'Austrian composer from Salzburg (“The Magic Flute”)' },
-      { cat: 'culture', de: 'Ludwig van Beethoven', en: 'Ludwig van Beethoven', hintDe: 'Großer Komponist • schrieb die 9. Sinfonie trotz Taubheit', hintEn: 'Great composer • wrote the 9th Symphony while deaf' },
-      { cat: 'culture', de: 'Leonardo da Vinci', en: 'Leonardo da Vinci', hintDe: 'Universalgenie • malte die Mona Lisa', hintEn: 'Renaissance genius • painted the Mona Lisa' },
-      { cat: 'culture', de: 'Elvis Presley', en: 'Elvis Presley', hintDe: '„King of Rock ’n’ Roll“ • berühmte Tolle', hintEn: '“King of Rock ’n’ Roll” • iconic hair' },
-      { cat: 'culture', de: 'Michael Jackson', en: 'Michael Jackson', hintDe: '„King of Pop“ • Moonwalk & weißer Handschuh', hintEn: '“King of Pop” • Moonwalk & white glove' },
-      { cat: 'culture', de: 'Charlie Chaplin', en: 'Charlie Chaplin', hintDe: 'Stummfilm-Legende • Melone, Stock & kleiner Schnurrbart', hintEn: 'Silent film icon • bowler hat, cane & mustache' },
-      { cat: 'culture', de: 'Arnold Schwarzenegger', en: 'Arnold Schwarzenegger', hintDe: 'Aus Österreich • Bodybuilder, „Terminator“ & Gouverneur', hintEn: 'From Austria • bodybuilder, “Terminator” & governor' },
-      { cat: 'culture', de: 'Marilyn Monroe', en: 'Marilyn Monroe', hintDe: 'Hollywood-Ikone der 1950er • blondes Haar, weißes Kleid', hintEn: '1950s Hollywood icon • blonde hair, white dress' },
-      { cat: 'culture', de: 'Muhammad Ali', en: 'Muhammad Ali', hintDe: 'Legendärer Schwergewichts-Boxer („The Greatest“)', hintEn: 'Legendary heavyweight boxer (“The Greatest”)' },
-      { cat: 'culture', de: 'Walt Disney', en: 'Walt Disney', hintDe: 'Erfinder von Micky Maus & Disneyland', hintEn: 'Creator of Mickey Mouse & Disneyland' },
+      { cat: 'culture', diff: 1, de: 'Wolfgang Amadeus Mozart', en: 'Wolfgang Amadeus Mozart', hintDe: 'Österreichisches Musikgenie aus Salzburg („Zauberflöte“)', hintEn: 'Austrian composer from Salzburg (“The Magic Flute”)' },
+      { cat: 'culture', diff: 1, de: 'Ludwig van Beethoven', en: 'Ludwig van Beethoven', hintDe: 'Großer Komponist • schrieb die 9. Sinfonie trotz Taubheit', hintEn: 'Great composer • wrote the 9th Symphony while deaf' },
+      { cat: 'culture', diff: 2, de: 'Leonardo da Vinci', en: 'Leonardo da Vinci', hintDe: 'Universalgenie • malte die Mona Lisa', hintEn: 'Renaissance genius • painted the Mona Lisa' },
+      { cat: 'culture', diff: 1, de: 'Elvis Presley', en: 'Elvis Presley', hintDe: '„King of Rock ’n’ Roll“ • berühmte Tolle', hintEn: '“King of Rock ’n’ Roll” • iconic hair' },
+      { cat: 'culture', diff: 1, de: 'Michael Jackson', en: 'Michael Jackson', hintDe: '„King of Pop“ • Moonwalk & weißer Handschuh', hintEn: '“King of Pop” • Moonwalk & white glove' },
+      { cat: 'culture', diff: 1, de: 'Charlie Chaplin', en: 'Charlie Chaplin', hintDe: 'Stummfilm-Legende • Melone, Stock & kleiner Schnurrbart', hintEn: 'Silent film icon • bowler hat, cane & mustache' },
+      { cat: 'culture', diff: 1, de: 'Arnold Schwarzenegger', en: 'Arnold Schwarzenegger', hintDe: 'Aus Österreich • Bodybuilder, „Terminator“ & Gouverneur', hintEn: 'From Austria • bodybuilder, “Terminator” & governor' },
+      { cat: 'culture', diff: 1, de: 'Marilyn Monroe', en: 'Marilyn Monroe', hintDe: 'Hollywood-Ikone der 1950er • blondes Haar, weißes Kleid', hintEn: '1950s Hollywood icon • blonde hair, white dress' },
+      { cat: 'culture', diff: 2, de: 'Muhammad Ali', en: 'Muhammad Ali', hintDe: 'Legendärer Schwergewichts-Boxer („The Greatest“)', hintEn: 'Legendary heavyweight boxer (“The Greatest”)' },
+      { cat: 'culture', diff: 2, de: 'Walt Disney', en: 'Walt Disney', hintDe: 'Erfinder von Micky Maus & Disneyland', hintEn: 'Creator of Mickey Mouse & Disneyland' },
 
       // Figuren / Characters
-      { cat: 'fiction', de: 'Weihnachtsmann / Christkind', en: 'Santa Claus', hintDe: 'Roter Mantel, weißer Bart, Schlitten mit Rentieren', hintEn: 'Red suit, white beard, reindeer sleigh' },
-      { cat: 'fiction', de: 'Sherlock Holmes', en: 'Sherlock Holmes', hintDe: 'Berühmter Detektiv aus London • Lupe & Pfeife', hintEn: 'Famous London detective • magnifying glass & pipe' },
-      { cat: 'fiction', de: 'James Bond (007)', en: 'James Bond (007)', hintDe: 'Geheimagent • Smoking & „geschüttelt, nicht gerührt“', hintEn: 'Secret agent • tuxedo & “shaken, not stirred”' },
-      { cat: 'fiction', de: 'Harry Potter', en: 'Harry Potter', hintDe: 'Zauberer mit runder Brille & Blitznarbe', hintEn: 'Wizard with round glasses & lightning scar' },
-      { cat: 'fiction', de: 'Pippi Langstrumpf', en: 'Pippi Longstocking', hintDe: 'Rote Zöpfe, Sommersprossen & ein Pferd im Wohnzimmer', hintEn: 'Red braids, freckles & super strong girl with a horse' }
+      { cat: 'fiction', diff: 1, de: 'Weihnachtsmann', en: 'Santa Claus', hintDe: 'Roter Mantel, weißer Bart, Schlitten mit Rentieren', hintEn: 'Red suit, white beard, reindeer sleigh' },
+      { cat: 'fiction', diff: 2, de: 'Sherlock Holmes', en: 'Sherlock Holmes', hintDe: 'Berühmter Detektiv aus London • Lupe & Pfeife', hintEn: 'Famous London detective • magnifying glass & pipe' },
+      { cat: 'fiction', diff: 1, de: 'James Bond (007)', en: 'James Bond (007)', hintDe: 'Geheimagent • Smoking & „geschüttelt, nicht gerührt“', hintEn: 'Secret agent • tuxedo & “shaken, not stirred”' },
+      { cat: 'fiction', diff: 1, de: 'Harry Potter', en: 'Harry Potter', hintDe: 'Zauberer mit runder Brille & Blitznarbe', hintEn: 'Wizard with round glasses & lightning scar' },
+      { cat: 'fiction', diff: 1, de: 'Pippi Langstrumpf', en: 'Pippi Longstocking', hintDe: 'Rote Zöpfe, Sommersprossen & ein Pferd im Wohnzimmer', hintEn: 'Red braids, freckles & super strong girl with a horse' }
     ];
 
     const GEOGRAPHY_CARDS = [
@@ -1669,30 +1668,30 @@
 
     /* 24 Multigenerational Estimation Questions (Austria, Science, World, Christmas, Everyday) */
     const ESTIMATE_QUESTIONS = [
-      { qDe: 'Wie hoch ist der Südturm des Stephansdoms in Wien (in Metern)?', qEn: 'How tall is St. Stephen’s Cathedral (South Tower) in Vienna (meters)?', ans: 136, unit: 'm' },
-      { qDe: 'Wie alt wurde Albert Einstein?', qEn: 'How old was Albert Einstein when he passed away?', ans: 76, unit: 'Jahre / yrs' },
-      { qDe: 'Wie viele Tasten hat ein klassisches Klavier (Flügel)?', qEn: 'How many keys does a standard piano have?', ans: 88, unit: 'Tasten / keys' },
-      { qDe: 'Wie hoch ist der Großglockner (höchster Berg Österreichs) in Metern?', qEn: 'How tall is the Grossglockner (Austria’s highest peak) in meters?', ans: 3798, unit: 'm' },
-      { qDe: 'Wie viele Knochen hat ein erwachsener Mensch?', qEn: 'How many bones does an adult human have?', ans: 206, unit: 'Knochen / bones' },
-      { qDe: 'In welchem Jahr landete der erste Mensch auf dem Mond?', qEn: 'What year did the first human walk on the Moon?', ans: 1969, unit: '' },
-      { qDe: 'In welchem Jahr fiel die Berliner Mauer?', qEn: 'What year did the Berlin Wall fall?', ans: 1989, unit: '' },
-      { qDe: 'Wie viele Kilometer ist ein Marathon lang (gerundet)?', qEn: 'How many kilometers long is a marathon (rounded)?', ans: 42, unit: 'km' },
-      { qDe: 'Wie viele Tage hat ein Schaltjahr?', qEn: 'How many days are in a leap year?', ans: 366, unit: 'Tage / days' },
-      { qDe: 'Wie viele Sekunden hat genau eine Stunde?', qEn: 'How many seconds are in one hour?', ans: 3600, unit: 'sek / sec' },
-      { qDe: 'Wie hoch ist der Eiffelturm in Paris (mit Antenne, gerundet) in Metern?', qEn: 'How tall is the Eiffel Tower in Paris (with antenna, rounded) in meters?', ans: 330, unit: 'm' },
-      { qDe: 'Wie viele Karten hat ein klassisches Poker-Deck (ohne Joker)?', qEn: 'How many cards are in a standard deck (no jokers)?', ans: 52, unit: 'Karten / cards' },
-      { qDe: 'Wie viele Mitgliedsländer hat die EU?', qEn: 'How many member countries are in the European Union?', ans: 27, unit: 'Länder / countries' },
-      { qDe: 'Wie viele Rentiere ziehen klassisch den Schlitten (inkl. Rudolph)?', qEn: 'How many reindeer pull Santa’s sleigh (including Rudolph)?', ans: 9, unit: 'Rentiere / reindeer' },
-      { qDe: 'Wie viele Zähne hat ein Erwachsener normalerweise (inkl. Weisheitszähne)?', qEn: 'How many teeth does an adult normally have (incl. wisdom teeth)?', ans: 32, unit: 'Zähne / teeth' },
-      { qDe: 'Wie viele Bezirke hat die Stadt Wien?', qEn: 'How many districts does Vienna have?', ans: 23, unit: 'Bezirke / districts' },
-      { qDe: 'In welchem Jahr wurde Wolfgang Amadeus Mozart geboren?', qEn: 'What year was Wolfgang Amadeus Mozart born?', ans: 1756, unit: '' },
-      { qDe: 'Wie viele Bundesstaaten haben die USA?', qEn: 'How many states are in the United States?', ans: 50, unit: 'Staaten / states' },
-      { qDe: 'Wie viele Minuten dauert ein Fußballspiel (regulär)?', qEn: 'How many regular minutes is a soccer/football match?', ans: 90, unit: 'min' },
-      { qDe: 'Wie viele Meter tief ist der Marianengraben (tiefster Punkt der Erde, gerundet)?', qEn: 'How deep is the Mariana Trench (rounded, in meters)?', ans: 11000, unit: 'm' },
-      { qDe: 'Wie viele Länder grenzen direkt an Österreich?', qEn: 'How many countries share a border with Austria?', ans: 8, unit: 'Länder / countries' },
-      { qDe: 'Wie viele Minuten hat ein ganzer Tag (24 Stunden)?', qEn: 'How many minutes are in a full 24-hour day?', ans: 1440, unit: 'min' },
-      { qDe: 'Wie viele Kilometer ist die Erde (gerundet) um den Äquator herum lang?', qEn: 'What is Earth’s circumference at the equator (rounded, km)?', ans: 40075, unit: 'km' },
-      { qDe: 'Wie viele Herzen hat ein Oktopus (Krake)?', qEn: 'How many hearts does an octopus have?', ans: 3, unit: 'Herzen / hearts' }
+      { diff: 2, qDe: 'Wie hoch ist der Südturm des Stephansdoms in Wien (in Metern)?', qEn: 'How tall is St. Stephen’s Cathedral (South Tower) in Vienna (meters)?', ans: 136, unit: 'm' },
+      { diff: 1, qDe: 'Wie alt wurde Albert Einstein?', qEn: 'How old was Albert Einstein when he passed away?', ans: 76, unit: 'Jahre / yrs' },
+      { diff: 1, qDe: 'Wie viele Tasten hat ein klassisches Klavier (Flügel)?', qEn: 'How many keys does a standard piano have?', ans: 88, unit: 'Tasten / keys' },
+      { diff: 2, qDe: 'Wie hoch ist der Großglockner (höchster Berg Österreichs) in Metern?', qEn: 'How tall is the Grossglockner (Austria’s highest peak) in meters?', ans: 3798, unit: 'm' },
+      { diff: 2, qDe: 'Wie viele Knochen hat ein erwachsener Mensch?', qEn: 'How many bones does an adult human have?', ans: 206, unit: 'Knochen / bones' },
+      { diff: 1, qDe: 'In welchem Jahr landete der erste Mensch auf dem Mond?', qEn: 'What year did the first human walk on the Moon?', ans: 1969, unit: '' },
+      { diff: 1, qDe: 'In welchem Jahr fiel die Berliner Mauer?', qEn: 'What year did the Berlin Wall fall?', ans: 1989, unit: '' },
+      { diff: 1, qDe: 'Wie viele Kilometer ist ein Marathon lang (gerundet)?', qEn: 'How many kilometers long is a marathon (rounded)?', ans: 42, unit: 'km' },
+      { diff: 1, qDe: 'Wie viele Tage hat ein Schaltjahr?', qEn: 'How many days are in a leap year?', ans: 366, unit: 'Tage / days' },
+      { diff: 1, qDe: 'Wie viele Sekunden hat genau eine Stunde?', qEn: 'How many seconds are in one hour?', ans: 3600, unit: 'sek / sec' },
+      { diff: 2, qDe: 'Wie hoch ist der Eiffelturm in Paris (mit Antenne, gerundet) in Metern?', qEn: 'How tall is the Eiffel Tower in Paris (with antenna, rounded) in meters?', ans: 330, unit: 'm' },
+      { diff: 1, qDe: 'Wie viele Karten hat ein klassisches Poker-Deck (ohne Joker)?', qEn: 'How many cards are in a standard deck (no jokers)?', ans: 52, unit: 'Karten / cards' },
+      { diff: 1, qDe: 'Wie viele Mitgliedsländer hat die EU?', qEn: 'How many member countries are in the European Union?', ans: 27, unit: 'Länder / countries' },
+      { diff: 1, qDe: 'Wie viele Rentiere ziehen klassisch den Schlitten (inkl. Rudolph)?', qEn: 'How many reindeer pull Santa’s sleigh (including Rudolph)?', ans: 9, unit: 'Rentiere / reindeer' },
+      { diff: 1, qDe: 'Wie viele Zähne hat ein Erwachsener normalerweise (inkl. Weisheitszähne)?', qEn: 'How many teeth does an adult normally have (incl. wisdom teeth)?', ans: 32, unit: 'Zähne / teeth' },
+      { diff: 2, qDe: 'Wie viele Bezirke hat die Stadt Wien?', qEn: 'How many districts does Vienna have?', ans: 23, unit: 'Bezirke / districts' },
+      { diff: 2, qDe: 'In welchem Jahr wurde Wolfgang Amadeus Mozart geboren?', qEn: 'What year was Wolfgang Amadeus Mozart born?', ans: 1756, unit: '' },
+      { diff: 1, qDe: 'Wie viele Bundesstaaten haben die USA?', qEn: 'How many states are in the United States?', ans: 50, unit: 'Staaten / states' },
+      { diff: 1, qDe: 'Wie viele Minuten dauert ein Fußballspiel (regulär)?', qEn: 'How many regular minutes is a soccer/football match?', ans: 90, unit: 'min' },
+      { diff: 2, qDe: 'Wie viele Meter tief ist der Marianengraben (tiefster Punkt der Erde, gerundet)?', qEn: 'How deep is the Mariana Trench (rounded, in meters)?', ans: 11000, unit: 'm' },
+      { diff: 1, qDe: 'Wie viele Länder grenzen direkt an Österreich?', qEn: 'How many countries share a border with Austria?', ans: 8, unit: 'Länder / countries' },
+      { diff: 2, qDe: 'Wie viele Minuten hat ein ganzer Tag (24 Stunden)?', qEn: 'How many minutes are in a full 24-hour day?', ans: 1440, unit: 'min' },
+      { diff: 2, qDe: 'Wie viele Kilometer ist die Erde (gerundet) um den Äquator herum lang?', qEn: 'What is Earth’s circumference at the equator (rounded, km)?', ans: 40075, unit: 'km' },
+      { diff: 2, qDe: 'Wie viele Herzen hat ein Oktopus (Krake)?', qEn: 'How many hearts does an octopus have?', ans: 3, unit: 'Herzen / hearts' }
     ];
 
     /* 30 Bilingual Prompts for "Gleiche Antwort! / Match Your Partner!" */
@@ -1778,11 +1777,11 @@
     ];
 
     const COUNTDOWN_CHAINS = [
-      { labelDe: '100 in 7er-Schritten (Klassiker)', labelEn: '100 in steps of 7 (Classic)', start: 100, step: 7 },
-      { labelDe: '100 in 6er-Schritten', labelEn: '100 in steps of 6', start: 100, step: 6 },
-      { labelDe: '99 in 9er-Schritten', labelEn: '99 in steps of 9', start: 99, step: 9 },
-      { labelDe: '120 in 8er-Schritten', labelEn: '120 in steps of 8', start: 120, step: 8 },
-      { labelDe: '95 in 4er-Schritten (leichter)', labelEn: '95 in steps of 4 (easier)', start: 95, step: 4 }
+      { labelDe: '🟢 Leicht: 95 in 4er-Schritten', labelEn: '🟢 Easy: 95 in steps of 4', start: 95, step: 4 },
+      { labelDe: '🟢 Mittel: 99 in 9er-Schritten', labelEn: '🟢 Medium: 99 in steps of 9', start: 99, step: 9 },
+      { labelDe: '🟠 Mittel+: 100 in 6er-Schritten', labelEn: '🟠 Medium+: 100 in steps of 6', start: 100, step: 6 },
+      { labelDe: '🔴 Schwer: 100 in 7er-Schritten (Klassiker)', labelEn: '🔴 Hard: 100 in steps of 7 (Classic)', start: 100, step: 7 },
+      { labelDe: '🔴 Schwer: 120 in 8er-Schritten', labelEn: '🔴 Hard: 120 in steps of 8', start: 120, step: 8 }
     ];
 
     const SECRET_MISSIONS_POOL = [
@@ -1919,7 +1918,7 @@
        APP STATE
        ============================================================ */
     const defaultState = () => ({
-      lang: 'both', // 'de' | 'en' | 'both' — starts bilingual for DE+EN table!
+      lang: 'de', // 'de' | 'en'
       textSize: 'md', // 'md' | 'lg' | 'xl'
       soundOn: true,
       activeTab: 'wheel',
@@ -1937,8 +1936,8 @@
       activeTeamId: 0,
       teams: [
         { id: 0, figureId: 'dino', emoji: '🦖', name: 'Team Dino', players: 'Spieler 1 & 2', score: 0, pos: 0, streak: 0, cooldown: 0, giftsWon: 0 },
-        { id: 1, figureId: 'hat', emoji: '🎩', name: 'Team Hut / Hat', players: 'Spieler 3 & 4', score: 0, pos: 0, streak: 0, cooldown: 0, giftsWon: 0 },
-        { id: 2, figureId: 'dog', emoji: '🐶', name: 'Team Hund / Dog', players: 'Spieler 5 & 6', score: 0, pos: 0, streak: 0, cooldown: 0, giftsWon: 0 },
+        { id: 1, figureId: 'hat', emoji: '🎩', name: 'Team Hut', players: 'Spieler 3 & 4', score: 0, pos: 0, streak: 0, cooldown: 0, giftsWon: 0 },
+        { id: 2, figureId: 'dog', emoji: '🐶', name: 'Team Hund', players: 'Spieler 5 & 6', score: 0, pos: 0, streak: 0, cooldown: 0, giftsWon: 0 },
         { id: 3, figureId: 'penguin', emoji: '🐧', name: 'Team Pinguin', players: 'Einzelspieler', score: 0, pos: 0, streak: 0, cooldown: 0, giftsWon: 0 }
       ],
       missions: [], // [{ teamId, missionIdx, done }]
@@ -1957,6 +1956,7 @@
         return {
           ...base,
           ...parsed,
+          lang: parsed.lang === 'en' ? 'en' : 'de',
           prizeText: typeof parsed.prizeText === 'string' && parsed.prizeText.trim() ? parsed.prizeText : base.prizeText,
           activeTeamId: typeof parsed.activeTeamId === 'number' ? parsed.activeTeamId : 0,
           teams: Array.isArray(parsed.teams) && parsed.teams.length === 4
@@ -1993,17 +1993,17 @@
 
     /* Interactive deck runtime states */
     let deckState = {
-      christmasIdx: -1, xmasMode: 'guess', xmasRevealed: false, xmasFilter: 'playable',
-      geoMode: 'outline', geoOutlineIdx: -1, geoOutlineHint: false, geoOutlineShown: false,
+      christmasIdx: -1, xmasMode: 'guess', xmasRevealed: false, xmasFilter: 'playable', xmasDiff: 'all',
+      geoMode: 'outline', geoOutlineIdx: -1, geoOutlineHint: false, geoOutlineShown: false, geoDiff: 'all',
       geoIdx: -1, geoShown: false,
-      guessWordIdx: 0, guessWordScore: 0, guessWordSkipped: 0, guessWordOrder: [], guessWordMode: 'forehead',
-      whoIdx: 0, whoCat: 'all', whoHint: false, whoHidden: false, whoForehead: true,
-      riddleIdx: -1, riddleShown: false,
-      mindIdx: -1, mindShown: false,
+      guessWordIdx: 0, guessWordScore: 0, guessWordSkipped: 0, guessWordOrder: [], guessWordMode: 'forehead', guessWordDiff: 'all',
+      whoIdx: 0, whoCat: 'all', whoDiff: 'all', whoHint: false, whoHidden: false, whoForehead: true,
+      riddleIdx: -1, riddleShown: false, riddleDiff: 'all',
+      mindIdx: -1, mindShown: false, mindDiff: 'all',
       teamIdx: -1, teamMode: 'all',
-      boxIdx: -1,
+      boxIdx: -1, boxDiff: 1,
       towerIdx: -1,
-      countdownIdx: 0, countdownShown: false,
+      countdownIdx: 3, countdownShown: false,
       peterCount: 4, peterCards: [], peterPicked: -1,
       sosTeamA: 0, sosTeamB: 1, sosChoiceA: null, sosChoiceB: null, sosRevealed: false,
       fakeSecret: null, fakeVisible: false, fakeVotesWrong: 0, fakeVotesRight: 0,
@@ -2011,7 +2011,7 @@
       clockTarget: 10, clockActiveTeam: 0, clockRunning: false, clockStartMs: 0, clockHidden: false,
       clockResults: [null, null, null, null], clockRaf: null, clockTimerHide: null,
       // Estimate Duel
-      estIdx: -1, estGuesses: ['', '', '', ''], estRevealed: false, estUsed: [],
+      estIdx: -1, estDiff: 'all', estGuesses: ['', '', '', ''], estRevealed: false, estUsed: [],
       // Match Your Partner
       matchIdx: -1, matchMode: 'shout', matchCountdown: '', matchShoutTimer: null,
       matchAnsA: '', matchAnsB: '', matchLockedA: false, matchLockedB: false, matchRevealed: false, matchUsed: [],
@@ -2032,17 +2032,11 @@
     }
 
     function t(de, en) {
-      if (state.lang === 'de') return de;
-      if (state.lang === 'en') return en;
-      if (de === en) return de;
-      return `${de} / ${en}`;
+      return state.lang === 'en' ? en : de;
     }
 
-    function tHtml(de, en, subClass = 'block text-[0.82em] text-[var(--muted-foreground)] font-medium mt-0.5') {
-      if (state.lang === 'de') return escapeHtml(de);
-      if (state.lang === 'en') return escapeHtml(en);
-      if (de === en) return escapeHtml(de);
-      return `${escapeHtml(de)}<span class="${subClass}">${escapeHtml(en)}</span>`;
+    function tHtml(de, en) {
+      return escapeHtml(state.lang === 'en' ? en : de);
     }
 
     function getAllGames() {
@@ -3134,6 +3128,26 @@
       return next;
     }
 
+    function matchesDiff(item, filterVal) {
+      if (filterVal === 'all' || !filterVal) return true;
+      return Number(item.diff || 1) === Number(filterVal);
+    }
+
+    function diffBarHtml(groupAttr, currentVal) {
+      const opts = [
+        ['all', t('Alle', 'All'), '#181c22'],
+        ['1', t('Mittel (+1)', 'Medium (+1)'), '#1e6b4a'],
+        ['2', t('Schwer (+2)', 'Hard (+2)'), '#b83227']
+      ];
+      return `<div class="flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label="Difficulty">
+        <span class="text-xs font-bold text-[var(--muted-foreground)] mr-0.5">🎚️</span>
+        ${opts.map(([val, lbl, col]) => {
+          const active = String(currentVal) === val;
+          return `<button type="button" data-${groupAttr}="${val}" class="btn-press px-2.5 py-1 rounded-xl text-xs font-extrabold border ${active ? 'text-white' : 'bg-[var(--card)] border-[var(--border)]'}" style="${active ? `background:${col}; border-color:${col};` : ''}">${lbl}</button>`;
+        }).join('')}
+      </div>`;
+    }
+
     function renderInteractiveHelper(g) {
       const box = document.getElementById('gm-interactive');
       if (!g.interactive) {
@@ -3145,8 +3159,11 @@
 
       if (g.interactive === 'christmas-songs') {
         const poolIndices = CHRISTMAS_SONGS
-          .map((c, i) => (deckState.xmasFilter === 'all' || c.playable ? i : -1))
+          .map((c, i) => ((deckState.xmasFilter === 'all' || c.playable) && matchesDiff(c, deckState.xmasDiff) ? i : -1))
           .filter(i => i >= 0);
+        if (poolIndices.length === 0) {
+          poolIndices.push(...CHRISTMAS_SONGS.map((c, i) => (deckState.xmasFilter === 'all' || c.playable ? i : -1)).filter(i => i >= 0));
+        }
         if (!poolIndices.includes(deckState.christmasIdx)) {
           deckState.christmasIdx = poolIndices[0] || 0;
         }
@@ -3163,6 +3180,8 @@
               </div>
               <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${card.diff === 2 ? 'seg-badge-solo' : 'seg-badge-team'}">${diffBadge}</span>
             </div>
+
+            ${diffBarHtml('xmasdiff', deckState.xmasDiff)}
 
             <div class="flex justify-center gap-1.5">
               <button type="button" id="xmas-m-guess" class="btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold border ${deckState.xmasMode === 'guess' ? 'bg-[#1e6b4a] text-white border-[#1e6b4a]' : 'bg-[var(--card)] border-[var(--border)]'}">🎧 ${t('Melodie erraten (Titel geheim)', 'Guess Melody (Hidden)')}</button>
@@ -3210,6 +3229,16 @@
           deckState.xmasRevealed = false;
           renderInteractiveHelper(g);
         };
+        box.querySelectorAll('[data-xmasdiff]').forEach(btn => {
+          btn.onclick = () => {
+            stopMelody();
+            deckState.xmasDiff = btn.dataset.xmasdiff;
+            const nextPool = CHRISTMAS_SONGS.map((c, i) => ((deckState.xmasFilter === 'all' || c.playable) && matchesDiff(c, deckState.xmasDiff) ? i : -1)).filter(i => i >= 0);
+            if (nextPool.length) deckState.christmasIdx = nextPool[Math.floor(Math.random() * nextPool.length)];
+            deckState.xmasRevealed = (deckState.xmasMode !== 'guess');
+            renderInteractiveHelper(g);
+          };
+        });
         box.querySelector('#xmas-f-all').onclick = () => {
           stopMelody();
           deckState.xmasFilter = 'all';
@@ -3248,6 +3277,12 @@
       } else if (g.interactive === 'geography') {
         const isOutline = deckState.geoMode === 'outline';
         if (isOutline) {
+          const outPool = COUNTRY_OUTLINES.map((item, i) => matchesDiff(item, deckState.geoDiff) ? i : -1).filter(i => i >= 0);
+          if (outPool.length && !outPool.includes(deckState.geoOutlineIdx)) {
+            deckState.geoOutlineIdx = outPool[Math.floor(Math.random() * outPool.length)];
+            deckState.geoOutlineHint = false;
+            deckState.geoOutlineShown = false;
+          }
           const c = COUNTRY_OUTLINES[deckState.geoOutlineIdx] || COUNTRY_OUTLINES[0];
           const diffBadge = c.diff === 2 ? t('Schwer • +2 Pkt', 'Hard • +2 pts') : t('Bekannt • +1 Pkt', 'Well-known • +1 pt');
           box.innerHTML = `
@@ -3259,6 +3294,8 @@
                 </div>
                 <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${c.diff === 2 ? 'seg-badge-solo' : 'seg-badge-team'}">${diffBadge}</span>
               </div>
+
+              ${diffBarHtml('geodiff', deckState.geoDiff)}
 
               <div class="text-sm sm:text-base font-extrabold">${t('Welches Land ist das?', 'Which country is this?')}</div>
 
@@ -3290,17 +3327,34 @@
                 <button type="button" id="geo-next-btn" class="btn-press flex-1 px-4 py-3 rounded-2xl font-extrabold text-sm bg-[#1f6f8b] text-white">🔀 ${t('Nächstes Land', 'Next Country')}</button>
               </div>
             </div>`;
+          box.querySelectorAll('[data-geodiff]').forEach(btn => {
+            btn.onclick = () => {
+              deckState.geoDiff = btn.dataset.geodiff;
+              const pIdx = COUNTRY_OUTLINES.map((item, i) => matchesDiff(item, deckState.geoDiff) ? i : -1).filter(i => i >= 0);
+              if (pIdx.length) deckState.geoOutlineIdx = pIdx[Math.floor(Math.random() * pIdx.length)];
+              deckState.geoOutlineHint = false; deckState.geoOutlineShown = false;
+              renderInteractiveHelper(g);
+            };
+          });
           box.querySelector('#geo-m-quiz').onclick = () => { deckState.geoMode = 'quiz'; renderInteractiveHelper(g); };
           const hb = box.querySelector('#geo-hint-btn');
           if (hb) hb.onclick = () => { deckState.geoOutlineHint = !deckState.geoOutlineHint; renderInteractiveHelper(g); };
           box.querySelector('#geo-show-btn').onclick = () => { deckState.geoOutlineShown = !deckState.geoOutlineShown; renderInteractiveHelper(g); };
           box.querySelector('#geo-next-btn').onclick = () => {
-            deckState.geoOutlineIdx = drawFromPool(COUNTRY_OUTLINES.length, deckState.geoOutUsed, deckState.geoOutlineIdx);
+            const availOut = outPool.filter(i => !deckState.geoOutUsed.includes(i));
+            const pickOut = availOut.length ? availOut : (deckState.geoOutUsed = [], outPool);
+            deckState.geoOutlineIdx = pickOut[Math.floor(Math.random() * pickOut.length)];
+            if (!deckState.geoOutUsed.includes(deckState.geoOutlineIdx)) deckState.geoOutUsed.push(deckState.geoOutlineIdx);
             deckState.geoOutlineHint = false;
             deckState.geoOutlineShown = false;
             renderInteractiveHelper(g);
           };
         } else {
+          const quizPool = GEOGRAPHY_CARDS.map((item, i) => matchesDiff(item, deckState.geoDiff) ? i : -1).filter(i => i >= 0);
+          if (quizPool.length && !quizPool.includes(deckState.geoIdx)) {
+            deckState.geoIdx = quizPool[Math.floor(Math.random() * quizPool.length)];
+            deckState.geoShown = false;
+          }
           const card = GEOGRAPHY_CARDS[deckState.geoIdx] || GEOGRAPHY_CARDS[0];
           const diffBadge = card.diff === 2 ? t('Schwer • +2 Pkt', 'Hard • +2 pts') : t('Mittel • +1 Pkt', 'Medium • +1 pt');
           box.innerHTML = `
@@ -3312,6 +3366,7 @@
                 </div>
                 <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${card.diff === 2 ? 'seg-badge-solo' : 'seg-badge-team'}">${diffBadge}</span>
               </div>
+              ${diffBarHtml('geodiff', deckState.geoDiff)}
               <div class="text-lg sm:text-xl font-extrabold leading-snug py-1">${tHtml(card.qDe, card.qEn)}</div>
               ${deckState.geoShown ? `
                 <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
@@ -3324,13 +3379,32 @@
                 <button type="button" id="ih-next" class="btn-press flex-1 px-4 py-3 rounded-2xl font-extrabold text-sm bg-[#1f6f8b] text-white">🔀 ${t('Nächste Frage', 'Next Question')}</button>
               </div>
             </div>`;
+          box.querySelectorAll('[data-geodiff]').forEach(btn => {
+            btn.onclick = () => {
+              deckState.geoDiff = btn.dataset.geodiff;
+              const pIdx = GEOGRAPHY_CARDS.map((item, i) => matchesDiff(item, deckState.geoDiff) ? i : -1).filter(i => i >= 0);
+              if (pIdx.length) deckState.geoIdx = pIdx[Math.floor(Math.random() * pIdx.length)];
+              deckState.geoShown = false;
+              renderInteractiveHelper(g);
+            };
+          });
           box.querySelector('#geo-m-out').onclick = () => { deckState.geoMode = 'outline'; renderInteractiveHelper(g); };
           box.querySelector('#ih-toggle').onclick = () => { deckState.geoShown = !deckState.geoShown; renderInteractiveHelper(g); };
-          box.querySelector('#ih-next').onclick = () => { deckState.geoIdx = drawFromPool(GEOGRAPHY_CARDS.length, deckState.geoQuizUsed, deckState.geoIdx); deckState.geoShown = false; renderInteractiveHelper(g); };
+          box.querySelector('#ih-next').onclick = () => {
+            const availQ = quizPool.filter(i => !deckState.geoQuizUsed.includes(i));
+            const pickQ = availQ.length ? availQ : (deckState.geoQuizUsed = [], quizPool);
+            deckState.geoIdx = pickQ[Math.floor(Math.random() * pickQ.length)];
+            if (!deckState.geoQuizUsed.includes(deckState.geoIdx)) deckState.geoQuizUsed.push(deckState.geoIdx);
+            deckState.geoShown = false;
+            renderInteractiveHelper(g);
+          };
         }
       } else if (g.interactive === 'guess-word') {
         if (!deckState.guessWordOrder.length) shuffleGuessWords();
-        const wIdx = deckState.guessWordOrder[deckState.guessWordIdx % deckState.guessWordOrder.length];
+        const gwPool = GUESS_WORDS.map((item, i) => matchesDiff(item, deckState.guessWordDiff) ? i : -1).filter(i => i >= 0);
+        const wOrder = deckState.guessWordOrder.filter(i => gwPool.includes(i));
+        const activeOrder = wOrder.length ? wOrder : gwPool;
+        const wIdx = activeOrder[deckState.guessWordIdx % activeOrder.length];
         const word = GUESS_WORDS[wIdx] || GUESS_WORDS[0];
         const curTeam = state.teams[state.selectedAwardTeam] || state.teams[0];
         box.innerHTML = `
@@ -3340,10 +3414,11 @@
               <span class="px-2.5 py-1 rounded-full text-xs font-extrabold seg-badge-team">✅ ${deckState.guessWordScore} · ⏭ ${deckState.guessWordSkipped}</span>
             </div>
 
+            ${diffBarHtml('gwdiff', deckState.guessWordDiff)}
+
             <div class="forehead-word rounded-3xl p-6 sm:p-8 shadow-lg select-none">
               <div class="text-xs font-bold uppercase tracking-widest opacity-80 mb-2">🚫 ${t('Nicht dieses Wort sagen!', 'Do NOT say this word!')}</div>
               <div class="text-3xl sm:text-4xl font-extrabold leading-tight">${escapeHtml(state.lang === 'en' ? word.en : word.de)}</div>
-              ${state.lang === 'both' && word.de !== word.en ? `<div class="text-lg sm:text-xl font-bold opacity-90 mt-2">${escapeHtml(word.en)}</div>` : ''}
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
@@ -3374,6 +3449,13 @@
             </div>
           </div>`;
 
+        box.querySelectorAll('[data-gwdiff]').forEach(btn => {
+          btn.onclick = () => {
+            deckState.guessWordDiff = btn.dataset.gwdiff;
+            deckState.guessWordIdx = 0;
+            renderInteractiveHelper(g);
+          };
+        });
         box.querySelector('#gw-hit').onclick = () => {
           ensureAudio();
           playFanfare();
@@ -3405,7 +3487,8 @@
           ['culture', t('🎭 Kultur/Musik', '🎭 Culture')],
           ['fiction', t('✨ Figuren', '✨ Fiction')]
         ];
-        const filtered = WHO_AM_I_LIST.filter(p => deckState.whoCat === 'all' || p.cat === deckState.whoCat);
+        const filteredBase = WHO_AM_I_LIST.filter(p => (deckState.whoCat === 'all' || p.cat === deckState.whoCat) && matchesDiff(p, deckState.whoDiff));
+        const filtered = filteredBase.length ? filteredBase : WHO_AM_I_LIST.filter(p => deckState.whoCat === 'all' || p.cat === deckState.whoCat);
         const person = filtered[deckState.whoIdx % filtered.length] || WHO_AM_I_LIST[0];
         const catLabel = (cats.find(c => c[0] === person.cat) || ['', ''])[1];
         box.innerHTML = `
@@ -3416,6 +3499,8 @@
               `).join('')}
             </div>
 
+            ${diffBarHtml('whodiff', deckState.whoDiff)}
+
             ${deckState.whoHidden ? `
               <div class="p-8 rounded-3xl border-2 border-dashed border-[#c88d19] bg-[var(--card)] space-y-2">
                 <div class="text-4xl">🙈</div>
@@ -3425,7 +3510,6 @@
               <div class="whoami-word rounded-3xl p-6 sm:p-7 shadow-lg space-y-2 select-none">
                 <div class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white/20">${catLabel}</div>
                 <div class="text-3xl sm:text-4xl font-extrabold leading-tight">${escapeHtml(state.lang === 'en' ? person.en : person.de)}</div>
-                ${state.lang === 'both' && person.de !== person.en ? `<div class="text-base font-bold opacity-85">${escapeHtml(person.en)}</div>` : ''}
               </div>
             `}
 
@@ -3448,6 +3532,13 @@
             deckState.whoIdx = 0;
             deckState.whoHint = false;
             deckState.whoHidden = false;
+            renderInteractiveHelper(g);
+          };
+        });
+        box.querySelectorAll('[data-whodiff]').forEach(btn => {
+          btn.onclick = () => {
+            deckState.whoDiff = btn.dataset.whodiff;
+            deckState.whoIdx = 0; deckState.whoHint = false; deckState.whoHidden = false;
             renderInteractiveHelper(g);
           };
         });
@@ -3478,8 +3569,8 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">⏱️ ${t('Zielzeit wählen', 'Pick Target Time')}</span>
               <div class="flex gap-1.5">
-                ${[7, 10, 15].map(sec => `
-                  <button type="button" data-ctarget="${sec}" class="ctarget-btn btn-press px-3 py-1 rounded-xl text-xs font-extrabold border ${sec === target ? 'bg-[#1d4e89] text-white border-[#1d4e89]' : 'bg-[var(--card)] border-[var(--border)]'}">${sec},00s</button>
+                ${[[7, t('7s Leicht', '7s Easy')], [10, t('10s Mittel', '10s Med')], [15, t('15s Schwer', '15s Hard')]].map(([sec, lbl]) => `
+                  <button type="button" data-ctarget="${sec}" class="ctarget-btn btn-press px-2.5 py-1 rounded-xl text-xs font-extrabold border ${sec === target ? 'bg-[#1d4e89] text-white border-[#1d4e89]' : 'bg-[var(--card)] border-[var(--border)]'}">${lbl}</button>
                 `).join('')}
               </div>
             </div>
@@ -3609,6 +3700,12 @@
           renderInteractiveHelper(g);
         };
       } else if (g.interactive === 'estimate-duel') {
+        const estPool = ESTIMATE_QUESTIONS.map((item, i) => matchesDiff(item, deckState.estDiff) ? i : -1).filter(i => i >= 0);
+        if (estPool.length && !estPool.includes(deckState.estIdx)) {
+          deckState.estIdx = estPool[Math.floor(Math.random() * estPool.length)];
+          deckState.estGuesses = ['', '', '', ''];
+          deckState.estRevealed = false;
+        }
         const q = ESTIMATE_QUESTIONS[deckState.estIdx] || ESTIMATE_QUESTIONS[0];
         const parsed = deckState.estGuesses.map((val, i) => {
           const cleaned = String(val).trim().replace(',', '.');
@@ -3624,6 +3721,8 @@
               <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">📏 ${t('Alle 4 Teams schätzen!', 'All 4 Teams Guess!')}</span>
               <span class="px-2.5 py-1 rounded-full text-xs font-extrabold seg-badge-extra">+2 Pkt</span>
             </div>
+
+            ${diffBarHtml('estdiff', deckState.estDiff)}
 
             <div class="text-lg sm:text-xl font-extrabold leading-snug text-center py-1">${tHtml(q.qDe, q.qEn)}</div>
 
@@ -3645,7 +3744,7 @@
             ${deckState.estRevealed ? `
               <div class="p-4 rounded-2xl bg-[var(--card)] border-2 border-[#1e6b4a] text-center space-y-2.5">
                 <div class="text-xs font-extrabold uppercase text-[#1e6b4a]">✅ ${t('Echte Antwort', 'Exact Answer')}</div>
-                <div class="text-3xl font-extrabold">${q.ans.toLocaleString('de-AT')} ${escapeHtml(q.unit)}</div>
+                <div class="text-3xl font-extrabold">${q.ans.toLocaleString(state.lang === 'en' ? 'en-US' : 'de-AT')} ${escapeHtml(q.unit.includes(' / ') ? t(q.unit.split(' / ')[0], q.unit.split(' / ')[1]) : q.unit)}</div>
                 ${winners.length > 0 ? `
                   <div class="text-sm font-extrabold">
                     🏆 ${t('Am nächsten:', 'Closest:')} ${winners.map(w => `${w.tm.emoji} ${w.tm.name} (${w.num}, ±${w.diff.toLocaleString('de-AT')})`).join(' & ')}
@@ -3671,6 +3770,15 @@
             deckState.estGuesses[Number(inp.dataset.est)] = inp.value;
           };
         });
+        box.querySelectorAll('[data-estdiff]').forEach(btn => {
+          btn.onclick = () => {
+            deckState.estDiff = btn.dataset.estdiff;
+            const pIdx = ESTIMATE_QUESTIONS.map((item, i) => matchesDiff(item, deckState.estDiff) ? i : -1).filter(i => i >= 0);
+            if (pIdx.length) deckState.estIdx = pIdx[Math.floor(Math.random() * pIdx.length)];
+            deckState.estGuesses = ['', '', '', '']; deckState.estRevealed = false;
+            renderInteractiveHelper(g);
+          };
+        });
         box.querySelector('#est-reveal-btn').onclick = () => {
           deckState.estRevealed = !deckState.estRevealed;
           if (deckState.estRevealed) { playFanfare(); fireConfetti(55); }
@@ -3683,7 +3791,10 @@
           };
         });
         box.querySelector('#est-next-btn').onclick = () => {
-          deckState.estIdx = drawFromPool(ESTIMATE_QUESTIONS.length, deckState.estUsed, deckState.estIdx);
+          const availE = estPool.filter(i => !deckState.estUsed.includes(i));
+          const pickE = availE.length ? availE : (deckState.estUsed = [], estPool);
+          deckState.estIdx = pickE[Math.floor(Math.random() * pickE.length)];
+          if (!deckState.estUsed.includes(deckState.estIdx)) deckState.estUsed.push(deckState.estIdx);
           deckState.estGuesses = ['', '', '', ''];
           deckState.estRevealed = false;
           renderInteractiveHelper(g);
@@ -3831,6 +3942,13 @@
           'mind-cards': { list: MIND_CARDS, idxKey: 'mindIdx', showKey: 'mindShown', color: '#25638b', label: t('🧠 Denk-Aufgabe', '🧠 Mind Challenge') }
         };
         const cfg = map[g.interactive];
+        const dKey = g.interactive === 'riddles' ? 'riddleDiff' : 'mindDiff';
+        const dAttr = g.interactive === 'riddles' ? 'riddlediff' : 'minddiff';
+        const dPool = cfg.list.map((item, i) => matchesDiff(item, deckState[dKey]) ? i : -1).filter(i => i >= 0);
+        if (dPool.length && !dPool.includes(deckState[cfg.idxKey])) {
+          deckState[cfg.idxKey] = dPool[Math.floor(Math.random() * dPool.length)];
+          deckState[cfg.showKey] = false;
+        }
         const card = cfg.list[deckState[cfg.idxKey]] || cfg.list[0];
         const shown = deckState[cfg.showKey];
         const diffBadge = card.diff === 2 ? t('Schwer • +2 Pkt', 'Hard • +2 pts') : t('Mittel • +1 Pkt', 'Medium • +1 pt');
@@ -3840,6 +3958,7 @@
               <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">${cfg.label}</span>
               <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${card.diff === 2 ? 'seg-badge-solo' : 'seg-badge-team'}">${diffBadge}</span>
             </div>
+            ${diffBarHtml(dAttr, deckState[dKey])}
             <div class="text-lg sm:text-xl font-extrabold leading-snug py-1">${tHtml(card.qDe, card.qEn)}</div>
             ${shown ? `
               <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
@@ -3852,13 +3971,28 @@
               <button type="button" id="ih-next" class="btn-press flex-1 px-4 py-3 rounded-2xl font-extrabold text-sm text-white" style="background:${cfg.color}">🔀 ${t('Nächste Karte', 'Next Card')}</button>
             </div>
           </div>`;
+        box.querySelectorAll(`[data-${dAttr}]`).forEach(btn => {
+          btn.onclick = () => {
+            deckState[dKey] = btn.getAttribute(`data-${dAttr}`);
+            const pIdx = cfg.list.map((item, i) => matchesDiff(item, deckState[dKey]) ? i : -1).filter(i => i >= 0);
+            if (pIdx.length) deckState[cfg.idxKey] = pIdx[Math.floor(Math.random() * pIdx.length)];
+            deckState[cfg.showKey] = false;
+            renderInteractiveHelper(g);
+          };
+        });
         box.querySelector('#ih-toggle').onclick = () => {
           deckState[cfg.showKey] = !deckState[cfg.showKey];
           renderInteractiveHelper(g);
         };
         box.querySelector('#ih-next').onclick = () => {
-          if (g.interactive === 'riddles') deckState[cfg.idxKey] = drawFromPool(cfg.list.length, deckState.riddleUsed, deckState[cfg.idxKey]);
-          else deckState[cfg.idxKey] = pickNextIdx(deckState[cfg.idxKey], cfg.list.length);
+          if (g.interactive === 'riddles') {
+            const availR = dPool.filter(i => !deckState.riddleUsed.includes(i));
+            const pickR = availR.length ? availR : (deckState.riddleUsed = [], dPool);
+            deckState[cfg.idxKey] = pickR[Math.floor(Math.random() * pickR.length)];
+            if (!deckState.riddleUsed.includes(deckState[cfg.idxKey])) deckState.riddleUsed.push(deckState[cfg.idxKey]);
+          } else {
+            deckState[cfg.idxKey] = dPool[Math.floor(Math.random() * dPool.length)];
+          }
           deckState[cfg.showKey] = false;
           renderInteractiveHelper(g);
         };
@@ -3879,7 +4013,7 @@
               <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">${t('🃏 Digitales Kartenziehen', '🃏 Digital Card Draw')}</span>
               <div class="flex gap-1.5">
                 ${[4, 3, 2].map(c => `
-                  <button type="button" data-pcount="${c}" class="pcount-btn btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold border ${c === n ? 'bg-[#2c3e50] text-white border-[#2c3e50]' : 'bg-[var(--card)] border-[var(--border)]'}">${c} ${t('Karten', 'Cards')}</button>
+                  <button type="button" data-pcount="${c}" class="pcount-btn btn-press px-2.5 py-1.5 rounded-xl text-xs font-extrabold border ${c === n ? 'bg-[#2c3e50] text-white border-[#2c3e50]' : 'bg-[var(--card)] border-[var(--border)]'}">${c} (${c === 4 ? t('Leicht', 'Easy') : c === 3 ? t('Mittel', 'Med') : t('Schwer', 'Hard')})</button>
                 `).join('')}
               </div>
             </div>
@@ -4133,11 +4267,22 @@
       } else if (g.interactive === 'box-ideas') {
         const idea = BOX_IDEAS[deckState.boxIdx] || BOX_IDEAS[0];
         box.innerHTML = `
-          <div class="p-4 rounded-2xl border-2 border-[#7d5a3c] bg-[var(--background)] space-y-2.5 text-center">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">💡 ${t('Idee für die Box (nur für den Spielleiter!)', 'Object Idea (Host Only!)')}</div>
+          <div class="p-4 rounded-2xl border-2 border-[#7d5a3c] bg-[var(--background)] space-y-3 text-center">
+            <div class="flex justify-center gap-2">
+              <button type="button" data-boxdiff="1" class="btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold border ${deckState.boxDiff === 1 ? 'bg-[#1e6b4a] text-white border-[#1e6b4a]' : 'bg-[var(--card)] border-[var(--border)]'}">${t('Mittel • 10s (+1)', 'Medium • 10s (+1)')}</button>
+              <button type="button" data-boxdiff="2" class="btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold border ${deckState.boxDiff === 2 ? 'bg-[#b83227] text-white border-[#b83227]' : 'bg-[var(--card)] border-[var(--border)]'}">${t('Schwer • 5s (+2)', 'Hard • 5s (+2)')}</button>
+            </div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">💡 ${t('Idee für die Box (Spielleiter)', 'Object Idea (Host Only)')}</div>
             <div class="text-xl font-extrabold">${tHtml(idea.de, idea.en)}</div>
             <button type="button" id="ih-next" class="btn-press px-4 py-2.5 rounded-xl font-extrabold text-sm bg-[#7d5a3c] text-white">🔀 ${t('Andere Idee', 'Another Idea')}</button>
           </div>`;
+        box.querySelectorAll('[data-boxdiff]').forEach(btn => {
+          btn.onclick = () => {
+            deckState.boxDiff = Number(btn.dataset.boxdiff);
+            setTimerDuration(deckState.boxDiff === 2 ? 5 : 10);
+            renderInteractiveHelper(g);
+          };
+        });
         box.querySelector('#ih-next').onclick = () => {
           deckState.boxIdx = pickNextIdx(deckState.boxIdx, BOX_IDEAS.length);
           renderInteractiveHelper(g);
